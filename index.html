@@ -104,6 +104,12 @@ section.grp h2{display:inline-flex;align-items:center;gap:8px;font-weight:600;fo
 .tier b{display:block;color:var(--ink);font-weight:600;font-size:.88rem}
 .tier.on{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
 .tier.on b{color:var(--ok)}
+button.tier{background:var(--card);font:inherit;font-size:.8rem;text-align:left;cursor:pointer}
+button.tier:active{transform:scale(.97)}
+button.tier:hover{border-color:var(--navy)}
+.tierhint{font-size:.75rem;color:var(--muted);margin-top:-2px}
+.pcaja{font-size:.88rem;color:var(--muted);margin-top:-4px}
+.pcaja b{color:var(--ink);font-weight:600}
 .ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
 .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .qty button{width:42px;height:42px;border:0;background:none;color:var(--navy);font:inherit;font-size:1.4rem;cursor:pointer;border-radius:50%}
@@ -150,6 +156,36 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .ship.ok .ship-bar i{background:linear-gradient(90deg,var(--ok),#3fa76f)}
 .ship.ok .ship-txt b{color:var(--ok)}
 .ln.sub{color:var(--muted)}
+.ship.insheet{margin:0;background:var(--soft);border-radius:12px;padding:10px 12px}
+.cl{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center}
+.cl-pic{width:52px;height:52px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:1.5rem;overflow:hidden}
+.cl-pic img{width:100%;height:100%;object-fit:contain;background:#fff}
+.cl-i{min-width:0;display:flex;flex-direction:column;gap:6px}
+.cl-i b{font-weight:600;color:var(--navy);line-height:1.2}
+.cl-i small{display:block;color:var(--muted);font-size:.8rem;font-weight:400;margin-top:1px}
+.cl-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cl-t{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qty.sm button{width:36px;height:36px;font-size:1.25rem}
+.qty.sm input{width:42px;font-size:1rem}
+.cl-x{align-self:start;width:34px;height:34px;border:0;background:none;color:var(--muted);font-size:1.1rem;border-radius:50%;cursor:pointer}
+.cl-x:hover{background:var(--soft)}
+.cl-tip{font-size:.8rem;color:#8a6524;background:#fbf6ec;border-radius:8px;padding:4px 8px}
+.sug h4{margin:0 0 8px;font-size:1rem;font-weight:600;color:var(--navy)}
+.sug h4 small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.sug-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+.sug-strip::-webkit-scrollbar{display:none}
+.sg{flex:0 0 136px;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px;background:var(--card)}
+.sg-pic{height:74px;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.sg-pic img{max-height:74px;max-width:100%;object-fit:contain}
+.sg b{font-size:.88rem;font-weight:600;line-height:1.2;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.sg .sp{font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums;font-size:.95rem}
+.sg .sp small{font-weight:400;color:var(--muted);font-size:.75rem}
+.sg button{margin-top:auto;background:var(--navy);color:#fff;border:0;border-radius:999px;font:inherit;font-size:.85rem;font-weight:500;padding:8px 10px;cursor:pointer}
+.sg button.ver{background:var(--card);color:var(--navy);border:1px solid var(--navy)}
+.more{align-self:stretch;border-style:dashed;color:var(--navy);font-weight:500}
+.helpln{color:var(--wa);font-weight:600;text-decoration:none;text-align:center;font-size:.95rem;padding:6px}
+.helpfab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:110px;z-index:5;display:flex;align-items:center;gap:6px;background:var(--wa);color:#fff;text-decoration:none;border-radius:999px;padding:10px 14px 10px 11px;font-weight:600;font-size:.9rem;box-shadow:0 6px 18px rgba(31,143,85,.35)}
+.helpfab svg{width:22px;height:22px}
 .btn{background:var(--navy);color:#fff;border:0;border-radius:999px;font:inherit;font-weight:500;padding:13px 22px;cursor:pointer;flex:none}
 .btn:disabled{opacity:.3;cursor:default}
 .btn.wa{background:var(--wa)}
@@ -251,6 +287,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding-block:30px 
   <footer>
     <div class="gold"></div>
     <span>VG Distribuidora · Mendoza · Instagram @vg.distribuidora</span>
+    <a class="helpln" id="helpFoot" target="_blank" rel="noopener">💬 ¿Dudas o no encontrás algo? Escribinos</a>
     <span>Precios por unidad. El precio baja solo al llevar caja o pack.</span>
     <strong class="ley">Beber con moderación. Prohibida su venta a menores de 18 años.</strong>
   </footer>
@@ -264,11 +301,16 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding-block:30px 
   </div>
 </div>
 
+<a class="helpfab" id="helpFab" target="_blank" rel="noopener" aria-label="¿Dudas? Escribinos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.5.8 4.9 2.1 6.9L3.6 28l5.8-1.5c1.9 1 4.1 1.6 6.6 1.6 7.2 0 13-5.6 13-12.5S23.2 3 16 3zm0 22.8c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.4.9.9-3.3-.3-.4c-1.2-1.7-1.8-3.7-1.8-5.7 0-5.7 4.8-10.3 10.8-10.3S26.8 9.9 26.8 15.6 22 25.8 16 25.8zm5.9-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>¿Dudas?</span></a>
+
 <div class="sheet" id="sheet" hidden>
   <form class="panel" id="form" novalidate>
     <div id="formView" style="display:contents">
       <h3>Tu pedido</h3>
+      <div class="ship insheet" id="shipS"><div class="ship-txt" id="shipSTxt"></div><div class="ship-bar"><i id="shipSFill"></i></div></div>
       <div class="lines" id="lines"></div>
+      <div class="sug" id="sug" hidden></div>
+      <button type="button" class="ghost more" id="more">+ Agregar otros productos</button>
       <label for="nom">Nombre o negocio<input id="nom" autocomplete="name" placeholder="Ej: Kiosco Don Pepe"></label>
       <label for="dir">Dirección de entrega<input id="dir" autocomplete="street-address" placeholder="Calle, número, barrio"></label>
       <div class="row2">
@@ -281,6 +323,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding-block:30px 
       </div>
       <label for="nota">Nota (opcional)<textarea id="nota" rows="2" placeholder="Ej: tocar timbre, dejar en el local"></textarea></label>
       <p class="err" id="err" hidden></p>
+      <a class="helpln" id="helpIn" target="_blank" rel="noopener">💬 ¿Tenés dudas? Escribinos por WhatsApp</a>
       <div class="actions">
         <button type="button" class="ghost" id="back">Seguir comprando</button>
         <button type="submit" class="btn wa">Enviar pedido por WhatsApp</button>
@@ -368,6 +411,7 @@ const PRODUCTOS = [
   {id: "fernet-750", cat: "Fernet y amargos", n: "Fernet Branca", d: "750 ml", env: "caja", x: 12, precio: 16390.0, escalas: [[12, 15940.0], [36, 15720.0], [120, 15640.0]]},
   {id: "fernet-450", cat: "Fernet y amargos", n: "Fernet Branca", d: "450 ml", env: "caja", x: 12, precio: 12320.0, escalas: [[12, 11970.0], [36, 11590.0], [120, 11520.0]]},
   {id: "fernet-vittone", cat: "Fernet y amargos", n: "Fernet Vittone", d: "", env: "caja", x: 12, precio: 5400.0, escalas: [[12, 4970.0], [36, 4720.0], [120, 4390.0]]},
+  {id: "fernet-only", cat: "Fernet y amargos", n: "Fernet Cola Only", d: "Fernu&Co", env: "pack", x: 6, precio: 1200, soloEnvase: true, escalas: [[60, 1150]], nuevo: true},
   {id: "branca-menta", cat: "Fernet y amargos", n: "Branca Menta", d: "", env: "caja", x: 6, precio: 6990.0},
   {id: "amargo-obrero", cat: "Fernet y amargos", n: "Amargo Obrero", d: "", env: "caja", x: 12, precio: 5490.0, escalas: [[12, 4980.0], [36, 4880.0]]},
 
@@ -500,6 +544,37 @@ function envTxt(p,q){
   return `${c} ${envN(p,c)}${r?` + ${r} u.`:""}`;
 }
 
+// Precio principal = el de caja/pack (por unidad). Escalones tocables.
+const precioCaja = p => p.x ? precioU(p, p.x) : p.precio;
+function escalones(p){
+  if(p.lleva) return [];
+  const T = [];
+  if(!p.soloEnvase) T.push({desde:1, pu:p.precio, txt:"Por unidad"});
+  if(p.x) T.push({desde:p.x, pu:precioU(p,p.x), txt:`${env1(p).replace(/^./,c=>c.toUpperCase())} de ${p.x}`});
+  p.escalas.filter(e=>e[0] > (p.x||1)).forEach(e=>{
+    const k = p.x && e[0] % p.x === 0 ? e[0]/p.x : 0;
+    T.push({desde:e[0], pu:e[1], txt: k ? `${k} ${envN(p,k)} o más (${e[0]} u.)` : `${e[0]} u. o más`});
+  });
+  // si el suelto cuesta lo mismo que la caja, no tiene sentido mostrarlo
+  if(T.length > 1 && T[0].desde === 1 && T[0].pu === T[1].pu) T.shift();
+  return T;
+}
+// Tocar un escalón: deja el pedido justo en esa cantidad
+function irAEscalon(id, desde, btn){
+  const p = POR_ID[id]; if(!p || p.sinStock) return;
+  let k = id;
+  if(p.sabores){
+    const ok = p.sabores.filter(s=>!(p.agotados||[]).includes(s));
+    const s = vista[id] && ok.includes(vista[id]) ? vista[id] : (ok.find(s=>cart[id+"|"+s]) || ok[0]);
+    if(!s) return;
+    k = id + "|" + s; vista[id] = s;
+    const otros = qProd(id) - (cart[k]||0);
+    tocar(k, Math.max(p.soloEnvase ? p.x : 1, desde - otros) - (cart[k]||0), btn);
+    return;
+  }
+  tocar(k, desde - (cart[k]||0), btn);
+}
+
 // Combos: descripción y precio "por separado"
 for(const p of PRODUCTOS){
   if(!p.lleva) continue;
@@ -601,8 +676,8 @@ function renderDest(){
       <span class="tag">${CAT(p.cat).e} ${esc(p.cat)}${p.top?" · ⭐ El más pedido":""}${p.nuevo?" · 🆕 Nuevo":""}</span>
       <span class="fn">${esc(p.n)}</span>${p.d?`<span class="fd">${esc(p.d)}</span>`:""}
       ${p.lleva?`<span class="fp">${fmt(p.precio)}</span>${p.antes?`<span class="fd">Por separado <s>${fmt(p.antes)}</s></span>`:""}`
-        :`<span class="fp">${fmt(p.precio)} <small>c/u</small></span>`}
-      ${p.escalas.length?`<span class="fd">${etiqueta(p,p.escalas[0][0]).replace(/^./,c=>c.toUpperCase())}: ${fmt(p.escalas[0][1])} c/u</span>`:""}
+        :`<span class="fp">${fmt(precioCaja(p))} <small>c/u${p.x?` · ${env1(p)} de ${p.x}`:""}</small></span>`}
+      ${(()=>{ const T = escalones(p), u = T.find(t=>t.desde===1), m = T.filter(t=>t.desde > (p.x||1))[0]; return u && p.x ? `<span class="fd">Por unidad: ${fmt(u.pu)}</span>` : m ? `<span class="fd">${esc(m.txt.replace(/^./,c=>c.toUpperCase()))}: ${fmt(m.pu)} c/u</span>` : ""; })()}
       ${btn}
     </div>`;
   }).join("");
@@ -666,10 +741,11 @@ function card(p){
         ${n>1 ? `<div class="sub2">${n} combos = <b>${fmt(n*p.precio)}</b></div>` : ""}
       </div></div>`;
   }
-  const tiers = p.escalas.length ? `<div class="tiers">
-      <span class="tier${n&&e===0?" on":""}"><b>${fmt(p.precio)}</b>${p.soloEnvase?etiqueta(p,p.x):"por unidad"}</span>
-      ${p.escalas.map((s,i)=>`<span class="tier${e===i+1?" on":""}"><b>${fmt(s[1])}</b>${etiqueta(p,s[0])}</span>`).join("")}
-    </div>` : "";
+  const T = escalones(p);
+  const act = n ? T.reduce((a,t,i)=> n >= t.desde ? i : a, -1) : -1;
+  const tiers = T.length > 1 ? `<div class="tiers">${T.map((t,i)=>`<button type="button" class="tier${i===act?" on":""}" data-tier="${t.desde}" data-id="${esc(p.id)}"${p.sinStock?" disabled":""} aria-label="Llevar ${esc(t.txt)} a ${fmt(t.pu)} c/u"><b>${fmt(t.pu)}</b>${esc(t.txt)}</button>`).join("")}</div>
+      <div class="tierhint">Tocá un precio y se carga esa cantidad</div>` : "";
+  const pc = precioCaja(p);
   let tip = "";
   const sig = p.escalas.find(s=>s[0] > n);
   if(n && sig && (sig[0] - n) <= Math.max(p.x||0, sig[0]/2)){
@@ -687,7 +763,8 @@ function card(p){
     <div class="pic${foto?" foto":""}">${foto ? `<img src="${esc(foto)}" alt="${esc((p.sabores&&vista[p.id]?vista[p.id]+" ":"")+(p.n+" "+p.d).trim())}" loading="lazy" data-e="${CAT(p.cat).e}" onerror="sinFoto(this)">` : `<span aria-hidden="true">${CAT(p.cat).e}</span>`}</div>
     <div class="info">
       <div>${p.top?TOPB:""}${p.nuevo?NUEVOB:""}${p.sinStock?`<span class="topb agotb">Sin stock</span>`:""}${p.badge?`<span class="topb liq">${esc(p.badge)}</span>`:""}<div class="n">${esc(p.n)}</div>${desc?`<div class="d">${esc(desc)}</div>`:""}</div>
-      <div class="price">${fmt(pu)} <small>c/u</small></div>
+      <div class="price">${fmt(pc)} <small>c/u</small></div>
+      ${p.x ? `<div class="pcaja">${env1(p).replace(/^./,c=>c.toUpperCase())} de ${p.x}: <b>${fmt(pc*p.x)}</b></div>` : ""}
       ${tiers}
       ${p.sabores?`<div class="flv-h">Elegí ${p.cat==="Vinos"?"cuál":"el sabor"}:</div>`:""}
       ${ctrl}
@@ -725,6 +802,7 @@ function tocar(k, delta, btn){
 $("list").addEventListener("click", e=>{
   const v = e.target.closest("button[data-ver-sabor]");
   if(v){ vista[kId(v.dataset.verSabor)] = kSabor(v.dataset.verSabor); render(); return; }
+  const tb = e.target.closest("button[data-tier]"); if(tb){ irAEscalon(tb.dataset.id, Number(tb.dataset.tier), tb); return; }
   const b = e.target.closest("button[data-a]"); if(b) tocar(b.dataset.k, Number(b.dataset.a), b);
 });
 $("list").addEventListener("change", e=>{
@@ -762,24 +840,105 @@ function updBar(){
   $("shipFill").style.width = Math.min(100, t / ENVIO_GRATIS_DESDE * 100) + "%";
   if(u && gratis && yaGratis === false){ const r = $("ship").getBoundingClientRect(); confetti(60, innerWidth/2, r.top); }
   yaGratis = u ? gratis : false;
+  const hb = document.querySelector(".bar"); if(hb && $("helpFab")) $("helpFab").style.bottom = (hb.offsetHeight + 12) + "px";
+}
+// Complementos que suelen olvidarse (por categoría de lo que ya lleva)
+const COMPLEMENTOS = {
+  "Fernet y amargos": ["coca-25", "linea-15", "linea-225"],
+  "Vodka y otros": ["linea-225", "speed-473", "redbull-250"],
+  "Gin": ["linea-225", "soda-botella"],
+  "Whisky y licores": ["coca-25", "soda-botella", "agua-nihuil"],
+  "Aperitivos y espumantes": ["soda-botella", "soda-sifon"],
+  "Cervezas": ["quilmes-lata", "schneider-laton"],
+  "Vinos": ["soda-sifon", "coca-25"],
+  "Energizantes": ["skyy", "smirnoff"]
+};
+function sugerencias(){
+  const en = new Set(Object.keys(cart).map(kId));
+  const cats = [...new Set([...en].map(id => POR_ID[id] && POR_ID[id].cat))];
+  const ids = [];
+  cats.forEach(c => (COMPLEMENTOS[c] || []).forEach(id => ids.push(id)));
+  PRODUCTOS.filter(p => p.top).forEach(p => ids.push(p.id));
+  PRODUCTOS.filter(p => p.destacado || p.nuevo).forEach(p => ids.push(p.id));
+  return [...new Set(ids)].map(id => POR_ID[id]).filter(p => p && !en.has(p.id) && !p.sinStock && !p.lleva).slice(0, 8);
+}
+const pasoDe = p => p.soloEnvase ? p.x : 1;
+function lineaPedido(i){
+  const p = i.p, foto = p.lleva ? p.img : (p.sabores && i.sabor ? fotoSabor(p, i.sabor) : fotoDe(p));
+  const paso = pasoDe(p), n = qProd(p.id);
+  const sig = p.escalas.find(s => s[0] > n);
+  const tip = !p.lleva && sig && (sig[0] - n) <= Math.max(p.x || 0, sig[0] / 2) ? `👉 Con ${sig[0] - n} más pagás ${fmt(sig[1])} c/u` : "";
+  return `<div class="cl">
+    <div class="cl-pic">${foto ? `<img src="${esc(foto)}" alt="" loading="lazy" data-e="${CAT(p.cat).e}" onerror="this.replaceWith(document.createTextNode(this.dataset.e))">` : CAT(p.cat).e}</div>
+    <div class="cl-i">
+      <span><b>${esc(nombreLinea(i))}</b><small>${p.lleva ? esc(p.d) + " · " : ""}${envTxt(p, i.q) ? envTxt(p, i.q) + " · " : ""}${fmt(i.pu)} ${p.lleva ? "c/combo" : "c/u"}</small></span>
+      <div class="cl-row"><div class="qty sm">
+        <button type="button" data-ck="${esc(i.k)}" data-ca="-${paso}" aria-label="Quitar ${paso > 1 ? env1(p) : "uno"}">−</button>
+        <input type="number" inputmode="numeric" min="0" ${paso > 1 ? `step="${paso}"` : ""} value="${i.q}" data-ck="${esc(i.k)}" aria-label="Cantidad de ${esc(nombreLinea(i))}">
+        <button type="button" data-ck="${esc(i.k)}" data-ca="${paso}" aria-label="Agregar ${paso > 1 ? env1(p) : "uno"}">+</button>
+      </div><span class="cl-t">${fmt(i.tot)}</span></div>
+      ${tip ? `<span class="cl-tip">${tip}</span>` : ""}
+    </div>
+    <button type="button" class="cl-x" data-cdel="${esc(i.k)}" aria-label="Sacar ${esc(nombreLinea(i))} del pedido">🗑</button>
+  </div>`;
+}
+function pintarPedido(){
+  const {it,t,envio,total,ahorro} = totales();
+  if(!it.length){
+    $("lines").innerHTML = `<p class="empty" style="margin:0">Tu pedido quedó vacío. Agregá productos para seguir.</p>`;
+  } else {
+    $("lines").innerHTML = it.map(lineaPedido).join("") +
+      (ahorro>0?`<div class="ln save"><span>Ahorro por cantidad</span><span>− ${fmt(ahorro)}</span></div>`:"") +
+      `<div class="ln sub"><span>Productos</span><span>${fmt(t)}</span></div>` +
+      `<div class="ln${envio?"":" save"}"><span>Envío${envio?`<small>Gratis desde ${fmt(ENVIO_GRATIS_DESDE)}</small>`:""}</span><span>${envio?fmt(envio):"Gratis 🎉"}</span></div>` +
+      `<div class="ln tot"><span>Total</span><span>${fmt(total)}</span></div>`;
+  }
+  const gratis = t >= ENVIO_GRATIS_DESDE;
+  $("shipS").hidden = !it.length;
+  $("shipS").classList.toggle("ok", gratis);
+  $("shipSTxt").innerHTML = gratis ? "🎉 <b>¡Tenés envío gratis!</b>" : `🚚 Te faltan <b>${fmt(ENVIO_GRATIS_DESDE - t)}</b> para el envío gratis`;
+  $("shipSFill").style.width = Math.min(100, t / ENVIO_GRATIS_DESDE * 100) + "%";
+  const sg = sugerencias();
+  $("sug").hidden = !sg.length;
+  $("sug").innerHTML = `<h4>¿Te olvidaste algo?<small>${!gratis && it.length ? `Sumá ${fmt(ENVIO_GRATIS_DESDE - t)} y el envío te sale gratis` : "Lo que más se suele sumar al pedido"}</small></h4>
+    <div class="sug-strip">${sg.map(p => { const f = fotoDe(p);
+      const precio = p.soloEnvase ? `${fmt(p.precio * p.x)} <small>${env1(p)} x${p.x}</small>` : `${fmt(p.precio)} <small>c/u</small>`;
+      return `<div class="sg"><div class="sg-pic">${f ? `<img src="${esc(f)}" alt="" loading="lazy" data-e="${CAT(p.cat).e}" onerror="this.replaceWith(document.createTextNode(this.dataset.e))">` : CAT(p.cat).e}</div>
+        <b>${esc((p.n + " " + p.d).trim())}</b><span class="sp">${precio}</span>
+        ${p.sabores ? `<button type="button" class="ver" data-sver="${esc(p.id)}">Elegir sabor</button>` : `<button type="button" data-sadd="${esc(p.id)}">${p.soloEnvase ? envBtn(p) : "+ Agregar"}</button>`}</div>`; }).join("")}</div>`;
 }
 function openSheet(){
-  const {it,t,envio,total,ahorro} = totales();
-  $("lines").innerHTML = it.map(i=>`<div class="ln"><span>${i.q} × ${esc(nombreLinea(i))}<small>${i.p.lleva?esc(i.p.d)+" · ":""}${envTxt(i.p,i.q)?envTxt(i.p,i.q)+" · ":""}${fmt(i.pu)} c/u</small></span><span>${fmt(i.tot)}</span></div>`).join("") +
-    (ahorro>0?`<div class="ln save"><span>Ahorro por cantidad</span><span>− ${fmt(ahorro)}</span></div>`:"") +
-    `<div class="ln sub"><span>Productos</span><span>${fmt(t)}</span></div>` +
-    `<div class="ln${envio?"":" save"}"><span>Envío${envio?`<small>Gratis desde ${fmt(ENVIO_GRATIS_DESDE)}: te faltan ${fmt(ENVIO_GRATIS_DESDE - t)}</small>`:""}</span><span>${envio?fmt(envio):"Gratis 🎉"}</span></div>` +
-    `<div class="ln tot"><span>Total</span><span>${fmt(total)}</span></div>`;
+  pintarPedido();
   $("err").hidden = true;
   $("formView").hidden = false; $("thanks").hidden = true;
   $("sheet").hidden = false;
 }
+function cambiarEnPedido(k, n){
+  const antes = totales().t >= ENVIO_GRATIS_DESDE;
+  setQty(k, n); render(); pintarPedido();
+  if(!antes && totales().t >= ENVIO_GRATIS_DESDE){ const r = $("shipS").getBoundingClientRect(); confetti(60, innerWidth/2, r.top + 10); }
+}
+$("lines").addEventListener("click", e=>{
+  const d = e.target.closest("button[data-cdel]"); if(d){ cambiarEnPedido(d.dataset.cdel, 0); return; }
+  const b = e.target.closest("button[data-ca]"); if(b) cambiarEnPedido(b.dataset.ck, (cart[b.dataset.ck]||0) + Number(b.dataset.ca));
+});
+$("lines").addEventListener("change", e=>{ if(e.target.matches("input[data-ck]")) cambiarEnPedido(e.target.dataset.ck, e.target.value); });
+$("sug").addEventListener("click", e=>{
+  const a = e.target.closest("button[data-sadd]");
+  if(a){ const p = POR_ID[a.dataset.sadd]; cambiarEnPedido(p.id, (cart[p.id]||0) + pasoDe(p)); const r = a.getBoundingClientRect(); confetti(30, r.left + r.width/2, r.top); return; }
+  const v = e.target.closest("button[data-sver]");
+  if(v){ closeSheet(); cat = "Todo"; q = ""; $("q").value = ""; document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed", x.dataset.c==="Todo")); render();
+    const el = document.querySelector(`.item[data-id="${v.dataset.sver}"]`); if(el) el.scrollIntoView({behavior: quiet?"auto":"smooth", block:"center"}); }
+});
+$("more").addEventListener("click", ()=>{ closeSheet(); document.querySelector(".tools").scrollIntoView({behavior: quiet?"auto":"smooth", block:"start"}); });
 const closeSheet = () => { $("sheet").hidden = true; };
 $("go").addEventListener("click", openSheet);
 $("back").addEventListener("click", closeSheet);
 $("sheet").addEventListener("click", e=>{ if(e.target.id==="sheet") closeSheet(); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSheet(); });
 
+const linkAyuda = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola VG! Tengo una consulta: ")}`;
+["helpFab","helpIn","helpFoot"].forEach(id => { const a = $(id); if(a) a.href = linkAyuda; });
 let ultimoLink = "";
 function abrirWA(url){
   const a = document.createElement("a");
