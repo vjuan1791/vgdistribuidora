@@ -1,10 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>VG Distribuidora · Pedí las bebidas para tu negocio</title>
-<meta name="description" content="Pedí las bebidas para tu negocio. Armá tu pedido en 1 minuto y llega por WhatsApp. Envío gratis desde $60.000, de lunes a sábado.">
+<meta name="description" content="Pedí las bebidas para tu negocio. Armá tu pedido en 1 minuto y llega por WhatsApp. Envío gratis desde $70.000, de lunes a sábado.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VG Distribuidora">
 <meta property="og:url" content="https://vgdistribuidora.com.ar/">
 <meta property="og:title" content="VG Distribuidora · Pedí las bebidas para tu negocio">
-<meta property="og:description" content="Pedí las bebidas para tu negocio. Armá tu pedido en 1 minuto y llega por WhatsApp. Envío gratis desde $60.000, de lunes a sábado.">
+<meta property="og:description" content="Pedí las bebidas para tu negocio. Armá tu pedido en 1 minuto y llega por WhatsApp. Envío gratis desde $70.000, de lunes a sábado.">
 <meta property="og:image" content="https://vgdistribuidora.com.ar/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_AR">
@@ -270,11 +270,31 @@ label input,label select,label textarea{background:var(--soft);border:1px solid 
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding-block:30px 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 /* Estilo más sobrio y simple (dic 2026) */
-.deco,.bubbles,.how{display:none}
+.deco,.how{display:none}
 body{background:var(--bg)}
-.hero{background:#fff;border-bottom:1px solid var(--line)}
-.badge{background:var(--soft)}
-.upd{font-size:.72rem;color:var(--muted);margin:-2px 0 0}
+/* Portada oscura con brillo dorado */
+.hero{background:radial-gradient(90% 55% at 50% 0%,rgba(196,149,63,.28),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(90,120,210,.18),transparent 70%),linear-gradient(180deg,#0b1226 0%,#17264f 100%);border-bottom:0}
+.hero img{filter:brightness(0) invert(.95) sepia(.35)}
+.hero h1{color:#f6efe2}
+.hero h1 span{color:#e2b866}
+.hero .sub{color:#c9cfdf}
+.hero .badge{background:rgba(255,255,255,.09);color:#f1e6d0;border:1px solid rgba(226,184,102,.25)}
+.hero .when{background:rgba(255,255,255,.07);border:1px solid rgba(226,184,102,.3)}
+.bubbles i{border-color:rgba(226,184,102,.45);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(255,255,255,.03) 60%)}
+.upd{font-size:.72rem;color:#9aa3bb;margin:-2px 0 0}
+/* Promo con foto */
+.promo{flex-direction:row;align-items:center;gap:14px;background:radial-gradient(80% 120% at 100% 0%,rgba(196,149,63,.38),transparent 60%),linear-gradient(135deg,#0b1226,#1b2b5c)!important}
+.promo .pr-body{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;align-items:flex-start;color:#fff;font-size:1rem}
+.promo .pr-price{font-size:1.9rem;font-weight:600;color:#e8c27a;line-height:1.1;font-variant-numeric:tabular-nums}
+.promo .pr-img{flex:none;width:100px;height:120px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;transform:rotate(3deg);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.promo .pr-img img{max-width:100%;max-height:100%;object-fit:contain}
+/* Destacados con foto */
+.feat .fimg{height:128px;margin:-16px -16px 6px;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);padding:10px;border-radius:20px 20px 0 0;overflow:hidden}
+.feat .fimg img{max-height:100%;max-width:100%;object-fit:contain}
+/* Productos que aparecen suave al bajar */
+.item.fx-up{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.item.fx-up.in{opacity:1;transform:none}
+@media (hover:hover){.item{transition:box-shadow .2s ease,transform .2s ease}.item:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,27,61,.1)}}
 .feat{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 3px rgba(15,27,61,.06)}
 .feat::after{display:none}
 .feat .tag{color:var(--muted);opacity:1}
@@ -304,7 +324,7 @@ section.grp h2{display:block;background:none;color:var(--navy);padding:0 0 6px;b
     <h1>Armá tu pedido, <span>nosotros lo llevamos</span></h1>
     <p class="sub">Elegí tus bebidas y mandanos el pedido por WhatsApp en un minuto.</p>
     <div class="badges">
-      <span class="badge">Envío gratis desde $60.000</span>
+      <span class="badge">Envío gratis desde $70.000</span>
       <span class="badge">Lunes a sábado</span>
       <span class="badge">Mendoza</span>
     </div>
@@ -315,7 +335,7 @@ section.grp h2{display:block;background:none;color:var(--navy);padding:0 0 6px;b
 
 <div class="wrap pad">
 
-  <button type="button" class="promo" id="promo" hidden><span class="pr-tag">Promo de la semana</span><b id="promoTit"></b><span id="promoTxt"></span><span class="pr-go">Ver promo →</span></button>
+  <button type="button" class="promo" id="promo" hidden><span class="pr-body"><span class="pr-tag">Promo de la semana</span><b id="promoTit"></b><span class="pr-price" id="promoPrecio"></span><span id="promoTxt"></span><span class="pr-go">Ver promo →</span></span><span class="pr-img" id="promoImgBox"><img id="promoImg" alt=""></span></button>
 
   <div class="again" id="repeat" hidden>
     <div class="ag-ic" aria-hidden="true">🔁</div>
@@ -434,7 +454,7 @@ const WHATSAPP = "5492617534185";
 const BORRADOR = false;
 const pp = (precioPack, x) => precioPack / x;
 const FOTOS = {};   // fotos de productos (se cargan solas desde la carpeta de fotos)
-const ENVIO_GRATIS_DESDE = 60000;   // pedidos desde este monto: envío gratis
+const ENVIO_GRATIS_DESDE = 70000;   // pedidos desde este monto: envío gratis
 const COSTO_ENVIO = 5000;           // pedidos menores: costo del envío
 const PRECIOS_AL = "02/12";         // fecha de la última actualización de precios (se muestra chiquito arriba)
 const SITIO = "https://vgdistribuidora.com.ar/";
@@ -659,7 +679,7 @@ for(const p of PRODUCTOS){
 const fx = $("fx"), ctx = fx.getContext("2d");
 let parts = [], anim = 0;
 const COLORS = ["#c4953f","#0f1b3d","#f2c14e","#e86a5a","#3fa76f","#6f8fe0","#f6a6c1"];
-const FESTEJO = false;   // papelitos apagados (estilo más formal)
+const FESTEJO = true;    // papelitos solo al lograr algo: envío gratis, precio de caja/promo, pedido enviado
 function confetti(n, ox, oy, spread){
   if(quiet || !FESTEJO) return;
   const dpr = Math.min(2, window.devicePixelRatio||1);
@@ -698,7 +718,6 @@ function bigParty(){ confetti(90, innerWidth*.2, innerHeight*.8); confetti(90, i
   try{ visto = sessionStorage.getItem("vg-bienvenida") === "1"; }catch(e){}
   if(visto) return;
   $("welcome").hidden = false;
-  setTimeout(()=>{ confetti(80, innerWidth*.15, innerHeight*.55, 1.2); confetti(80, innerWidth*.85, innerHeight*.55, 1.2); }, 200);
   const cerrar = () => { $("welcome").hidden = true; try{ sessionStorage.setItem("vg-bienvenida","1"); }catch(e){} };
   $("wgo").addEventListener("click", cerrar);
   $("wno").addEventListener("click", ()=>{ document.querySelector(".wcard").hidden = true; $("wmenor").hidden = false; });
@@ -777,6 +796,7 @@ function renderDest(){
                           : p.sinStock ? `<button type="button" disabled>Sin stock</button>`
                           : `<button type="button" data-k="${esc(p.id)}" data-a="${p.soloEnvase?p.x:1}">${n?`En tu pedido: ${n} ✓`:(p.soloEnvase?envBtn(p):"Agregar")}</button>`;
     return `<div class="feat" style="${catVars(p.cat)}">
+      ${(()=>{ const f = fotoDe(p); return f ? `<div class="fimg"><img src="${esc(f)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>` : ""; })()}
       <span class="tag">${esc(p.cat)}${p.top?" · ⭐ El más pedido":""}${p.nuevo?" · 🆕 Nuevo":""}</span>
       <span class="fn">${esc(p.n)}</span>${p.d?`<span class="fd">${esc(p.d)}</span>`:""}
       ${p.lleva?`<span class="fp">${fmt(p.precio)}</span>${p.antes?`<span class="fd">Por separado <s>${fmt(p.antes)}</s></span>`:""}`
@@ -1117,7 +1137,7 @@ $("form").addEventListener("submit", e=>{
     datos:{nom, dir, dia:$("dia").value, pago:$("pago").value, nota:$("nota").value.trim()}})); }catch(e){}
   abrirWA(ultimoLink);
   medir("pedido-enviado", "Envió un pedido por WhatsApp");
-  medir("pedido-enviado/" + (total >= 200000 ? "mas-de-200mil" : total >= ENVIO_GRATIS_DESDE ? "60-a-200mil" : "menos-de-60mil"), "Pedido por monto");
+  medir("pedido-enviado/" + (total >= 200000 ? "mas-de-200mil" : total >= ENVIO_GRATIS_DESDE ? "70-a-200mil" : "menos-de-70mil"), "Pedido por monto");
   $("formView").hidden = true; $("thanks").hidden = false;
   if(document.visibilityState === "visible" && document.hasFocus()) setTimeout(()=>{ if(document.visibilityState === "visible" && document.hasFocus()) bigParty(); }, 400);
 });
@@ -1197,11 +1217,14 @@ addEventListener("resize", actualizarFlechas);
 const _render = render; render = function(){ _render(); actualizarFlechas(); };
 
 // Promo de la semana (se cambia acá: si "activa" es false o pasó la fecha "hasta", no se muestra)
-const PROMO = {activa: true, titulo: "Corona 710 cc por caja", texto: "Llevando la caja de 12: $ 4.480 c/u.", id: "corona-710", hasta: ""};
+const PROMO = {activa: true, titulo: "Corona 710 cc", precio: "$ 4.480 c/u", texto: "Llevando la caja de 12", id: "corona-710", hasta: ""};
 (function(){
   const hoy = new Date(Date.now() - 3*3600e3).toISOString().slice(0,10);
   if(!PROMO.activa || (PROMO.hasta && hoy > PROMO.hasta) || !POR_ID[PROMO.id]) return;
   $("promoTit").textContent = PROMO.titulo; $("promoTxt").textContent = PROMO.texto; $("promo").hidden = false;
+  $("promoPrecio").textContent = PROMO.precio || "";
+  const fp = fotoDe(POR_ID[PROMO.id]);
+  if(fp){ $("promoImg").onerror = () => $("promoImgBox").remove(); $("promoImg").src = fp; } else $("promoImgBox").remove();
   $("promo").addEventListener("click", ()=>{
     medir("promo-semana", "Tocó la promo de la semana");
     cat = "Todo"; q = ""; $("q").value = ""; document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed", x.dataset.c==="Todo")); render();
@@ -1234,6 +1257,11 @@ const PROMO = {activa: true, titulo: "Corona 710 cc por caja", texto: "Llevando 
   $("instX").addEventListener("click", ()=>{ $("inst").hidden = true; try{ localStorage.setItem("vg-inst-cerrado","1"); }catch(e){} });
 })();
 
+// Aparición suave de los productos al bajar (una sola vez por producto)
+const VISTOS = new Set();
+const obs = ("IntersectionObserver" in window && !quiet) ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); VISTOS.add(e.target.dataset.id); obs.unobserve(e.target); } }), {rootMargin: "0px 0px -30px 0px"}) : null;
+const _render2 = render; render = function(){ _render2();
+  document.querySelectorAll("#list .item").forEach(el => { if(!obs || VISTOS.has(el.dataset.id)) return; el.classList.add("fx-up"); obs.observe(el); }); };
 render();
 // Si entran con el link de un producto compartido, se muestra ese producto
 (function(){
