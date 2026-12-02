@@ -653,8 +653,14 @@ function confetti(n, ox, oy, spread){
   }
   if(!anim) anim = requestAnimationFrame(tick);
 }
+function borrarFx(){ ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,fx.width,fx.height); ctx.restore(); }
+function cortarFx(){ parts = []; if(anim){ cancelAnimationFrame(anim); anim = 0; } borrarFx(); }
+addEventListener("visibilitychange", cortarFx); addEventListener("pagehide", cortarFx); addEventListener("pageshow", cortarFx); addEventListener("blur", cortarFx);
+addEventListener("resize", ()=>{ if(!anim) borrarFx(); });
 function tick(){
-  ctx.clearRect(0,0,innerWidth,innerHeight);
+  const dpr = Math.min(2, window.devicePixelRatio||1);
+  if(fx.width !== Math.round(innerWidth*dpr) || fx.height !== Math.round(innerHeight*dpr)){ fx.width = innerWidth*dpr; fx.height = innerHeight*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  borrarFx();
   parts = parts.filter(p => p.y < innerHeight+30 && p.life < 260);
   for(const p of parts){
     p.life++; p.vy += .22; p.vx *= .985; p.vy *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
@@ -664,7 +670,7 @@ function tick(){
     ctx.restore();
   }
   anim = parts.length ? requestAnimationFrame(tick) : 0;
-  if(!anim) ctx.clearRect(0,0,innerWidth,innerHeight);
+  if(!anim) borrarFx();
 }
 function bigParty(){ confetti(90, innerWidth*.2, innerHeight*.8); confetti(90, innerWidth*.8, innerHeight*.8); setTimeout(()=>confetti(70, innerWidth*.5, innerHeight*.65), 250); }
 
@@ -1046,7 +1052,20 @@ $("form").addEventListener("submit", e=>{
   };
   const SEP = "──────────────";
   const nota = $("nota").value.trim();
-  const msg = [
+  const previo = (()=>{ try{ return JSON.parse(localStorage.getItem("vg-ultimo")||"null"); }catch(e){ return null; } })();
+  const mismo = previo && previo.datos && norm(previo.datos.nom) === norm(nom) && norm(previo.datos.dir) === norm(dir);
+  const cantCorta = i => { const p = i.p;
+    if(p.lleva) return `${i.q} ${i.q===1?"combo":"combos"}`;
+    if(p.x && i.q % p.x === 0) return `${i.q/p.x} ${envN(p,i.q/p.x)}`;
+    return `${i.q} u.`; };
+  const entrega = $("dia").value.replace(/^Lo antes posible \((.*)\)$/, "$1");
+  const msg = (mismo ? [
+    `🛒 *Pedido de ${nom}*`,
+    `🚚 ${entrega} · 💳 ${$("pago").value}`,
+    ...(nota ? [`📝 ${nota}`] : []), "",
+    ...it.map(i => `• ${cantCorta(i)} ${i.p.lleva ? "Combo " + i.p.n : nombreLinea(i)} = ${fmt(i.tot)}`), "",
+    `*TOTAL: ${fmt(total)}*${envio ? ` (incluye envío ${fmt(envio)})` : ""}`
+  ] : [
     "🛒 *NUEVO PEDIDO · VG Distribuidora*", "",
     `👤 *${nom}*`, `📍 ${dir}`, `🚚 Entrega: ${$("dia").value}`, `💳 Pago: ${$("pago").value}`,
     ...(nota ? [`📝 Nota: ${nota}`] : []), "",
@@ -1059,7 +1078,7 @@ $("form").addEventListener("submit", e=>{
     SEP,
     ...(totales().ahorro > 0 ? [`Ahorro por cantidad: −${fmt(totales().ahorro)}`] : []),
     `Productos: ${fmt(t)}`, `Envío: ${envio ? fmt(envio) : "GRATIS"}`, `*TOTAL: ${fmt(total)}*`
-  ].join("\n").replace(/ /g," ");
+  ]).join("\n").replace(/ /g," ");
   ultimoLink = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   try{ localStorage.setItem("vg-ultimo", JSON.stringify({fecha:new Date().toISOString(), cart:{...cart},
     datos:{nom, dir, dia:$("dia").value, pago:$("pago").value, nota:$("nota").value.trim()}})); }catch(e){}
@@ -1067,7 +1086,7 @@ $("form").addEventListener("submit", e=>{
   medir("pedido-enviado", "Envió un pedido por WhatsApp");
   medir("pedido-enviado/" + (total >= 200000 ? "mas-de-200mil" : total >= ENVIO_GRATIS_DESDE ? "60-a-200mil" : "menos-de-60mil"), "Pedido por monto");
   $("formView").hidden = true; $("thanks").hidden = false;
-  bigParty();
+  if(document.visibilityState === "visible" && document.hasFocus()) setTimeout(()=>{ if(document.visibilityState === "visible" && document.hasFocus()) bigParty(); }, 400);
 });
 $("again").addEventListener("click", ()=>{ if(ultimoLink) abrirWA(ultimoLink); });
 $("newo").addEventListener("click", ()=>{ cart = {}; save(); closeSheet(); render(); mostrarRepetir(); scrollTo({top:0,behavior:"smooth"}); });
