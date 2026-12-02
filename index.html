@@ -465,17 +465,17 @@ const SITIO = "https://vgdistribuidora.com.ar/";
 
 /* El orden de las categorías en la página es el orden de esta lista */
 const CATEGORIAS = {
-  "Combos":                  {e:"🎁", c:"#b07a1f", c2:"#e0a93f"},
-  "Nuevos":                  {e:"🆕", c:"#b0307a", c2:"#e06aa8"},
   "Fernet y amargos":        {e:"🌿", c:"#8a5a16", c2:"#c98d36"},
+  "Cervezas":                {e:"🍺", c:"#b8860b", c2:"#e5b53a"},
+  "Gaseosas y jugos":        {e:"🥤", c:"#c73a3a", c2:"#ef7a5a"},
   "Aperitivos y espumantes": {e:"🍹", c:"#c2410c", c2:"#f08a4b"},
   "Vodka y otros":           {e:"🍸", c:"#16807b", c2:"#3fb3a0"},
+  "Energizantes":            {e:"⚡", c:"#1f6fb2", c2:"#4fa0e0"},
+  "Vinos":                   {e:"🍷", c:"#7d2448", c2:"#b44a72"},
   "Gin":                     {e:"🫒", c:"#2b6cb0", c2:"#5a9ae0"},
   "Whisky y licores":        {e:"🥃", c:"#6b3e1f", c2:"#a8693a"},
-  "Gaseosas y jugos":        {e:"🥤", c:"#c73a3a", c2:"#ef7a5a"},
-  "Energizantes":            {e:"⚡", c:"#1f6fb2", c2:"#4fa0e0"},
-  "Cervezas":                {e:"🍺", c:"#b8860b", c2:"#e5b53a"},
-  "Vinos":                   {e:"🍷", c:"#7d2448", c2:"#b44a72"},
+  "Combos":                  {e:"🎁", c:"#b07a1f", c2:"#e0a93f"},
+  "Nuevos":                  {e:"🆕", c:"#b0307a", c2:"#e06aa8"},
   "Almacén":                 {e:"🛒", c:"#475569", c2:"#7b8aa0"}
 };
 
@@ -488,7 +488,7 @@ const PRODUCTOS = [
   {id: "jugos-congelados", cat: "Nuevos", n: "Jugos congelados con alcohol", d: "", env: "caja", x: 5, precio: 940.0, soloEnvase: true, escalas: [[75, 860.0], [150, 820.0]], destacado: true, nuevo: true},
 
   // Fernet y amargos
-  {id: "fernet-750", cat: "Fernet y amargos", n: "Fernet Branca", d: "750 ml", env: "caja", x: 12, precio: 16390.0, escalas: [[12, 15940.0], [36, 15720.0], [120, 15640.0]]},
+  {id: "fernet-750", cat: "Fernet y amargos", n: "Fernet Branca", d: "750 ml", env: "caja", x: 12, precio: 16390.0, escalas: [[12, 15940.0], [36, 15720.0], [120, 15640.0]], destacado: true},
   {id: "fernet-450", cat: "Fernet y amargos", n: "Fernet Branca", d: "450 ml", env: "caja", x: 12, precio: 12320.0, escalas: [[12, 11970.0], [36, 11590.0], [120, 11520.0]]},
   {id: "fernet-vittone", cat: "Fernet y amargos", n: "Fernet Vittone", d: "", env: "caja", x: 12, precio: 5400.0, escalas: [[12, 4970.0], [36, 4720.0], [120, 4390.0]]},
   {id: "fernet-only", cat: "Fernet y amargos", n: "Fernet Cola Only", d: "Fernu&Co", env: "pack", x: 6, precio: 1200, soloEnvase: true, escalas: [[60, 1150]], nuevo: true},
@@ -521,14 +521,14 @@ const PRODUCTOS = [
 
   // Whisky y licores
   {id: "white-horse", cat: "Whisky y licores", n: "White Horse", d: "", env: "caja", x: 12, precio: 18770.0, escalas: [[12, 17960.0]]},
-  {id: "red-label", cat: "Whisky y licores", n: "Johnnie Walker Red Label", d: "1 L", env: "caja", x: 12, precio: 30000.0, escalas: [[12, 28680.0]], destacado: true},
+  {id: "red-label", cat: "Whisky y licores", n: "Johnnie Walker Red Label", d: "1 L", env: "caja", x: 12, precio: 30000.0, escalas: [[12, 28680.0]], destacado: true, sinStock: true},
   {id: "black-label", cat: "Whisky y licores", n: "Johnnie Walker Black Label", d: "1 L", env: "caja", x: 12, precio: 47880.0, escalas: [[12, 45860.0]]},
   {id: "double-black", cat: "Whisky y licores", n: "Johnnie Walker Double Black", d: "", env: "caja", x: 12, precio: 69740.0, escalas: [[12, 65700.0]]},
   {id: "blue-label", cat: "Whisky y licores", n: "Johnnie Walker Blue Label", d: "", env: "caja", x: 6, precio: 366560.0},
   {id: "jack-1l", cat: "Whisky y licores", n: "Jack Daniel's", d: "1 L", env: "caja", x: 12, precio: 46560.0, escalas: [[12, 45220.0]]},
   {id: "jack-apple", cat: "Whisky y licores", n: "Jack Daniel's Apple", d: "", env: "caja", x: 12, precio: 48790.0, escalas: [[12, 47220.0]]},
   {id: "jager", cat: "Whisky y licores", n: "Jägermeister", d: "700 ml", env: "caja", x: 6, precio: 29990.0, escalas: [[6, 27920.0]]},
-  {id: "amarula", cat: "Whisky y licores", n: "Amarula", d: "", env: "caja", x: 12, precio: 29400.0, escalas: [[12, 26900.0]], destacado: true},
+  {id: "amarula", cat: "Whisky y licores", n: "Amarula", d: "", env: "caja", x: 12, precio: 29400.0, escalas: [[12, 27760.0]], destacado: true},
   {id: "baileys", cat: "Whisky y licores", n: "Baileys", d: "", env: "caja", x: 12, precio: 34860.0, escalas: [[12, 32850.0]]},
   {id: "nuvo", cat: "Whisky y licores", n: "Nuvo", d: "", env: "caja", x: 6, precio: 59500.0, escalas: [[6, 56908.0]]},
   {id: "sheridans", cat: "Whisky y licores", n: "Sheridan's", d: "", precio: 44970.0},
@@ -570,7 +570,7 @@ const PRODUCTOS = [
   {id: "quilmes-1l", cat: "Cervezas", n: "Quilmes", d: "1 L", env: "cajón", x: 12, precio: 3191.67, soloEnvase: true, escalas: [[60, 2915.0]]},
   {id: "quilmes-710", cat: "Cervezas", n: "Quilmes", d: "710 cc", env: "bandeja", x: 16, precio: 2820.0, escalas: [[16, 2593.0], [64, 2460.0]]},
   {id: "quilmes-lata", cat: "Cervezas", n: "Quilmes lata", d: "473 cc", env: "bandeja", x: 24, precio: 1900.0, escalas: [[24, 1735.0], [72, 1670.0]], top: true},
-  {id: "schneider-laton", cat: "Cervezas", n: "Schneider latón", d: "", env: "bandeja", x: 24, precio: 2600.0, escalas: [[24, 2290.0], [96, 2180.0]], top: true},
+  {id: "schneider-laton", cat: "Cervezas", n: "Schneider latón", d: "", env: "bandeja", x: 24, precio: 2600.0, escalas: [[24, 2290.0], [96, 2180.0]], top: true, destacado: true},
   {id: "schneider-lata", cat: "Cervezas", n: "Schneider lata", d: "473 cc", env: "bandeja", x: 24, precio: 1900.0, escalas: [[24, 1624.0]]},
   {id: "dominga", cat: "Cervezas", n: "Dominga", d: "", env: "pack", x: 6, precio: 1340.0, destacado: true},
 
@@ -791,7 +791,7 @@ function coincide(p, consulta){
 }
 
 // Destacados
-const DEST = PRODUCTOS.filter(p=>p.destacado);
+const DEST = PRODUCTOS.filter(p=>p.destacado).sort((a,b)=>(a.sinStock?1:0)-(b.sinStock?1:0) || Object.keys(CATEGORIAS).indexOf(a.cat)-Object.keys(CATEGORIAS).indexOf(b.cat));
 if(!DEST.length) $("dest").hidden = true;
 function renderDest(){
   $("strip").innerHTML = DEST.map(p=>{
