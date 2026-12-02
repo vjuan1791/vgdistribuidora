@@ -476,7 +476,8 @@ const CATEGORIAS = {
   "Whisky y licores":        {e:"🥃", c:"#6b3e1f", c2:"#a8693a"},
   "Combos":                  {e:"🎁", c:"#b07a1f", c2:"#e0a93f"},
   "Nuevos":                  {e:"🆕", c:"#b0307a", c2:"#e06aa8"},
-  "Almacén":                 {e:"🛒", c:"#475569", c2:"#7b8aa0"}
+  "Almacén":                 {e:"🛒", c:"#475569", c2:"#7b8aa0"},
+  "Sidras":                  {e:"🍎", c:"#3f7d20", c2:"#7bb342"}
 };
 
 const PRODUCTOS = [
@@ -592,7 +593,8 @@ const PRODUCTOS = [
   {id: "picadillo", cat: "Almacén", n: "Picadillo La Blanca", d: "", env: "caja", x: 24, precio: 790.0, badge: "⚠️ Últimas unidades"},
 
   // Vinos
-  {id: "santa-julia-chenin-dulce", cat: "Vinos", n: "Santa Julia Chenin Dulce", d: "", env: "caja", x: 6, precio: 7800.0, escalas: [[6, 7190.0], [18, 6840.0]], destacado: true}
+  {id: "santa-julia-chenin-dulce", cat: "Vinos", n: "Santa Julia Chenin Dulce", d: "", env: "caja", x: 6, precio: 7800.0, escalas: [[6, 7190.0], [18, 6840.0]], destacado: true},
+  {id: "sidra-rama-caida", cat: "Sidras", n: "Sidra Rama Caída", d: "710 ml", env: "pack", x: 6, precio: 3300.0, escalas: [[6, 3110.0], [30, 2998.0]], destacado: true, nuevo: true, primero: true}
 ];
 /* ==================================================================== */
 
@@ -791,7 +793,7 @@ function coincide(p, consulta){
 }
 
 // Destacados
-const DEST = PRODUCTOS.filter(p=>p.destacado).sort((a,b)=>(a.sinStock?1:0)-(b.sinStock?1:0) || Object.keys(CATEGORIAS).indexOf(a.cat)-Object.keys(CATEGORIAS).indexOf(b.cat));
+const DEST = PRODUCTOS.filter(p=>p.destacado).sort((a,b)=>(b.primero?1:0)-(a.primero?1:0) || (a.sinStock?1:0)-(b.sinStock?1:0) || Object.keys(CATEGORIAS).indexOf(a.cat)-Object.keys(CATEGORIAS).indexOf(b.cat));
 if(!DEST.length) $("dest").hidden = true;
 function renderDest(){
   $("strip").innerHTML = DEST.map(p=>{
