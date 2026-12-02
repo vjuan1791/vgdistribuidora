@@ -953,13 +953,28 @@ $("form").addEventListener("submit", e=>{
   if(!/^\d{10,15}$/.test(WHATSAPP)) return err("Todavía falta cargar el número de WhatsApp de VG en la página.");
   const {it,t,envio,total} = totales();
   if(!it.length) return err("Tu pedido está vacío.");
+  const cant = i => {
+    const p = i.p;
+    if(p.lleva) return `${i.q} ${i.q===1?"combo":"combos"}`;
+    if(p.x && i.q >= p.x){ const c = Math.floor(i.q/p.x), r = i.q % p.x;
+      return `${c} ${envN(p,c)}${r?` + ${r} u.`:""} (${i.q} u.)`; }
+    return `${i.q} u.`;
+  };
+  const SEP = "──────────────";
+  const nota = $("nota").value.trim();
   const msg = [
-    "Hola VG! Quiero hacer este pedido:", "",
-    ...it.map(i=> i.p.lleva ? `• ${i.q} x Combo ${i.p.n} (${i.p.d}) a ${fmt(i.pu)} c/u = ${fmt(i.tot)}`
-                            : `• ${i.q} x ${nombreLinea(i)}${envTxt(i.p,i.q)?` (${envTxt(i.p,i.q)})`:""} a ${fmt(i.pu)} c/u = ${fmt(i.tot)}`), "",
-    `Productos: ${fmt(t)}`, `Envío: ${envio ? fmt(envio) : "gratis"}`, `*Total: ${fmt(total)}*`, "",
-    `Nombre: ${nom}`, `Dirección: ${dir}`, `Entrega: ${$("dia").value}`, `Pago: ${$("pago").value}`,
-    ...($("nota").value.trim() ? [`Nota: ${$("nota").value.trim()}`] : [])
+    "🛒 *NUEVO PEDIDO · VG Distribuidora*", "",
+    `👤 *${nom}*`, `📍 ${dir}`, `🚚 Entrega: ${$("dia").value}`, `💳 Pago: ${$("pago").value}`,
+    ...(nota ? [`📝 Nota: ${nota}`] : []), "",
+    SEP,
+    ...it.flatMap((i,n)=>[
+      `*${n+1}. ${i.p.lleva ? "Combo " + i.p.n : nombreLinea(i)}*`,
+      ...(i.p.lleva ? [`   Trae: ${i.p.d}`] : []),
+      `   ${cant(i)} × ${fmt(i.pu)}${i.p.lleva?"":" c/u"} = *${fmt(i.tot)}*`
+    ]),
+    SEP,
+    ...(totales().ahorro > 0 ? [`Ahorro por cantidad: −${fmt(totales().ahorro)}`] : []),
+    `Productos: ${fmt(t)}`, `Envío: ${envio ? fmt(envio) : "GRATIS"}`, `*TOTAL: ${fmt(total)}*`
   ].join("\n").replace(/ /g," ");
   ultimoLink = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   try{ localStorage.setItem("vg-ultimo", JSON.stringify({fecha:new Date().toISOString(), cart:{...cart},
