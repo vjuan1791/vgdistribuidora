@@ -207,6 +207,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .sug h4 small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
 .sug-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
 .sug-strip::-webkit-scrollbar{display:none}
+.sug-wrap{position:relative}
+.sug-nav{position:absolute;top:38%;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:1.5rem;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;padding:0 0 3px}
+.sug-nav.prev{left:-6px}.sug-nav.next{right:-6px}
+@media (hover:none){.sug-nav{display:none}}
 .sg{flex:0 0 136px;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px;background:var(--card)}
 .sg-pic{height:74px;display:flex;align-items:center;justify-content:center;font-size:2rem}
 .sg-pic img{max-height:74px;max-width:100%;object-fit:contain}
@@ -1041,18 +1045,33 @@ function pintarPedido(){
   const sg = sugerencias();
   $("sug").hidden = !sg.length;
   $("sug").innerHTML = `<h4>¿Te olvidaste algo?<small>${!gratis && it.length ? `Sumá ${fmt(ENVIO_GRATIS_DESDE - t)} y el envío te sale gratis` : "Lo que más se suele sumar al pedido"}</small></h4>
-    <div class="sug-strip">${sg.map(p => { const f = fotoDe(p);
-      const precio = p.soloEnvase ? `${fmt(p.precio * p.x)} <small>${env1(p)} x${p.x}</small>` : `${fmt(p.precio)} <small>c/u</small>`;
+    <div class="sug-wrap"><button type="button" class="sug-nav prev" data-snav="-1" aria-label="Ver anteriores">‹</button><button type="button" class="sug-nav next" data-snav="1" aria-label="Ver más">›</button><div class="sug-strip">${sg.map(p => { const f = fotoDe(p);
+      const precio = p.x ? `${fmt(precioCaja(p) * p.x)} <small>${env1(p)} x${p.x} · ${fmt(precioCaja(p))} c/u</small>` : `${fmt(p.precio)} <small>c/u</small>`;
       return `<div class="sg"><div class="sg-pic">${f ? `<img src="${esc(f)}" alt="" loading="lazy" data-e="${CAT(p.cat).e}" onerror="this.replaceWith(document.createTextNode(this.dataset.e))">` : CAT(p.cat).e}</div>
         <b>${esc((p.n + " " + p.d).trim())}</b><span class="sp">${precio}</span>
-        ${p.sabores ? `<button type="button" class="ver" data-sver="${esc(p.id)}">Elegir sabor</button>` : `<button type="button" data-sadd="${esc(p.id)}">${p.soloEnvase ? envBtn(p) : "+ Agregar"}</button>`}</div>`; }).join("")}</div>`;
+        ${p.sabores ? `<button type="button" class="ver" data-sver="${esc(p.id)}">Elegir sabor</button>` : `<button type="button" data-sadd="${esc(p.id)}">${p.x ? envBtn(p) : "+ Agregar"}</button>`}</div>`; }).join("")}</div></div>`;
+  requestAnimationFrame(navSug);
 }
+function navSug(){
+  const st = document.querySelector("#sug .sug-strip"); if(!st) return;
+  const w = st.closest(".sug-wrap"), max = st.scrollWidth - st.clientWidth;
+  w.querySelector(".prev").hidden = st.scrollLeft <= 4;
+  w.querySelector(".next").hidden = st.scrollLeft >= max - 4;
+}
+document.addEventListener("scroll", e => { if(e.target.classList && e.target.classList.contains("sug-strip")) navSug(); }, true);
+$("sug").addEventListener("wheel", e => {
+  const st = e.target.closest(".sug-strip"); if(!st || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const max = st.scrollWidth - st.clientWidth;
+  if((e.deltaY > 0 && st.scrollLeft < max) || (e.deltaY < 0 && st.scrollLeft > 0)){ st.scrollLeft += e.deltaY; e.preventDefault(); }
+}, {passive:false});
 function openSheet(){
   pintarPedido();
   $("err").hidden = true;
   $("formView").hidden = false; $("thanks").hidden = true;
   $("sheet").hidden = false;
+  requestAnimationFrame(navSug);
 }
+addEventListener("resize", navSug);
 function cambiarEnPedido(k, n){
   const antes = totales().t >= ENVIO_GRATIS_DESDE;
   setQty(k, n); render(); pintarPedido();
@@ -1065,7 +1084,9 @@ $("lines").addEventListener("click", e=>{
 $("lines").addEventListener("change", e=>{ if(e.target.matches("input[data-ck]")) cambiarEnPedido(e.target.dataset.ck, e.target.value); });
 $("sug").addEventListener("click", e=>{
   const a = e.target.closest("button[data-sadd]");
-  if(a){ const p = POR_ID[a.dataset.sadd]; cambiarEnPedido(p.id, (cart[p.id]||0) + pasoDe(p)); const r = a.getBoundingClientRect(); confetti(30, r.left + r.width/2, r.top); return; }
+  if(a){ const p = POR_ID[a.dataset.sadd]; cambiarEnPedido(p.id, (cart[p.id]||0) + (p.x || 1)); const r = a.getBoundingClientRect(); confetti(30, r.left + r.width/2, r.top); return; }
+  const nv = e.target.closest("button[data-snav]");
+  if(nv){ const st = $("sug").querySelector(".sug-strip"); st.scrollBy({left: Number(nv.dataset.snav) * st.clientWidth * .8, behavior: quiet?"auto":"smooth"}); return; }
   const v = e.target.closest("button[data-sver]");
   if(v){ closeSheet(); cat = "Todo"; q = ""; $("q").value = ""; document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed", x.dataset.c==="Todo")); render();
     const el = document.querySelector(`.item[data-id="${v.dataset.sver}"]`); if(el) el.scrollIntoView({behavior: quiet?"auto":"smooth", block:"center"}); }
