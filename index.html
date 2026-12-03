@@ -286,6 +286,17 @@ body{background:var(--bg)}
 .hero .when{background:rgba(255,255,255,.07);border:1px solid rgba(226,184,102,.3)}
 .bubbles i{border-color:rgba(226,184,102,.45);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(255,255,255,.03) 60%)}
 .upd{font-size:.72rem;color:#9aa3bb;margin:-2px 0 0}
+/* Detalles navideños (se apagan solos el 7 de enero) */
+.xmas{margin:0;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#e8c27a;display:flex;align-items:center;gap:8px}
+.xmas i{display:inline-block;width:22px;height:1px;background:linear-gradient(90deg,transparent,#e8c27a)}
+.xmas i:last-child{background:linear-gradient(90deg,#e8c27a,transparent)}
+.bubbles i.nieve{border:0;background:rgba(255,255,255,.85);box-shadow:0 0 6px rgba(255,255,255,.5)}
+@media (prefers-reduced-motion:no-preference){
+  .bubbles i.nieve{animation:nieve linear infinite}
+  @keyframes nieve{0%{transform:translateY(-20px) translateX(0);opacity:0}10%{opacity:.9}100%{transform:translateY(460px) translateX(18px);opacity:0}}
+}
+body.navidad .hero::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:repeating-linear-gradient(90deg,#b8323a 0 18px,#e8c27a 18px 22px,#2f6b45 22px 40px,#e8c27a 40px 44px);opacity:.85;z-index:2}
+body.navidad .pr-tag::before{content:"🎄 "}
 /* Promo con foto */
 .promo{flex-direction:row;align-items:center;gap:14px;background:radial-gradient(80% 120% at 100% 0%,rgba(196,149,63,.38),transparent 60%),linear-gradient(135deg,#0b1226,#1b2b5c)!important}
 .promo .pr-body{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;align-items:flex-start;color:#fff;font-size:1rem}
@@ -332,6 +343,7 @@ section.grp h2{display:block;background:none;color:var(--navy);padding:0 0 6px;b
       <span class="badge">Lunes a sábado</span>
       <span class="badge">Mendoza</span>
     </div>
+    <p class="xmas" id="xmas" hidden><i></i>Felices fiestas<i></i></p>
     <p class="upd" id="upd"></p>
     <div class="when" id="when"><span aria-hidden="true">🚚</span><span><b id="whenDay">Pedí hoy y te llega mañana</b><small id="whenLeft">Hacé tu pedido con un día de anticipación</small></span></div>
   </div>
@@ -682,9 +694,20 @@ for(const p of PRODUCTOS){
   p.icons = [...new Set(comps.map(c=>CAT(c.p.cat).e))].join("");
 }
 
-// Burbujas de la portada
+// Navidad: del 1/12 al 6/1 (hora de Mendoza) la portada lleva nieve suave y "Felices fiestas"
+const NAVIDAD = (()=>{ const d = new Date(Date.now() - 3*3600e3), m = d.getUTCMonth()+1, dia = d.getUTCDate(); return m === 12 || (m === 1 && dia <= 6); })();
+if(NAVIDAD){ document.body.classList.add("navidad"); $("xmas").hidden = false; }
+// Burbujas de la portada (en Navidad, copos de nieve)
 (function(){
   const b = $("bubbles"); let h = "";
+  if(NAVIDAD){
+    for(let i=0;i<26;i++){
+      const s = 2 + Math.random()*4, l = Math.random()*100, d = 7 + Math.random()*8, delay = -Math.random()*14;
+      h += quiet ? `<i class="nieve" style="width:${s}px;height:${s}px;left:${l}%;top:${5+Math.random()*90}%"></i>`
+                 : `<i class="nieve" style="width:${s}px;height:${s}px;left:${l}%;top:0;bottom:auto;animation-duration:${d}s;animation-delay:${delay}s"></i>`;
+    }
+    b.innerHTML = h; return;
+  }
   for(let i=0;i<16;i++){
     const s = 6 + Math.random()*16, l = Math.random()*100, d = 6 + Math.random()*7, delay = -Math.random()*12;
     h += quiet ? `<i style="width:${s}px;height:${s}px;left:${l}%;top:${10+Math.random()*80}%"></i>`
