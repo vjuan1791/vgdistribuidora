@@ -486,9 +486,12 @@ const PRODUCTOS = [
   {id: "combo-navidad-dulce", cat: "Combos", n: "Navidad dulce", d: "", precio: 71900.0, lleva: [["santa-julia-chenin-dulce", 6], ["cosecha-tardia", 6]], badge: "🎄 Últimas 3 · hasta agotar stock", img: "fotos/combo-navidad-dulce.jpg"},
   {id: "combo-previa", cat: "Combos", n: "Previa de Fin de Año", d: "", precio: 74900.0, lleva: [["dr-lemon", 12], ["speed-chico", 24]], badge: "🎄 Fiestas", img: "fotos/combo-previa.jpg"},
   {id: "combo-porrones", cat: "Combos", n: "Porrones de Fiestas", d: "", precio: 125900.0, lleva: [["stella-330", 24], ["corona-330", 24]], badge: "🎄 Fiestas", img: "fotos/combo-cervecero-fiestas.jpg"},
+  {id: "combo-sobremesa", cat: "Combos", n: "Sobremesa navideña", d: "", precio: 99900.0, lleva: [["amarula", 1], ["sheridans", 1], ["baileys", 1]], badge: "🎄 Fiestas", img: "fotos/combo-sobremesa.jpg"},
   {id: "combo-fernet", cat: "Combos", n: "Fernet + Coca", d: "", precio: 241900.0, lleva: [["fernet-750", 12], ["coca-25", 12]], destacado: true, img: "fotos/combo-fernet.jpg"},
   {id: "combo-vittone", cat: "Combos", n: "Vittone + Coca 1,5", d: "", precio: 97900.0, lleva: [["fernet-vittone", 12], ["linea-15", 12, "Coca-Cola"]], img: "fotos/combo-vittone.jpg"},
   {id: "combo-campari", cat: "Combos", n: "Campari + Cepita", d: "", precio: 89900.0, lleva: [["campari", 6], ["cepita-15", 8, "Naranja"]], img: "fotos/combo-campari.jpg"},
+  {id: "combo-skyy-redbull", cat: "Combos", n: "Skyy + Red Bull", d: "", precio: 155900.0, lleva: [["skyy", 12, "Común"], ["redbull-250", 24]], img: "fotos/combo-skyy-redbull.jpg"},
+  {id: "combo-heineken-corona", cat: "Combos", n: "Heineken + Corona", d: "", precio: 144900.0, lleva: [["heineken-laton", 24], ["corona-710", 12]], img: "fotos/combo-heineken-corona.jpg"},
   {id: "combo-monster", cat: "Combos", n: "Monster 4 sabores", d: "", precio: 65900.0, lleva: [["monster", 6, "Blanco"], ["monster", 6, "Negro"], ["monster", 6, "Rosado"], ["monster", 6, "Mango Loco"]], img: "fotos/combo-monster.jpg"},
   {id: "combo-hormiga-balbo", cat: "Combos", n: "Hormiga Negra + Viña Balbo", d: "", precio: 89900.0, lleva: [["hormiga-negra", 18], ["vina-balbo", 18]], img: "fotos/combo-hormiga-balbo.jpg"},
   {id: "combo-santa-julia", cat: "Combos", n: "Santa Julia Chenin Dulce + Malbec", d: "", precio: 67800.0, lleva: [["santa-julia-chenin-dulce", 6], ["santa-julia", 6, "Malbec"]], destacado: true, img: "fotos/combo-santa-julia.jpg"},
@@ -526,7 +529,7 @@ const PRODUCTOS = [
 
   // Gin
   {id: "gin-blue", cat: "Gin", n: "Gin Blue", d: "", env: "caja", x: 6, precio: 13090.0, escalas: [[6, 11970.0], [12, 9750.0]], destacado: true, badge: "🔥 Liquidación – hasta agotar stock", tambien: ["Combos"]},
-  {id: "bombay", cat: "Gin", n: "Bombay", d: "", precio: 29880.0, sabores: ["Sapphire", "Sunset"]},
+  {id: "bombay", cat: "Gin", n: "Bombay", d: "", precio: 28490.0, badge: "🔥 Últimas 3 cajas · hasta agotar stock", sabores: ["Sapphire", "Sunset"]},
   {id: "gordons", cat: "Gin", n: "Gordon's", d: "", env: "caja", x: 6, precio: 16400.0, escalas: [[6, 15290.0]]},
 
   // Whisky y licores
@@ -534,14 +537,14 @@ const PRODUCTOS = [
   {id: "red-label", cat: "Whisky y licores", n: "Johnnie Walker Red Label", d: "1 L", env: "caja", x: 12, precio: 33000.0, escalas: [[12, 28900.0]], destacado: true},
   {id: "black-label", cat: "Whisky y licores", n: "Johnnie Walker Black Label", d: "1 L", env: "caja", x: 12, precio: 47880.0, escalas: [[12, 45860.0]]},
   {id: "double-black", cat: "Whisky y licores", n: "Johnnie Walker Double Black", d: "", env: "caja", x: 12, precio: 69740.0, escalas: [[12, 65700.0]]},
-  {id: "blue-label", cat: "Whisky y licores", n: "Johnnie Walker Blue Label", d: "", env: "caja", x: 6, precio: 366560.0},
+  {id: "blue-label", cat: "Whisky y licores", n: "Johnnie Walker Blue Label", d: "", env: "caja", x: 6, precio: 349999.0, badge: "🔥 Súper oferta"},
   {id: "jack-1l", cat: "Whisky y licores", n: "Jack Daniel's", d: "1 L", env: "caja", x: 12, precio: 46560.0, escalas: [[12, 45220.0]]},
   {id: "jack-apple", cat: "Whisky y licores", n: "Jack Daniel's Apple", d: "", env: "caja", x: 12, precio: 48790.0, escalas: [[12, 47220.0]]},
   {id: "jager", cat: "Whisky y licores", n: "Jägermeister", d: "700 ml", env: "caja", x: 6, precio: 29990.0, escalas: [[6, 27920.0]]},
-  {id: "amarula", cat: "Whisky y licores", n: "Amarula", d: "", env: "caja", x: 12, precio: 29400.0, escalas: [[12, 27760.0]], destacado: true},
+  {id: "amarula", cat: "Whisky y licores", n: "Amarula", d: "", env: "caja", x: 12, precio: 27760.0, escalas: [[12, 27490.0]], badge: "🔥 Liquidación", destacado: true},
   {id: "baileys", cat: "Whisky y licores", n: "Baileys", d: "", env: "caja", x: 12, precio: 34860.0, escalas: [[12, 32850.0]]},
   {id: "nuvo", cat: "Whisky y licores", n: "Nuvo", d: "", env: "caja", x: 6, precio: 59500.0, escalas: [[6, 56908.0]]},
-  {id: "sheridans", cat: "Whisky y licores", n: "Sheridan's", d: "", precio: 44970.0},
+  {id: "sheridans", cat: "Whisky y licores", n: "Sheridan's", d: "", precio: 41990.0, badge: "🔥 Liquidación"},
   {id: "jose-cuervo", cat: "Whisky y licores", n: "José Cuervo", d: "", precio: 31960.0},
   {id: "licor-borghetti", cat: "Whisky y licores", n: "Licor Borghetti", d: "", precio: 12980.0},
   {id: "licor-borsa-750", cat: "Whisky y licores", n: "Licor Borsa café al cognac", d: "750 ml", env: "caja", x: 6, precio: 3400.0, soloEnvase: true},
@@ -566,7 +569,7 @@ const PRODUCTOS = [
 
   // Energizantes
   {id: "monster", cat: "Energizantes", n: "Monster", d: "", env: "pack", x: 6, precio: 3107.14, escalas: [[6, 2837.86], [60, 2786.07]], sabores: ["Blanco", "Negro", "Rosado", "Mango Loco"], destacado: true},
-  {id: "redbull-250", cat: "Energizantes", n: "Red Bull", d: "250 ml", env: "pack", x: 24, precio: 2900.0, escalas: [[24, 2540.0], [120, 2390.0]]},
+  {id: "redbull-250", cat: "Energizantes", n: "Red Bull", d: "250 ml", env: "bandeja", x: 24, precio: 2900.0, escalas: [[24, 2290.0], [72, 2190.0]], badge: "🔥 Promo", destacado: true},
   {id: "speed-473", cat: "Energizantes", n: "Speed", d: "473 cc", env: "pack", x: 12, precio: 2500.0, escalas: [[12, 2340.0], [60, 2280.0]], sabores: ["Original", "Tropical"]},
   {id: "speed-chico", cat: "Energizantes", n: "Speed chico", d: "", env: "pack", x: 24, precio: 1690.0, escalas: [[24, 1490.0], [120, 1380.0]]},
 
@@ -587,7 +590,7 @@ const PRODUCTOS = [
   // Vinos
   {id: "el-enemigo", cat: "Vinos", n: "El Enemigo", d: "", env: "caja", x: 6, precio: 17900.0, escalas: [[6, 17100.0]]},
   {id: "dv-catena", cat: "Vinos", n: "DV Catena Malbec-Cabernet", d: "", env: "caja", x: 6, precio: 14200.0, escalas: [[6, 13900.0]]},
-  {id: "santa-julia", cat: "Vinos", n: "Santa Julia", d: "", env: "caja", x: 6, precio: 4990.0, escalas: [[6, 4730.0], [18, 4593.0]], sabores: ["Malbec", "Malbec-Cabernet", "Cabernet Sauvignon"], destacado: true},
+  {id: "santa-julia", cat: "Vinos", n: "Santa Julia", d: "Podés mezclar Malbec, Malbec-Cabernet y Cabernet", env: "caja", x: 6, precio: 4990.0, escalas: [[6, 4450.0], [18, 4400.0]], badge: "🔥 Promo", sabores: ["Malbec", "Malbec-Cabernet", "Cabernet Sauvignon"], destacado: true},
   {id: "cosecha-tardia", cat: "Vinos", n: "Cosecha Tardía Blanco", d: "", env: "caja", x: 6, precio: 5900.0, escalas: [[6, 5240.0]]},
   {id: "cara-de-perro", cat: "Vinos", n: "Cara de Perro Malbec", d: "", env: "caja", x: 6, precio: 3500.0, escalas: [[6, 3190.0]]},
   {id: "hormiga-negra", cat: "Vinos", n: "Hormiga Negra", d: "", env: "caja", x: 6, precio: 2930.0, escalas: [[6, 2593.0], [30, 2420.0]]},
@@ -1249,7 +1252,7 @@ addEventListener("resize", actualizarFlechas);
 const _render = render; render = function(){ _render(); actualizarFlechas(); };
 
 // Promo de la semana (se cambia acá: si "activa" es false o pasó la fecha "hasta", no se muestra)
-const PROMO = {activa: true, titulo: "Corona 710 cc", precio: "$ 4.480 c/u", texto: "Llevando la caja de 12", id: "corona-710", hasta: ""};
+const PROMO = {activa: true, titulo: "Santa Julia", precio: "$ 4.450 c/u", texto: "Llevando la caja de 6 · mezclá Malbec, Malbec-Cabernet y Cabernet", id: "santa-julia", hasta: ""};
 (function(){
   const hoy = new Date(Date.now() - 3*3600e3).toISOString().slice(0,10);
   if(!PROMO.activa || (PROMO.hasta && hoy > PROMO.hasta) || !POR_ID[PROMO.id]) return;
