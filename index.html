@@ -692,7 +692,7 @@ for(const p of PRODUCTOS){
   if(!p.lleva) continue;
   const comps = p.lleva.map(([id,q,s]) => ({p:POR_ID[id], q, s})).filter(c=>c.p);
   p.env = null; p.x = null; p.escalas = [];
-  p.d = comps.map(c => (c.p.x && c.q % c.p.x === 0 ? `${c.q/c.p.x} ${envN(c.p,c.q/c.p.x)} de ` : `${c.q} `) + `${c.p.n}${c.s?" "+c.s:""} ${c.p.d}`.trim()).join(" + ");
+  p.d = comps.map(c => (c.p.x && c.q % c.p.x === 0 ? `${c.q/c.p.x} ${envN(c.p,c.q/c.p.x)} de ` : `${c.q} `) + `${c.p.n.includes("/") && c.s ? c.s : c.p.n + (c.s?" "+c.s:"")} ${c.p.d}`.trim()).join(" + ");
   const sep = comps.reduce((s,c)=>s + c.q*precioU(c.p,c.q), 0);
   p.antes = sep > p.precio ? Math.round(sep) : 0;
   p.icons = [...new Set(comps.map(c=>CAT(c.p.cat).e))].join("");
