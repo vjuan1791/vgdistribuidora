@@ -482,6 +482,10 @@ const CATEGORIAS = {
 
 const PRODUCTOS = [
   // Combos (el orden de acá es el orden en la página)
+  {id: "combo-brindis", cat: "Combos", n: "Brindis de Fiestas", d: "", precio: 125900.0, lleva: [["chandon", 6], ["santa-julia-chenin-dulce", 6]], destacado: true, badge: "🎄 Fiestas", img: "fotos/combo-brindis.jpg"},
+  {id: "combo-navidad-dulce", cat: "Combos", n: "Navidad dulce", d: "", precio: 71900.0, lleva: [["santa-julia-chenin-dulce", 6], ["cosecha-tardia", 6]], badge: "🎄 Últimas 3 · hasta agotar stock", img: "fotos/combo-navidad-dulce.jpg"},
+  {id: "combo-previa", cat: "Combos", n: "Previa de Fin de Año", d: "", precio: 74900.0, lleva: [["dr-lemon", 12], ["speed-chico", 24]], badge: "🎄 Fiestas", img: "fotos/combo-previa.jpg"},
+  {id: "combo-porrones", cat: "Combos", n: "Porrones de Fiestas", d: "", precio: 125900.0, lleva: [["stella-330", 24], ["corona-330", 24]], badge: "🎄 Fiestas", img: "fotos/combo-cervecero-fiestas.jpg"},
   {id: "combo-fernet", cat: "Combos", n: "Fernet + Coca", d: "", precio: 241900.0, lleva: [["fernet-750", 12], ["coca-25", 12]], destacado: true, img: "fotos/combo-fernet.jpg"},
   {id: "combo-vittone", cat: "Combos", n: "Vittone + Coca 1,5", d: "", precio: 97900.0, lleva: [["fernet-vittone", 12], ["linea-15", 12, "Coca-Cola"]], img: "fotos/combo-vittone.jpg"},
   {id: "combo-campari", cat: "Combos", n: "Campari + Cepita", d: "", precio: 89900.0, lleva: [["campari", 6], ["cepita-15", 8, "Naranja"]], img: "fotos/combo-campari.jpg"},
@@ -869,7 +873,7 @@ function card(p){
     return `<div class="item combo${n?" has":""}" data-id="${esc(p.id)}" style="${catVars(p.cat)}">
       <div class="pic${p.img?" foto":""}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:`<span aria-hidden="true">${p.icons||"🎁"}</span>`}</div>
       <div class="info">
-        <div><span class="ctag">Combo</span>${p.top?TOPB:""}<div class="n">${esc(p.n)}</div><div class="d">Trae: ${esc(p.d)}</div></div>
+        <div><span class="ctag">Combo</span>${p.top?TOPB:""}${p.badge?`<span class="topb liq">${esc(p.badge)}</span>`:""}<div class="n">${esc(p.n)}</div><div class="d">Trae: ${esc(p.d)}</div></div>
         <div class="price">${fmt(p.precio)}${p.antes?` <s class="antes">${fmt(p.antes)}</s>`:""}</div>
         ${p.antes?`<div class="tip">Ahorrás ${fmt(p.antes-p.precio)} llevando el combo</div>`:""}
         <div class="ctrl">${controles(p, p.id, n)}</div>
