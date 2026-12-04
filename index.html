@@ -235,6 +235,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .panel{background:var(--card);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;
   padding:22px max(18px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
 .panel h3{margin:0;font-weight:600;font-size:1.25rem;text-align:center;color:var(--navy)}
+.panel{padding-top:10px!important}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;position:sticky;top:-10px;background:var(--card);z-index:3;padding:6px 0 4px;margin-top:-4px}
+.grab{width:100%;height:22px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.grab i{display:block;width:44px;height:5px;border-radius:99px;background:#c9cfdb}
+.cerrar{position:absolute;right:-6px;top:4px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--navy);font-size:1.3rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cerrar:hover{background:var(--soft)}
 .lines{display:flex;flex-direction:column;gap:10px;border-block:1px solid var(--line);padding-block:14px}
 .ln{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
 .ln span:first-child{min-width:0}
@@ -410,7 +416,7 @@ section.grp h2{display:block;background:none;color:var(--navy);padding:0 0 6px;b
 <div class="sheet" id="sheet" hidden>
   <form class="panel" id="form" novalidate>
     <div id="formView" style="display:contents">
-      <h3>Tu pedido</h3>
+      <div class="ph"><button type="button" class="grab" id="grab" aria-label="Volver a la lista de productos"><i></i></button><h3>Tu pedido</h3><button type="button" class="cerrar" id="cerrar" aria-label="Cerrar y seguir comprando">×</button></div>
       <div class="ship insheet" id="shipS"><div class="ship-txt" id="shipSTxt"></div><div class="ship-bar"><i id="shipSFill"></i></div></div>
       <div class="lines" id="lines"></div>
       <div class="sug" id="sug" hidden></div>
@@ -1111,6 +1117,7 @@ $("sug").addEventListener("wheel", e => {
   if((e.deltaY > 0 && st.scrollLeft < max) || (e.deltaY < 0 && st.scrollLeft > 0)){ st.scrollLeft += e.deltaY; e.preventDefault(); }
 }, {passive:false});
 function openSheet(){
+  if($("sheet").hidden && !(history.state && history.state.vgPedido)){ try{ history.pushState({vgPedido:1}, ""); }catch(e){} }
   pintarPedido();
   $("err").hidden = true;
   $("formView").hidden = false; $("thanks").hidden = true;
@@ -1138,7 +1145,14 @@ $("sug").addEventListener("click", e=>{
     const el = document.querySelector(`.item[data-id="${v.dataset.sver}"]`); if(el) el.scrollIntoView({behavior: quiet?"auto":"smooth", block:"center"}); }
 });
 $("more").addEventListener("click", ()=>{ closeSheet(); document.querySelector(".tools").scrollIntoView({behavior: quiet?"auto":"smooth", block:"start"}); });
-const closeSheet = () => { $("sheet").hidden = true; };
+// Cerrar la ventana del pedido NO borra el pedido: solo vuelve a la lista. También funciona el "atrás" del celular.
+const ocultarSheet = () => { $("sheet").hidden = true; };
+const closeSheet = () => { ocultarSheet(); if(history.state && history.state.vgPedido) history.back(); };
+addEventListener("popstate", () => { if(!$("sheet").hidden) ocultarSheet(); });
+["grab","cerrar"].forEach(id => $(id).addEventListener("click", closeSheet));
+(function(){ let y0 = null; const pn = document.querySelector(".panel");
+  pn.addEventListener("touchstart", e => { y0 = pn.scrollTop <= 0 ? e.touches[0].clientY : null; }, {passive:true});
+  pn.addEventListener("touchend", e => { if(y0 !== null && e.changedTouches[0].clientY - y0 > 90) closeSheet(); y0 = null; }, {passive:true}); })();
 $("go").addEventListener("click", ()=>{ medir("ver-pedido", "Abrió su pedido"); openSheet(); });
 $("back").addEventListener("click", closeSheet);
 $("sheet").addEventListener("click", e=>{ if(e.target.id==="sheet") closeSheet(); });
