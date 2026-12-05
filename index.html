@@ -487,7 +487,7 @@ const pp = (precioPack, x) => precioPack / x;
 const FOTOS = {};   // fotos de productos (se cargan solas desde la carpeta de fotos)
 const ENVIO_GRATIS_DESDE = 70000;   // pedidos desde este monto: envío gratis
 const COSTO_ENVIO = 5000;           // pedidos menores: costo del envío
-const PRECIOS_AL = "03/12";         // fecha de la última actualización de precios (se muestra chiquito arriba)
+const PRECIOS_AL = "04/12";         // fecha de la última actualización de precios (se muestra chiquito arriba)
 const SITIO = "https://vgdistribuidora.com.ar/";
 
 /* El orden de las categorías en la página es el orden de esta lista */
@@ -580,14 +580,14 @@ const PRODUCTOS = [
   // Gaseosas y jugos
   {id: "coca-25", cat: "Gaseosas y jugos", n: "Coca-Cola", d: "2,5 L", env: "pack", x: 6, precio: 4802.17, escalas: [[6, 4366.23], [48, 4289.6], [90, 4252.48]], top: true},
   {id: "coca-3l", cat: "Gaseosas y jugos", n: "Coca-Cola", d: "3 L", env: "pack", x: 6, precio: 5500.0, escalas: [[6, 4980.0], [60, 4820.0]], sinStock: true},
-  {id: "linea-225", cat: "Gaseosas y jugos", n: "Sprite / Fanta / Coca-Cola Zero", d: "2,25 L", env: "pack", x: 6, precio: 4700.0, escalas: [[6, 4375.0]], sabores: ["Sprite", "Fanta", "Coca-Cola Zero"]},
+  {id: "linea-225", cat: "Gaseosas y jugos", n: "Sprite / Fanta / Coca-Cola Zero", d: "2,25 L", env: "pack", x: 6, precio: 4700.0, escalas: [[6, 4375.0]], sabores: ["Sprite", "Fanta", "Coca-Cola Zero"], agotados: ["Coca-Cola Zero"]},
   {id: "linea-15", cat: "Gaseosas y jugos", n: "Coca-Cola / Sprite / Fanta / Zero", d: "1,5 L", env: "pack", x: 6, precio: 3900.0, escalas: [[6, 3590.0], [30, 3460.0]], sabores: ["Coca-Cola", "Sprite", "Fanta", "Coca-Cola Zero"]},
   {id: "linea-500", cat: "Gaseosas y jugos", n: "Coca-Cola / Sprite / Fanta / Zero", d: "500 cc", env: "pack", x: 12, precio: 1661.0, soloEnvase: true, escalas: [[60, 1610.0], [180, 1570.0]], sabores: ["Coca-Cola", "Coca-Cola Zero", "Fanta", "Sprite"]},
   {id: "talca-3l", cat: "Gaseosas y jugos", n: "Talca", d: "3 L", env: "pack", x: 6, precio: 1931.58, soloEnvase: true, escalas: [[90, 1899.61]], sabores: ["Pomelo", "Naranja", "Cola", "Lima"]},
   {id: "fresh-15", cat: "Gaseosas y jugos", n: "Fresh", d: "1,5 L", env: "pack", x: 6, precio: 1423.33, soloEnvase: true, escalas: [[90, 1348.33]], sabores: ["Mix frutal", "Pomelo", "Limonada", "Manzana", "Naranja"]},
   {id: "cepita-1l", cat: "Gaseosas y jugos", n: "Cepita", d: "1 L", env: "pack", x: 6, precio: 2475.0, soloEnvase: true, escalas: [[36, 2356.67]], sabores: ["Naranja", "Durazno"]},
   {id: "cepita-15", cat: "Gaseosas y jugos", n: "Cepita", d: "1,5 L", env: "pack", x: 4, precio: 3395.0, soloEnvase: true, escalas: [[24, 3270.0]], sabores: ["Naranja", "Durazno"]},
-  {id: "ades", cat: "Gaseosas y jugos", n: "Ades", d: "", env: "caja", x: 8, precio: 2140.0, soloEnvase: true, escalas: [[40, 1960.0]], sabores: ["Manzana", "Frutas tropicales"], destacado: true},
+  {id: "ades", cat: "Gaseosas y jugos", n: "Ades", d: "", env: "caja", x: 8, precio: 2140.0, soloEnvase: true, escalas: [[40, 1960.0]], sabores: ["Manzana", "Frutas tropicales"], destacado: true, sinStock: true},
   {id: "soda-botella", cat: "Gaseosas y jugos", n: "Soda en botella", d: "", env: "pack", x: 6, precio: 1323.33, soloEnvase: true},
   {id: "soda-sifon", cat: "Gaseosas y jugos", n: "Soda sifón talca", d: "", env: "pack", x: 6, precio: 1823.33, soloEnvase: true},
   {id: "agua-nihuil", cat: "Gaseosas y jugos", n: "Agua Nihuil", d: "600 ml", env: "pack", x: 12, precio: 900.0, escalas: [[12, 820.0], [36, 780.0]]},
@@ -597,7 +597,7 @@ const PRODUCTOS = [
   // Energizantes
   {id: "monster", cat: "Energizantes", n: "Monster", d: "", env: "pack", x: 6, precio: 3107.14, escalas: [[6, 2837.86], [60, 2786.07]], sabores: ["Blanco", "Negro", "Rosado", "Mango Loco"], destacado: true},
   {id: "redbull-250", cat: "Energizantes", n: "Red Bull", d: "250 ml", env: "bandeja", x: 24, precio: 2900.0, escalas: [[24, 2440.0], [72, 2340.0]], badge: "🔥 Promo", destacado: true},
-  {id: "speed-473", cat: "Energizantes", n: "Speed", d: "473 cc", env: "pack", x: 12, precio: 2500.0, escalas: [[12, 2340.0], [60, 2280.0]], sabores: ["Original", "Tropical"]},
+  {id: "speed-473", cat: "Energizantes", n: "Speed", d: "473 cc", env: "pack", x: 12, precio: 2521.37, escalas: [[12, 2360.0], [60, 2299.49]], sabores: ["Original", "Tropical"]},
   {id: "speed-chico", cat: "Energizantes", n: "Speed chico", d: "", env: "pack", x: 24, precio: 1690.0, escalas: [[24, 1490.0], [120, 1380.0]]},
 
   // Cervezas
