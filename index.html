@@ -319,6 +319,8 @@ body.navidad .pr-tag::before{content:"🎄 "}
 .promo .pr-price{font-size:1.9rem;font-weight:600;color:#e8c27a;line-height:1.1;font-variant-numeric:tabular-nums}
 .promo .pr-img{flex:none;width:100px;height:120px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;transform:rotate(3deg);box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .promo .pr-img img{max-width:100%;max-height:100%;object-fit:contain}
+.promo .pr-img[hidden]{display:none}
+.pr-dots{display:flex;gap:5px;margin-top:6px}.pr-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.pr-dots i.on{background:#e8c27a}
 /* Destacados con foto */
 .feat .fimg{height:128px;margin:-16px -16px 6px;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);padding:10px;border-radius:20px 20px 0 0;overflow:hidden}
 .feat .fimg img{max-height:100%;max-width:100%;object-fit:contain}
@@ -366,7 +368,7 @@ section.grp h2{display:block;background:none;color:var(--navy);padding:0 0 6px;b
 
 <div class="wrap pad">
 
-  <button type="button" class="promo" id="promo" hidden><span class="pr-body"><span class="pr-tag">Promo de la semana</span><b id="promoTit"></b><span class="pr-price" id="promoPrecio"></span><span id="promoTxt"></span><span class="pr-go">Ver promo →</span></span><span class="pr-img" id="promoImgBox"><img id="promoImg" alt=""></span></button>
+  <button type="button" class="promo" id="promo" hidden><span class="pr-body"><span class="pr-tag">Promo de la semana</span><b id="promoTit"></b><span class="pr-price" id="promoPrecio"></span><span id="promoTxt"></span><span class="pr-go">Ver promo →</span><span class="pr-dots" id="promoDots"></span></span><span class="pr-img" id="promoImgBox"><img id="promoImg" alt=""></span></button>
 
   <div class="again" id="repeat" hidden>
     <div class="ag-ic" aria-hidden="true">🔁</div>
@@ -487,7 +489,7 @@ const pp = (precioPack, x) => precioPack / x;
 const FOTOS = {};   // fotos de productos (se cargan solas desde la carpeta de fotos)
 const ENVIO_GRATIS_DESDE = 70000;   // pedidos desde este monto: envío gratis
 const COSTO_ENVIO = 5000;           // pedidos menores: costo del envío
-const PRECIOS_AL = "04/12";         // fecha de la última actualización de precios (se muestra chiquito arriba)
+const PRECIOS_AL = "07/12";         // fecha de la última actualización de precios (se muestra chiquito arriba)
 const SITIO = "https://vgdistribuidora.com.ar/";
 
 /* El orden de las categorías en la página es el orden de esta lista */
@@ -546,7 +548,7 @@ const PRODUCTOS = [
 
   // Vodka y otros
   {id: "smirnoff", cat: "Vodka y otros", n: "Smirnoff", d: "", env: "caja", x: 6, precio: 9290.0, escalas: [[6, 8580.0], [18, 8250.0]], sabores: ["Raspberry", "Manzana verde", "Tropical", "Sandía"]},
-  {id: "skyy", cat: "Vodka y otros", n: "Skyy", d: "", env: "caja", x: 12, precio: 9290.0, escalas: [[12, 8790.0], [36, 8570.0]], sabores: ["Común", "Raspberry", "Apricot", "Ananá"], top: true},
+  {id: "skyy", cat: "Vodka y otros", n: "Skyy", d: "", env: "caja", x: 12, precio: 9290.0, escalas: [[12, 8640.0], [36, 8570.0]], badge: "🔥 Promo de la semana", sabores: ["Común", "Raspberry", "Apricot", "Ananá"], top: true},
   {id: "skyy-cosmic", cat: "Vodka y otros", n: "Skyy Cosmic", d: "", env: "caja", x: 12, precio: 9290.0, escalas: [[12, 8790.0], [36, 8570.0]]},
   {id: "skyy-jungle", cat: "Vodka y otros", n: "Skyy Jungle", d: "", env: "caja", x: 12, precio: 9740.0, escalas: [[12, 8990.0], [36, 8750.0]]},
   {id: "plato-volador", cat: "Vodka y otros", n: "Plato Volador", d: "", env: "caja", x: 6, precio: 7290.0, escalas: [[6, 6780.0], [18, 6160.0]], sabores: ["Berry", "Chupetín Galáctico", "Fucking Chicle", "Manzana verde", "Uva", "Caramelo"], destacado: true},
@@ -608,9 +610,9 @@ const PRODUCTOS = [
   {id: "heineken-laton", cat: "Cervezas", n: "Heineken latón", d: "", env: "bandeja", x: 24, precio: 3960.0, escalas: [[48, 3624.0]]},
   {id: "patagonia-730", cat: "Cervezas", n: "Patagonia", d: "730 cc", env: "pack", x: 6, precio: 4700.0, escalas: [[6, 4290.0], [24, 4160.0]], sabores: ["24.7", "Vera IPA", "Amber Lager"], agotados: ["Vera IPA", "Amber Lager"]},
   {id: "quilmes-1l", cat: "Cervezas", n: "Quilmes", d: "1 L", env: "cajón", x: 12, precio: 3191.67, soloEnvase: true, escalas: [[60, 2915.0]]},
-  {id: "quilmes-710", cat: "Cervezas", n: "Quilmes", d: "710 cc", env: "bandeja", x: 16, precio: 2820.0, escalas: [[16, 2593.0], [64, 2460.0]]},
-  {id: "quilmes-lata", cat: "Cervezas", n: "Quilmes lata", d: "473 cc", env: "bandeja", x: 24, precio: 1900.0, escalas: [[24, 1735.0], [72, 1670.0]], top: true},
-  {id: "schneider-laton", cat: "Cervezas", n: "Schneider latón", d: "", env: "bandeja", x: 24, precio: 2600.0, escalas: [[24, 2290.0], [96, 2180.0]], top: true, destacado: true},
+  {id: "quilmes-710", cat: "Cervezas", n: "Quilmes latón", d: "710 cc", env: "bandeja", x: 16, precio: 2820.0, escalas: [[16, 2593.0], [64, 2460.0]], badge: "🔥 Promo de la semana", destacado: true},
+  {id: "quilmes-lata", cat: "Cervezas", n: "Quilmes lata", d: "473 cc", env: "bandeja", x: 24, precio: 1900.0, escalas: [[24, 1735.0], [72, 1670.0]], top: true, badge: "🔥 Promo de la semana", destacado: true},
+  {id: "schneider-laton", cat: "Cervezas", n: "Schneider latón", d: "", env: "bandeja", x: 24, precio: 2600.0, escalas: [[24, 2290.0], [96, 2180.0]], top: true, destacado: true, badge: "🔥 Promo de la semana"},
   {id: "schneider-lata", cat: "Cervezas", n: "Schneider lata", d: "473 cc", env: "bandeja", x: 24, precio: 1900.0, escalas: [[24, 1624.0]]},
   {id: "dominga", cat: "Cervezas", n: "Dominga", d: "", env: "pack", x: 6, precio: 1340.0, destacado: true},
 
@@ -1297,20 +1299,31 @@ const actualizarFlechas = () => flechas.forEach(f=>f());
 addEventListener("resize", actualizarFlechas);
 const _render = render; render = function(){ _render(); actualizarFlechas(); };
 
-// Promo de la semana (se cambia acá: si "activa" es false o pasó la fecha "hasta", no se muestra)
-const PROMO = {activa: true, titulo: "Santa Julia", precio: "$ 4.400 c/u", texto: "Llevando 3 cajas · mezclá Malbec, Malbec-Cabernet y Cabernet", id: "santa-julia", hasta: ""};
+// Promo de la semana (se cambia acá: poné los id de los productos en "ids"; si "activa" es false o pasó la fecha "hasta", no se muestra)
+// El precio sale solo del precio de caja/bandeja/pack del producto, así nunca queda distinto.
+const PROMO = {activa: true, ids: ["quilmes-710", "quilmes-lata", "schneider-laton", "skyy"], hasta: ""};
 (function(){
   const hoy = new Date(Date.now() - 3*3600e3).toISOString().slice(0,10);
-  if(!PROMO.activa || (PROMO.hasta && hoy > PROMO.hasta) || !POR_ID[PROMO.id]) return;
-  $("promoTit").textContent = PROMO.titulo; $("promoTxt").textContent = PROMO.texto; $("promo").hidden = false;
-  $("promoPrecio").textContent = PROMO.precio || "";
-  const fp = fotoDe(POR_ID[PROMO.id]);
-  if(fp){ $("promoImg").onerror = () => $("promoImgBox").remove(); $("promoImg").src = fp; } else $("promoImgBox").remove();
+  const lista = (PROMO.ids||[]).map(id=>POR_ID[id]).filter(p=>p && !p.sinStock);
+  if(!PROMO.activa || (PROMO.hasta && hoy > PROMO.hasta) || !lista.length) return;
+  let i = 0, actual = lista[0], timer = null;
+  const mostrar = () => {
+    const p = actual = lista[i];
+    $("promoTit").textContent = p.n + (p.d ? " " + p.d : "");
+    $("promoPrecio").textContent = fmt(precioCaja(p)) + " c/u";
+    $("promoTxt").textContent = p.x ? `Llevando ${envEl(p)} de ${p.x}` : "";
+    const box = $("promoImgBox"), fp = fotoDe(p);
+    if(fp){ box.hidden = false; $("promoImg").onerror = () => box.hidden = true; $("promoImg").src = fp; } else box.hidden = true;
+    $("promoDots").innerHTML = lista.length > 1 ? lista.map((_,k)=>`<i${k===i?' class="on"':''}></i>`).join("") : "";
+  };
+  mostrar(); $("promo").hidden = false;
+  if(lista.length > 1 && !quiet) timer = setInterval(()=>{ i = (i+1) % lista.length; mostrar(); }, 3500);
   $("promo").addEventListener("click", ()=>{
     medir("promo-semana", "Tocó la promo de la semana");
     cat = "Todo"; q = ""; $("q").value = ""; document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed", x.dataset.c==="Todo")); render();
-    const el = document.querySelector(`.item[data-id="${PROMO.id}"]`);
+    const el = document.querySelector(`.item[data-id="${actual.id}"]`);
     if(el){ el.scrollIntoView({behavior: quiet?"auto":"smooth", block:"center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+    if(timer){ clearInterval(timer); timer = setInterval(()=>{ i = (i+1) % lista.length; mostrar(); }, 3500); }
   });
 })();
 
