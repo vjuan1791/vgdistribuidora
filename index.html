@@ -346,7 +346,7 @@ section.grp h2{display:block;background:none;color:var(--navy);padding:0 0 6px;b
 .share:hover{color:var(--navy)}
 @media (max-width:380px){.row2{grid-template-columns:1fr}.item{grid-template-columns:72px 1fr}.pic{width:72px;height:72px;font-size:1.8rem}}
 
-/* ===== Menú de 3 líneas + "¿Qué necesitás?" ===== */
+/* ===== Menú de 3 líneas + "¿Qué vas a pedir hoy?" ===== */
 .mbtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;z-index:15;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(15,27,61,.92);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(15,27,61,.25)}
 .mbtn svg{width:24px;height:24px}
 .mback{position:fixed;inset:0;z-index:60;background:rgba(10,16,35,.5);opacity:0;pointer-events:none;transition:opacity .2s}
@@ -363,7 +363,8 @@ body.mopen .mdraw{transform:none}
 .mlist i svg{width:18px;height:18px}
 .mlist .mpro{color:#8a6a1f}.mlist .mpro i{background:#fbf0d6;color:#8a6a1f}
 .qn{margin:16px 0 4px}
-.qn h2{margin:0 0 8px;font-size:1.1rem;color:var(--navy)}
+.qn h2{margin:0 0 2px;font-size:1.1rem;color:var(--navy)}
+.qn .qsub{margin:0 0 10px;font-size:.88rem;color:#6b7280}
 .qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 @media (min-width:640px){.qgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}}
 @media (min-width:900px){.qgrid{grid-template-columns:repeat(7,minmax(0,1fr))}}
@@ -423,7 +424,7 @@ body.mopen .mdraw{transform:none}
 
   <div class="draft" id="draft">Página en preparación: estamos terminando de cargar los productos.</div>
 
-  <section class="qn" id="qn"><h2>¿Qué necesitás?</h2><div class="qgrid" id="qgrid"></div></section>
+  <section class="qn" id="qn"><h2>¿Qué vas a pedir hoy?</h2><p class="qsub">Tocá una sección para ver los productos</p><div class="qgrid" id="qgrid"></div></section>
 
   <div class="dest" id="dest">
     <h2>Destacados</h2>
@@ -1413,7 +1414,7 @@ render();
     if(el){ el.scrollIntoView({block:"center"}); el.classList.add("flash"); } }, 300);
 })();
 
-/* ===== Menú de 3 líneas + "¿Qué necesitás?" ===== */
+/* ===== Menú de 3 líneas + "¿Qué vas a pedir hoy?" ===== */
 (function(){
   const IC = {
     "Combos":"M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8",
