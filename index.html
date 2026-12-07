@@ -345,8 +345,53 @@ section.grp h2{display:block;background:none;color:var(--navy);padding:0 0 6px;b
 .share svg{width:15px;height:15px}
 .share:hover{color:var(--navy)}
 @media (max-width:380px){.row2{grid-template-columns:1fr}.item{grid-template-columns:72px 1fr}.pic{width:72px;height:72px;font-size:1.8rem}}
+
+/* ===== Menú de 3 líneas + "¿Qué necesitás?" ===== */
+.mbtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:10px;z-index:40;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(15,27,61,.92);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(15,27,61,.25)}
+.mbtn svg{width:24px;height:24px}
+.mback{position:fixed;inset:0;z-index:60;background:rgba(10,16,35,.5);opacity:0;pointer-events:none;transition:opacity .2s}
+.mdraw{position:fixed;top:0;left:0;bottom:0;z-index:61;width:min(300px,84vw);background:#fff;box-shadow:6px 0 28px rgba(0,0,0,.2);transform:translateX(-105%);transition:transform .22s ease;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+body.mopen .mback{opacity:1;pointer-events:auto}
+body.mopen .mdraw{transform:none}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:14px 10px 14px 18px;border-bottom:1px solid var(--line)}
+.mhead b{font-size:1.1rem;color:var(--navy)}
+.mx{width:44px;height:44px;border:0;background:none;font-size:1.8rem;line-height:1;color:var(--ink);cursor:pointer}
+.mlist{display:flex;flex-direction:column;padding:10px}
+.mlist a,.mlist button{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 12px;border-radius:12px;border:0;background:none;font:inherit;font-size:1.05rem;font-weight:500;color:var(--ink);text-decoration:none;text-align:left;cursor:pointer}
+.mlist a:hover,.mlist button:hover{background:var(--soft)}
+.mlist i{width:34px;height:34px;flex:none;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--navy)}
+.mlist i svg{width:18px;height:18px}
+.mlist .mpro{color:#8a6a1f}.mlist .mpro i{background:#fbf0d6;color:#8a6a1f}
+.qn{margin:16px 0 4px}
+.qn h2{margin:0 0 8px;font-size:1.1rem;color:var(--navy)}
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+@media (min-width:640px){.qgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}}
+@media (min-width:900px){.qgrid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.qt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;padding:7px 2px;border-radius:13px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:.78rem;font-weight:500;line-height:1.15;color:var(--ink);text-align:center;cursor:pointer;transition:transform .12s}
+.qt:active{transform:scale(.97)}
+.qt i{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--ct);color:var(--c)}
+.qt i svg{width:17px;height:17px}
+.qt[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset;background:var(--card);color:var(--ink)}
+.tools .scr{display:none}
+.tools #q{margin-left:48px;width:calc(100% - 48px)}
+.filt{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.95rem;color:var(--muted)}
+.filt b{color:var(--ink)}
+.filt button{border:0;background:var(--navy);color:#fff;font:inherit;font-size:.9rem;padding:7px 12px;border-radius:999px;cursor:pointer}
 </style>
 
+
+<button type="button" class="mbtn" id="mbtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mdraw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="mback" id="mback"></div>
+<nav class="mdraw" id="mdraw" aria-label="Menú" inert>
+  <div class="mhead"><b>VG Distribuidora</b><button type="button" class="mx" id="mx" aria-label="Cerrar menú">×</button></div>
+  <div class="mlist">
+    <button type="button" data-m="todo"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></i>Ver todos los productos</button>
+    <button type="button" data-m="secc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i>Elegir una sección</button>
+    <button type="button" data-m="promo" class="mpro" id="mPromo" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg></i>Promo de la semana</button>
+    <button type="button" data-m="rep" id="mRep" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg></i>Repetir mi último pedido</button>
+    <a data-m="wa" id="mWa" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></i>Escribinos por WhatsApp</a>
+  </div>
+</nav>
 <div class="deco" aria-hidden="true"></div>
 
 <div class="hero">
@@ -378,6 +423,8 @@ section.grp h2{display:block;background:none;color:var(--navy);padding:0 0 6px;b
 
   <div class="draft" id="draft">Página en preparación: estamos terminando de cargar los productos.</div>
 
+  <section class="qn" id="qn"><h2>¿Qué necesitás?</h2><div class="qgrid" id="qgrid"></div></section>
+
   <div class="dest" id="dest">
     <h2>Destacados</h2>
     <div class="scr"><button type="button" class="arr l" data-for="strip" aria-label="Ver destacados anteriores">‹</button><div class="strip" id="strip"></div><button type="button" class="arr r" data-for="strip" aria-label="Ver más destacados">›</button></div>
@@ -385,6 +432,7 @@ section.grp h2{display:block;background:none;color:var(--navy);padding:0 0 6px;b
 
   <div class="tools">
     <input id="q" type="search" placeholder="🔍 Buscar: fernet, coca, malbec…" autocomplete="off" aria-label="Buscar producto">
+    <div class="filt" id="filt" hidden><span>Viendo: <b id="filtN"></b></span><button type="button" id="filtX">Ver todo</button></div>
     <div class="scr"><button type="button" class="arr l sm" data-for="cats" aria-label="Ver categorías anteriores">‹</button><div class="cats" id="cats"></div><button type="button" class="arr r sm" data-for="cats" aria-label="Ver más categorías">›</button></div>
   </div>
 
@@ -1363,6 +1411,69 @@ render();
   if(!POR_ID[id]) return;
   setTimeout(()=>{ const el = document.querySelector(`.item[data-id="${id.replace(/"/g,"")}"]`);
     if(el){ el.scrollIntoView({block:"center"}); el.classList.add("flash"); } }, 300);
+})();
+
+/* ===== Menú de 3 líneas + "¿Qué necesitás?" ===== */
+(function(){
+  const IC = {
+    "Combos":"M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8",
+    "Fernet y amargos":"M10 2h4v4l2 3v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z",
+    "Cervezas":"M5 6h10v14H5zM15 9h3v7h-3M8 10v6M12 10v6",
+    "Gaseosas y jugos":"M6 3h12l-2 18H8zM6 8h12",
+    "Aperitivos y espumantes":"M8 2h8l-1 7a3 3 0 0 1-6 0zM12 12v8M8 21h8",
+    "Vodka y otros":"M5 4h14l-7 8zM12 12v8M8 21h8",
+    "Energizantes":"M13 2L4 14h7l-1 8 9-12h-7z",
+    "Vinos":"M8 2h8v5a4 4 0 0 1-8 0zM12 11v9M8 21h8",
+    "Gin":"M5 4h14l-7 8zM12 12v8M8 21h8",
+    "Whisky y licores":"M6 6h12l-1 14H7zM6 11h12",
+    "Nuevos":"M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z",
+    "Almacén":"M3 9h18l-2 11H5zM8 9l4-6 4 6",
+    "Sidras":"M12 7c-3-2-7 0-7 5s3 9 7 8c4 1 7-3 7-8s-4-7-7-5zM12 7c0-2 1-4 3-4"
+  };
+  const ico = c => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${IC[c]||IC["Combos"]}"/></svg>`;
+  const corto = c => ({"Fernet y amargos":"Fernet","Gaseosas y jugos":"Gaseosas","Aperitivos y espumantes":"Aperitivos","Vodka y otros":"Vodka","Whisky y licores":"Whisky"}[c]||c);
+  const elegir = (c, ir) => {
+    cat = c; q = ""; $("q").value = "";
+    document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed", x.dataset.c===cat));
+    render();
+    if(ir){ const t = document.querySelector(".tools"); if(t) t.scrollIntoView({behavior: quiet?"auto":"smooth", block:"start"}); }
+  };
+  $("qgrid").innerHTML = cats.filter(c=>c!=="Todo").map(c=>`<button type="button" class="cat qt" aria-pressed="false" data-c="${esc(c)}" style="${catVars(c)}"><i>${ico(c)}</i>${esc(corto(c))}</button>`).join("");
+  $("qgrid").addEventListener("click", e=>{
+    const b = e.target.closest(".qt"); if(!b) return;
+    medir("seccion/" + norm(b.dataset.c).replace(/ /g,"-"), "Tocó sección " + b.dataset.c);
+    elegir(b.dataset.c, true);
+  });
+  $("filtX").addEventListener("click", ()=>elegir("Todo", false));
+  const _render = render;
+  render = function(){
+    _render.apply(this, arguments);
+    const f = $("filt"); if(f){ f.hidden = (cat==="Todo"); $("filtN").textContent = cat; }
+    // Con una sección elegida, los destacados pasan al final (después de los productos)
+    const d = $("dest"), t = document.querySelector(".tools"), l = $("list");
+    if(d && t && l){
+      if(cat==="Todo"){ if(d.nextElementSibling !== t) t.before(d); }
+      else if(l.nextElementSibling !== d) l.after(d);
+    }
+  };
+  render();
+
+  const body = document.body, dr = $("mdraw"), mb = $("mbtn");
+  const abrir = () => { $("mPromo").hidden = $("promo").hidden; $("mRep").hidden = !leerUltimo(); body.classList.add("mopen"); dr.inert = false; mb.setAttribute("aria-expanded","true"); setTimeout(()=>$("mx").focus(), 50); };
+  const cerrar = () => { body.classList.remove("mopen"); dr.inert = true; mb.setAttribute("aria-expanded","false"); };
+  mb.addEventListener("click", abrir);
+  $("mx").addEventListener("click", cerrar);
+  $("mback").addEventListener("click", cerrar);
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape" && body.classList.contains("mopen")) cerrar(); });
+  $("mWa").href = $("helpFab").href || "#";
+  dr.addEventListener("click", e=>{
+    const b = e.target.closest("[data-m]"); if(!b) return;
+    const m = b.dataset.m; cerrar();
+    if(m==="todo") elegir("Todo", true);
+    else if(m==="secc") $("qn").scrollIntoView({behavior: quiet?"auto":"smooth", block:"start"});
+    else if(m==="promo") $("promo").click();
+    else if(m==="rep") $("repBtn").click();
+  });
 })();
 </script>
 
