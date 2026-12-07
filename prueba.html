@@ -362,15 +362,15 @@ body.mopen .mdraw{transform:none}
 .mlist i{width:34px;height:34px;flex:none;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--navy)}
 .mlist i svg{width:18px;height:18px}
 .mlist .mpro{color:#8a6a1f}.mlist .mpro i{background:#fbf0d6;color:#8a6a1f}
-.qn{margin:18px 0 4px}
-.qn h2{margin:0 0 10px;font-size:1.2rem;color:var(--navy)}
-.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media (min-width:640px){.qgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (min-width:900px){.qgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.qt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:88px;padding:8px 4px;border-radius:16px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:.9rem;font-weight:500;line-height:1.15;color:var(--ink);text-align:center;cursor:pointer;transition:transform .12s}
+.qn{margin:16px 0 4px}
+.qn h2{margin:0 0 8px;font-size:1.1rem;color:var(--navy)}
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+@media (min-width:640px){.qgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}}
+@media (min-width:900px){.qgrid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.qt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;padding:7px 2px;border-radius:13px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:.78rem;font-weight:500;line-height:1.15;color:var(--ink);text-align:center;cursor:pointer;transition:transform .12s}
 .qt:active{transform:scale(.97)}
-.qt i{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--ct);color:var(--c)}
-.qt i svg{width:21px;height:21px}
+.qt i{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--ct);color:var(--c)}
+.qt i svg{width:17px;height:17px}
 .qt[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset;background:var(--card);color:var(--ink)}
 .tools .scr{display:none}
 .tools #q{margin-left:48px;width:calc(100% - 48px)}
@@ -1431,7 +1431,7 @@ render();
     "Sidras":"M12 7c-3-2-7 0-7 5s3 9 7 8c4 1 7-3 7-8s-4-7-7-5zM12 7c0-2 1-4 3-4"
   };
   const ico = c => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${IC[c]||IC["Combos"]}"/></svg>`;
-  const corto = c => ({"Aperitivos y espumantes":"Aperitivos y espumantes"}[c]||c);
+  const corto = c => ({"Fernet y amargos":"Fernet","Gaseosas y jugos":"Gaseosas","Aperitivos y espumantes":"Aperitivos","Vodka y otros":"Vodka","Whisky y licores":"Whisky"}[c]||c);
   const elegir = (c, ir) => {
     cat = c; q = ""; $("q").value = "";
     document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed", x.dataset.c===cat));
