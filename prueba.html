@@ -1449,6 +1449,12 @@ render();
   render = function(){
     _render.apply(this, arguments);
     const f = $("filt"); if(f){ f.hidden = (cat==="Todo"); $("filtN").textContent = cat; }
+    // Con una sección elegida, los destacados pasan al final (después de los productos)
+    const d = $("dest"), t = document.querySelector(".tools"), l = $("list");
+    if(d && t && l){
+      if(cat==="Todo"){ if(d.nextElementSibling !== t) t.before(d); }
+      else if(l.nextElementSibling !== d) l.after(d);
+    }
   };
   render();
 
