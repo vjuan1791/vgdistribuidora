@@ -24,6 +24,13 @@ body.navidad .dest::before{content:"";position:absolute;left:18px;right:18px;top
 body.navidad .dest h2{margin-top:14px}
 body.navidad .dest h2::before{content:"🎄 "}
 @media (prefers-reduced-motion:no-preference){ body.navidad .dest::before{animation:luces 2.4s ease-in-out infinite} @keyframes luces{0%,100%{opacity:1}50%{opacity:.55}} }
+
+/* Pedido: botón fijo abajo, campos que faltan y aviso de pedido sin enviar */
+.fijo{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom,0px));margin:0 -18px calc(-22px - env(safe-area-inset-bottom,0px));border-radius:0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));font-size:1.05rem;box-shadow:0 -4px 14px rgba(15,27,61,.12);z-index:3}
+label input.falta{border:2px solid #d4343f;background:#fff5f5}
+.faltatxt{color:#d4343f;font-size:.82rem;font-weight:600}
+.pend{border-color:var(--ok);background:var(--okbg);margin:0 0 14px}
+.pend .btn{background:var(--ok)}
 </style><title>VG Distribuidora · Pedí las bebidas para tu negocio</title>
 <meta name="description" content="Pedí las bebidas para tu negocio. Armá tu pedido en 1 minuto y llega por WhatsApp. Envío gratis desde $70.000, de lunes a sábado.">
 <meta property="og:type" content="website">
@@ -440,6 +447,11 @@ body.mopen .mdraw{transform:none}
 
 <div class="wrap pad">
 
+  <div class="again pend" id="pend" hidden>
+    <div class="ag-ic" aria-hidden="true">🛒</div>
+    <div class="ag-tx"><b>Tenés un pedido sin enviar</b><span id="pendTxt"></span></div>
+    <button type="button" class="btn" id="pendBtn">Terminar</button>
+  </div>
   <button type="button" class="promo" id="promo" hidden><span class="pr-body"><span class="pr-tag">Promo de la semana</span><b id="promoTit"></b><span class="pr-price" id="promoPrecio"></span><span id="promoTxt"></span><span class="pr-go">Ver promo →</span><span class="pr-dots" id="promoDots"></span></span><span class="pr-img" id="promoImgBox"><img id="promoImg" alt=""></span></button>
 
   <div class="again" id="repeat" hidden>
@@ -515,6 +527,7 @@ body.mopen .mdraw{transform:none}
         <button type="button" class="ghost" id="back">Seguir comprando</button>
         <button type="submit" class="btn wa">Enviar pedido por WhatsApp</button>
       </div>
+      <button type="button" class="btn wa fijo" id="aDatos" hidden>Completar datos y enviar ↓</button>
     </div>
     <div class="thanks" id="thanks" hidden>
       <div class="big">🎉</div>
@@ -1205,7 +1218,7 @@ $("sug").addEventListener("wheel", e => {
 function openSheet(){
   if($("sheet").hidden && !(history.state && history.state.vgPedido)){ try{ history.pushState({vgPedido:1}, ""); }catch(e){} }
   pintarPedido();
-  $("err").hidden = true;
+  $("err").hidden = true; $("pend").hidden = true;
   $("formView").hidden = false; $("thanks").hidden = true;
   $("sheet").hidden = false;
   requestAnimationFrame(navSug);
@@ -1259,7 +1272,7 @@ $("form").addEventListener("submit", e=>{
   e.preventDefault();
   const nom = $("nom").value.trim(), dir = $("dir").value.trim();
   const err = m => { $("err").textContent = m; $("err").hidden = false; };
-  if(!nom || !dir) return err("Completá tu nombre y la dirección de entrega.");
+  if(!nom || !dir){ marcarFaltan(); return; }
   if(!/^\d{10,15}$/.test(WHATSAPP)) return err("Todavía falta cargar el número de WhatsApp de VG en la página.");
   const {it,t,envio,total} = totales();
   if(!it.length) return err("Tu pedido está vacío.");
@@ -1330,7 +1343,7 @@ function mostrarRepetir(){
   if(!u || Object.keys(cart).length){ $("repeat").hidden = true; return; }
   const porId = {}; for(const k in u.cart){ const p = POR_ID[kId(k)], g = p && p.grupo ? 'g:'+p.grupo : kId(k); porId[g] = (porId[g]||0) + u.cart[k]; }
   const tot = Object.keys(u.cart).reduce((s,k)=>s + Math.round(u.cart[k]*precioU(POR_ID[kId(k)], porId[POR_ID[kId(k)].grupo ? 'g:'+POR_ID[kId(k)].grupo : kId(k)])), 0);
-  const ids = Object.keys(porId);
+  const ids = [...new Set(Object.keys(u.cart).map(kId))];
   const nombres = ids.slice(0,2).map(id=>POR_ID[id].lleva?"Combo "+POR_ID[id].n:POR_ID[id].n).join(", ") + (ids.length>2?` y ${ids.length-2} más`:"");
   $("repTxt").textContent = `Pedido ${cuando(u.fecha)}: ${nombres} · ${fmt(tot)} con precios de hoy`;
   $("repeat").hidden = false;
@@ -1370,6 +1383,32 @@ actualizarEntrega();
 setInterval(actualizarEntrega, 60e3);
 
 mostrarRepetir();
+
+// Si falta el nombre o la dirección: se marca en rojo y la pantalla va hasta ahí
+function marcarFaltan(){
+  let primero = null;
+  [["nom","Falta tu nombre o el del negocio"],["dir","Falta la dirección de entrega"]].forEach(([id,txt])=>{
+    const el = $(id), lab = el.closest("label"); let m = lab.querySelector(".faltatxt");
+    if(!el.value.trim()){ el.classList.add("falta"); if(!m){ m = document.createElement("span"); m.className = "faltatxt"; m.textContent = txt; lab.appendChild(m); } primero ||= el; }
+  });
+  if(primero){ primero.scrollIntoView({behavior: quiet?"auto":"smooth", block:"center"}); setTimeout(()=>primero.focus({preventScroll:true}), quiet?0:350); }
+  return !primero;
+}
+["nom","dir"].forEach(id => $(id).addEventListener("input", e=>{ if(e.target.value.trim()){ e.target.classList.remove("falta"); const m = e.target.closest("label").querySelector(".faltatxt"); if(m) m.remove(); } }));
+// Botón fijo abajo: lleva a los datos (o envía si ya están completos). Se esconde cuando ya se ve el botón de enviar.
+$("aDatos").addEventListener("click", ()=>{ if(marcarFaltan()) $("form").requestSubmit(); });
+if("IntersectionObserver" in window){
+  new IntersectionObserver(es => es.forEach(e => { $("aDatos").hidden = e.isIntersecting; }), {root: document.querySelector(".panel"), threshold: .3}).observe(document.querySelector(".actions"));
+}
+// Aviso de pedido sin enviar (cuando vuelven a la página con productos cargados)
+function mostrarPendiente(){
+  const {it,t} = totales();
+  if(!it.length){ $("pend").hidden = true; return; }
+  $("pendTxt").textContent = `${it.length} ${it.length===1?"producto":"productos"} · ${fmt(t)}`;
+  $("pend").hidden = false;
+}
+$("pendBtn").addEventListener("click", ()=>{ $("pend").hidden = true; medir("pedido-pendiente", "Volvió a terminar un pedido sin enviar"); $("go").click(); });
+mostrarPendiente();
 // Flechitas para correr Destacados y Categorías con el mouse (en la compu)
 const flechas = [...document.querySelectorAll(".scr")].map(sc=>{
   const el = sc.querySelector(".strip, .cats"), l = sc.querySelector(".arr.l"), r = sc.querySelector(".arr.r");
