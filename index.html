@@ -1,4 +1,30 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>VG Distribuidora · Pedí las bebidas para tu negocio</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Mezclar productos hermanos para llegar a la caja */
+.mezcla{font-size:.86rem;color:var(--ok);font-weight:500;line-height:1.3}
+/* Combos: que se note el ahorro */
+.item.combo .pic{position:relative;overflow:visible}
+.sticker{position:absolute;top:-8px;left:-8px;z-index:2;background:#d4343f;color:#fff;font-size:.72rem;font-weight:700;line-height:1;padding:6px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(212,52,63,.35);transform:rotate(-8deg);letter-spacing:.02em;white-space:nowrap}
+.plabel{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:-4px}
+.ahorro{position:relative;overflow:hidden;align-self:flex-start;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#16774a,#1f9a5f);color:#fff;border-radius:12px;padding:7px 12px 7px 10px;box-shadow:0 2px 8px rgba(22,119,74,.25)}
+.ahorro b{font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums}
+.ahorro span{display:block;font-size:.72rem;opacity:.9;font-weight:500;line-height:1.1}
+.ahorro i{font-style:normal;font-size:1.25rem}
+@media (prefers-reduced-motion:no-preference){
+  .ahorro::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:brillo 3.2s ease-in-out infinite}
+  @keyframes brillo{0%,55%{left:-60%}85%,100%{left:130%}}
+}
+.feat .ahorro{margin-top:2px}
+.feat .ahorro b{font-size:.98rem}
+/* Navidad: marco con lucecitas alrededor de los destacados */
+body.navidad .dest{position:relative;margin-top:26px;padding:6px 12px 12px;border:1.5px solid #e8c27a;border-radius:22px;background:linear-gradient(180deg,#fff8f2,rgba(255,255,255,0) 60%)}
+body.navidad .dest::before{content:"";position:absolute;left:18px;right:18px;top:-8px;height:16px;pointer-events:none;
+  background:radial-gradient(circle,#d4343f 4px,transparent 4.5px) 0 50%/54px 16px repeat-x,
+             radial-gradient(circle,#e3b04b 4px,transparent 4.5px) 18px 50%/54px 16px repeat-x,
+             radial-gradient(circle,#2f8a55 4px,transparent 4.5px) 36px 50%/54px 16px repeat-x}
+body.navidad .dest h2{margin-top:14px}
+body.navidad .dest h2::before{content:"🎄 "}
+@media (prefers-reduced-motion:no-preference){ body.navidad .dest::before{animation:luces 2.4s ease-in-out infinite} @keyframes luces{0%,100%{opacity:1}50%{opacity:.55}} }
+</style><title>VG Distribuidora · Pedí las bebidas para tu negocio</title>
 <meta name="description" content="Pedí las bebidas para tu negocio. Armá tu pedido en 1 minuto y llega por WhatsApp. Envío gratis desde $70.000, de lunes a sábado.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VG Distribuidora">
@@ -597,9 +623,9 @@ const PRODUCTOS = [
 
   // Vodka y otros
   {id: "smirnoff", cat: "Vodka y otros", n: "Smirnoff", d: "", env: "caja", x: 6, precio: 9290.0, escalas: [[6, 8580.0], [18, 8250.0]], sabores: ["Raspberry", "Manzana verde", "Tropical", "Sandía"]},
-  {id: "skyy", cat: "Vodka y otros", n: "Skyy", d: "", env: "caja", x: 12, precio: 9290.0, escalas: [[12, 8640.0], [36, 8570.0]], badge: "🔥 Promo de la semana", sabores: ["Común", "Raspberry", "Apricot", "Ananá"], top: true},
-  {id: "skyy-cosmic", cat: "Vodka y otros", n: "Skyy Cosmic", d: "", env: "caja", x: 12, precio: 9290.0, escalas: [[12, 8790.0], [36, 8570.0]]},
-  {id: "skyy-jungle", cat: "Vodka y otros", n: "Skyy Jungle", d: "", env: "caja", x: 12, precio: 9740.0, escalas: [[12, 8990.0], [36, 8750.0]]},
+  {id: "skyy", cat: "Vodka y otros", n: "Skyy", d: "", grupo: "skyy", env: "caja", x: 12, precio: 9290.0, escalas: [[12, 8640.0], [36, 8570.0]], badge: "🔥 Promo de la semana", sabores: ["Común", "Raspberry", "Apricot", "Ananá"], top: true},
+  {id: "skyy-cosmic", cat: "Vodka y otros", n: "Skyy Cosmic", d: "", grupo: "skyy", env: "caja", x: 12, precio: 9290.0, escalas: [[12, 8790.0], [36, 8570.0]]},
+  {id: "skyy-jungle", cat: "Vodka y otros", n: "Skyy Jungle", d: "", grupo: "skyy", env: "caja", x: 12, precio: 9740.0, escalas: [[12, 8990.0], [36, 8750.0]]},
   {id: "plato-volador", cat: "Vodka y otros", n: "Plato Volador", d: "", env: "caja", x: 6, precio: 7290.0, escalas: [[6, 6780.0], [48, 6160.0]], sabores: ["Berry", "Chupetín Galáctico", "Fucking Chicle", "Manzana verde", "Uva", "Caramelo"], destacado: true},
   {id: "sernova", cat: "Vodka y otros", n: "Sernova", d: "", env: "caja", x: 6, precio: 7500.0, escalas: [[6, 6740.0], [18, 5970.0]]},
   {id: "dr-lemon", cat: "Vodka y otros", n: "Dr. Lemon con vodka", d: "1 L", env: "caja", x: 12, precio: 3940.0, escalas: [[12, 3490.0], [36, 3270.0]], destacado: true},
@@ -742,11 +768,12 @@ function irAEscalon(id, desde, btn){
     const s = vista[id] && ok.includes(vista[id]) ? vista[id] : (ok.find(s=>cart[id+"|"+s]) || ok[0]);
     if(!s) return;
     k = id + "|" + s; vista[id] = s;
-    const otros = qProd(id) - (cart[k]||0);
+    const otros = qPrecio(id) - (cart[k]||0);
     tocar(k, Math.max(p.soloEnvase ? p.x : 1, desde - otros) - (cart[k]||0), btn);
     return;
   }
-  tocar(k, desde - (cart[k]||0), btn);
+  const otros = qPrecio(id) - (cart[k]||0);
+  tocar(k, Math.max(1, desde - otros) - (cart[k]||0), btn);
 }
 
 // Combos: descripción y precio "por separado"
@@ -840,6 +867,10 @@ try{ cart = JSON.parse(localStorage.getItem("vg-carrito")||"{}") || {}; }catch(e
 for(const k in cart){ if(!claveValida(k) || !(cart[k]>0)) delete cart[k]; }
 const save = () => { try{ localStorage.setItem("vg-carrito", JSON.stringify(cart)); }catch(e){} };
 const qProd = id => Object.keys(cart).filter(k=>kId(k)===id).reduce((s,k)=>s+cart[k],0);
+// Para el precio cuenta todo lo del mismo producto (todos los sabores) y, si tiene "grupo",
+// también los productos hermanos (ej. Skyy + Skyy Cosmic + Skyy Jungle se suman para llegar a la caja)
+const hermanos = p => p && p.grupo ? PRODUCTOS.filter(o=>o.grupo===p.grupo && o!==p) : [];
+const qPrecio = id => { const p = POR_ID[id]; return qProd(id) + hermanos(p).reduce((s,o)=>s+qProd(o.id),0); };
 
 const usadas = new Set(PRODUCTOS.flatMap(p=>[p.cat, ...(p.tambien||[])]));
 const cats = ["Todo", ...Object.keys(CATEGORIAS).filter(c=>usadas.has(c)), ...[...usadas].filter(c=>!CATEGORIAS[c])];
@@ -906,7 +937,7 @@ function renderDest(){
       ${(()=>{ const f = fotoDe(p); return f ? `<div class="fimg"><img src="${esc(f)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>` : ""; })()}
       <span class="tag">${esc(p.cat)}${p.top?" · ⭐ El más pedido":""}${p.nuevo?" · 🆕 Nuevo":""}</span>
       <span class="fn">${esc(p.n)}</span>${p.d?`<span class="fd">${esc(p.d)}</span>`:""}
-      ${p.lleva?`<span class="fp">${fmt(p.precio)}</span>${p.antes?`<span class="fd">Por separado <s>${fmt(p.antes)}</s></span>`:""}`
+      ${p.lleva?`<span class="fp">${fmt(p.precio)}</span>${p.antes?`<span class="fd">Por separado <s>${fmt(p.antes)}</s></span><span class="ahorro"><i aria-hidden="true">💰</i><b>Ahorrás ${fmt(p.antes-p.precio)}</b></span>`:""}`
         :`<span class="fp">${fmt(precioCaja(p))} <small>c/u${p.x?` · ${env1(p)} de ${p.x}`:""}</small></span>`}
       ${(()=>{ const T = escalones(p), u = T.find(t=>t.desde===1), m = T.filter(t=>t.desde > (p.x||1))[0]; return u && p.x ? `<span class="fd">Por unidad: ${fmt(u.pu)}</span>` : m ? `<span class="fd">${esc(m.txt.replace(/^./,c=>c.toUpperCase()))}: ${fmt(m.pu)} c/u</span>` : ""; })()}
       ${btn}
@@ -960,28 +991,29 @@ function controles(p, k, n, label){
     ${p.x ? `<button type="button" class="boxbtn" data-k="${esc(k)}" data-a="${p.x}">${envBtn(p)}</button>` : ""}`;
 }
 function card(p){
-  const n = qProd(p.id), e = idxEscala(p,n), pu = precioU(p,n);
+  const n = qProd(p.id), nt = p.lleva ? n : qPrecio(p.id), pu = precioU(p,nt);
   if(p.lleva){
     return `<div class="item combo${n?" has":""}" data-id="${esc(p.id)}" style="${catVars(p.cat)}">
-      <div class="pic${p.img?" foto":""}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:`<span aria-hidden="true">${p.icons||"🎁"}</span>`}</div>
+      <div class="pic${p.img?" foto":""}">${p.antes?`<span class="sticker">OFERTA</span>`:""}${p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:`<span aria-hidden="true">${p.icons||"🎁"}</span>`}</div>
       <div class="info">
         <div><span class="ctag">Combo</span>${p.top?TOPB:""}${p.badge?`<span class="topb liq">${esc(p.badge)}</span>`:""}<div class="n">${esc(p.n)}</div><div class="d">Trae: ${esc(p.d)}</div></div>
+        <div class="plabel">Precio combo</div>
         <div class="price">${fmt(p.precio)}${p.antes?` <s class="antes">${fmt(p.antes)}</s>`:""}</div>
-        ${p.antes?`<div class="tip">💰 Ahorrás ${fmt(p.antes-p.precio)}</div>`:""}
+        ${p.antes?`<div class="ahorro"><i aria-hidden="true">💰</i><div><b>Te ahorrás ${fmt(p.antes-p.precio)}</b><span>frente a comprarlo por separado</span></div></div>`:""}
         <div class="ctrl">${controles(p, p.id, n)}</div>
         ${n>1 ? `<div class="sub2">${n} combos = <b>${fmt(n*p.precio)}</b></div>` : ""}
         ${btnCompartir(p)}
       </div></div>`;
   }
   const T = escalones(p);
-  const act = n ? T.reduce((a,t,i)=> n >= t.desde ? i : a, -1) : -1;
+  const act = nt ? T.reduce((a,t,i)=> nt >= t.desde ? i : a, -1) : -1;
   const tiers = T.length > 1 ? `<div class="tiers">${T.map((t,i)=>`<button type="button" class="tier${i===act?" on":""}" data-tier="${t.desde}" data-id="${esc(p.id)}"${p.sinStock?" disabled":""} aria-label="Llevar ${esc(t.txt)} a ${fmt(t.pu)} c/u"><b>${fmt(t.pu)}</b>${esc(t.txt)}</button>`).join("")}</div>
       <div class="tierhint">Tocá un precio y se carga esa cantidad</div>` : "";
   const pc = precioCaja(p);
   let tip = "";
-  const sig = p.escalas.find(s=>s[0] > n);
-  if(n && sig && (sig[0] - n) <= Math.max(p.x||0, sig[0]/2)){
-    const f = sig[0] - n;
+  const sig = p.escalas.find(s=>s[0] > nt);
+  if(nt && sig && (sig[0] - nt) <= Math.max(p.x||0, sig[0]/2)){
+    const f = sig[0] - nt;
     tip = sig[0] === p.x ? `👉 Sumá ${f} más y completás ${envEl(p)}: ${fmt(sig[1])} c/u`
                          : `👉 Con ${f} más (${etiqueta(p,sig[0])}) pagás ${fmt(sig[1])} c/u`;
   }
@@ -1001,6 +1033,7 @@ function card(p){
       ${p.sabores?`<div class="flv-h">Elegí ${p.cat==="Vinos"?"cuál":"el sabor"}:</div>`:""}
       ${ctrl}
       ${n ? `<div class="sub2">${n} u.${envTxt(p,n)?` (${envTxt(p,n)})`:""} = <b>${fmt(Math.round(n*pu))}</b></div>` : ""}
+      ${hermanos(p).length ? `<div class="mezcla">${nt > n ? `✅ Sumando ${hermanos(p).filter(o=>qProd(o.id)).map(o=>esc(o.n)).join(" y ")}: llevás ${nt} u.` : `🔀 Podés mezclar con ${hermanos(p).map(o=>esc(o.n)).join(" y ")} para llegar a la caja`}</div>` : ""}
       ${tip ? `<div class="tip">${tip}</div>` : ""}
       ${btnCompartir(p)}
     </div>
@@ -1018,12 +1051,12 @@ function render(){
   updBar();
 }
 function setQty(k, n){
-  const p = POR_ID[kId(k)], antes = idxEscala(p, qProd(p.id));
+  const p = POR_ID[kId(k)], antes = idxEscala(p, qPrecio(p.id));
   n = Math.max(0, Math.min(9999, Math.floor(Number(n)||0)));
   if(p.soloEnvase && n) n = Math.ceil(n / p.x) * p.x;
   if(n) cart[k] = n; else delete cart[k];
   save();
-  return idxEscala(p, qProd(p.id)) > antes;   // subió de escala: festejo chico
+  return idxEscala(p, qPrecio(p.id)) > antes;   // subió de escala: festejo chico
 }
 function tocar(k, delta, btn){
   const r = btn.getBoundingClientRect();
@@ -1058,7 +1091,7 @@ $("list").addEventListener("change", e=>{
 
 // Pedido
 function items(){
-  return Object.keys(cart).filter(claveValida).map(k=>{ const p = POR_ID[kId(k)], pu = precioU(p, qProd(p.id));
+  return Object.keys(cart).filter(claveValida).map(k=>{ const p = POR_ID[kId(k)], pu = precioU(p, qPrecio(p.id));
     return {p, k, sabor:kSabor(k), q:cart[k], pu, tot:Math.round(cart[k]*pu)}; })
     .sort((a,b)=>PRODUCTOS.indexOf(a.p)-PRODUCTOS.indexOf(b.p));
 }
@@ -1112,7 +1145,7 @@ function sugerencias(){
 const pasoDe = p => p.soloEnvase ? p.x : 1;
 function lineaPedido(i){
   const p = i.p, foto = p.lleva ? p.img : (p.sabores && i.sabor ? fotoSabor(p, i.sabor) : fotoDe(p));
-  const paso = pasoDe(p), n = qProd(p.id);
+  const paso = pasoDe(p), n = p.lleva ? qProd(p.id) : qPrecio(p.id);
   const sig = p.escalas.find(s => s[0] > n);
   const tip = !p.lleva && sig && (sig[0] - n) <= Math.max(p.x || 0, sig[0] / 2) ? `👉 Con ${sig[0] - n} más pagás ${fmt(sig[1])} c/u` : "";
   return `<div class="cl">
@@ -1293,8 +1326,8 @@ function cuando(iso){
 function mostrarRepetir(){
   const u = leerUltimo();
   if(!u || Object.keys(cart).length){ $("repeat").hidden = true; return; }
-  const porId = {}; for(const k in u.cart) porId[kId(k)] = (porId[kId(k)]||0) + u.cart[k];
-  const tot = Object.keys(u.cart).reduce((s,k)=>s + Math.round(u.cart[k]*precioU(POR_ID[kId(k)], porId[kId(k)])), 0);
+  const porId = {}; for(const k in u.cart){ const p = POR_ID[kId(k)], g = p && p.grupo ? 'g:'+p.grupo : kId(k); porId[g] = (porId[g]||0) + u.cart[k]; }
+  const tot = Object.keys(u.cart).reduce((s,k)=>s + Math.round(u.cart[k]*precioU(POR_ID[kId(k)], porId[POR_ID[kId(k)].grupo ? 'g:'+POR_ID[kId(k)].grupo : kId(k)])), 0);
   const ids = Object.keys(porId);
   const nombres = ids.slice(0,2).map(id=>POR_ID[id].lleva?"Combo "+POR_ID[id].n:POR_ID[id].n).join(", ") + (ids.length>2?` y ${ids.length-2} más`:"");
   $("repTxt").textContent = `Pedido ${cuando(u.fecha)}: ${nombres} · ${fmt(tot)} con precios de hoy`;
