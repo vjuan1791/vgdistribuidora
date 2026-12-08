@@ -83,8 +83,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:4
 h1{font-weight:600;font-size:1.75rem;margin:0;color:var(--navy);text-wrap:balance;line-height:1.15}
 h1 span{color:var(--gold)}
 .sub{color:#3f4757;margin:0;max-width:32ch}
-.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:2px}
-.badge{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.8);border-radius:999px;padding:6px 12px;color:var(--navy);font-weight:600}
+.badges{display:flex;flex-wrap:nowrap;justify-content:center;gap:6px;margin-top:2px}
+.badge{white-space:nowrap;font-size:clamp(.62rem,2.75vw,.8rem);letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.8);border-radius:999px;padding:6px 12px;color:var(--navy);font-weight:600}
 .bubbles{position:absolute;inset:0;pointer-events:none;z-index:0}
 .bubbles i{position:absolute;bottom:-30px;border-radius:50%;border:1.5px solid rgba(196,149,63,.45);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.15) 60%)}
 @media (prefers-reduced-motion:no-preference){
@@ -438,7 +438,6 @@ body.mopen .mdraw{transform:none}
     <div class="badges">
       <span class="badge">Envío gratis desde $70.000</span>
       <span class="badge">Lunes a sábado</span>
-      <span class="badge">Mendoza</span>
     </div>
     <p class="xmas" id="xmas" hidden><i></i>Felices fiestas<i></i></p>
     <p class="upd" id="upd"></p>
