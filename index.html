@@ -31,6 +31,11 @@ label input.falta{border:2px solid #d4343f;background:#fff5f5}
 .faltatxt{color:#d4343f;font-size:.82rem;font-weight:600}
 .pend{border-color:var(--ok);background:var(--okbg);margin:0 0 14px}
 .pend .btn{background:var(--ok)}
+
+/* Promo de la semana: título en un solo renglón */
+.promo .pr-tag{white-space:nowrap;letter-spacing:.06em;font-size:clamp(.66rem,2.9vw,.78rem)}
+/* Sugerencias para llegar al envío gratis */
+.sg .llega{display:inline-block;font-size:.72rem;font-weight:600;color:var(--ok);background:var(--okbg);border-radius:6px;padding:2px 6px;margin-bottom:2px}
 </style><title>VG Distribuidora · Pedí las bebidas para tu negocio</title>
 <meta name="description" content="Pedí las bebidas para tu negocio. Armá tu pedido en 1 minuto y llega por WhatsApp. Envío gratis desde $70.000, de lunes a sábado.">
 <meta property="og:type" content="website">
@@ -599,11 +604,11 @@ const CATEGORIAS = {
 
 const PRODUCTOS = [
   // Combos (el orden de acá es el orden en la página)
-  {id: "combo-brindis", cat: "Combos", n: "Brindis de Fiestas", d: "", precio: 125900.0, lleva: [["chandon", 6], ["santa-julia-chenin-dulce", 6]], destacado: true, badge: "🎄 Fiestas", img: "fotos/combo-brindis.jpg"},
-  {id: "combo-navidad-dulce", cat: "Combos", n: "Navidad dulce", d: "", precio: 71900.0, lleva: [["santa-julia-chenin-dulce", 6], ["cosecha-tardia", 6]], badge: "🎄 Últimas 3 · hasta agotar stock", img: "fotos/combo-navidad-dulce.jpg"},
-  {id: "combo-previa", cat: "Combos", n: "Previa de Fin de Año", d: "", precio: 74900.0, lleva: [["dr-lemon", 12], ["speed-chico", 24]], badge: "🎄 Fiestas", img: "fotos/combo-previa.jpg"},
-  {id: "combo-porrones", cat: "Combos", n: "Porrones de Fiestas", d: "", precio: 125900.0, lleva: [["stella-330", 24], ["corona-330", 24]], badge: "🎄 Fiestas", img: "fotos/combo-cervecero-fiestas.jpg"},
-  {id: "combo-sobremesa", cat: "Combos", n: "Sobremesa navideña", d: "", precio: 99900.0, lleva: [["amarula", 1], ["sheridans", 1], ["baileys", 1]], badge: "🎄 Fiestas", img: "fotos/combo-sobremesa.jpg"},
+  {id: "combo-brindis", hasta: "31/12", cat: "Combos", n: "Brindis de Fiestas", d: "", precio: 125900.0, lleva: [["chandon", 6], ["santa-julia-chenin-dulce", 6]], destacado: true, badge: "🎄 Fiestas", img: "fotos/combo-brindis.jpg"},
+  {id: "combo-navidad-dulce", hasta: "31/12", cat: "Combos", n: "Navidad dulce", d: "", precio: 71900.0, lleva: [["santa-julia-chenin-dulce", 6], ["cosecha-tardia", 6]], badge: "🎄 Últimas 3 · hasta agotar stock", img: "fotos/combo-navidad-dulce.jpg"},
+  {id: "combo-previa", hasta: "31/12", cat: "Combos", n: "Previa de Fin de Año", d: "", precio: 74900.0, lleva: [["dr-lemon", 12], ["speed-chico", 24]], badge: "🎄 Fiestas", img: "fotos/combo-previa.jpg"},
+  {id: "combo-porrones", hasta: "31/12", cat: "Combos", n: "Porrones de Fiestas", d: "", precio: 125900.0, lleva: [["stella-330", 24], ["corona-330", 24]], badge: "🎄 Fiestas", img: "fotos/combo-cervecero-fiestas.jpg"},
+  {id: "combo-sobremesa", hasta: "31/12", cat: "Combos", n: "Sobremesa navideña", d: "", precio: 99900.0, lleva: [["amarula", 1], ["sheridans", 1], ["baileys", 1]], badge: "🎄 Fiestas", img: "fotos/combo-sobremesa.jpg"},
   {id: "combo-fernet", cat: "Combos", n: "Fernet + Coca", d: "", precio: 241900.0, lleva: [["fernet-750", 12], ["coca-25", 12]], destacado: true, img: "fotos/combo-fernet.jpg"},
   {id: "combo-vittone", cat: "Combos", n: "Vittone + Coca 1,5", d: "", precio: 97900.0, lleva: [["fernet-vittone", 12], ["linea-15", 12, "Coca-Cola"]], img: "fotos/combo-vittone.jpg"},
   {id: "combo-campari", cat: "Combos", n: "Campari + Cepita", d: "", precio: 87800.0, lleva: [["campari", 6], ["cepita-15", 8, "Naranja"]], img: "fotos/combo-campari.jpg"},
@@ -741,6 +746,12 @@ const env1 = p => p.env || "caja";
 const envN = (p,c) => c===1 ? env1(p) : (env1(p).endsWith("n") ? env1(p).replace(/ón$/,"ones") : env1(p)+"s");
 const envEl = p => (["caja","bandeja","cajita"].includes(env1(p)) ? "la " : "el ") + env1(p);
 const envBtn = p => "+ " + env1(p).replace(/^./, c=>c.toUpperCase());
+// Combos con fecha límite ("hasta": "dd/mm"): muestran la fecha y desaparecen solos al día siguiente
+(function(){ const h = new Date(Date.now() - 3*3600e3), hoy = Date.UTC(h.getUTCFullYear(), h.getUTCMonth(), h.getUTCDate());
+  for(let i = PRODUCTOS.length - 1; i >= 0; i--){ const p = PRODUCTOS[i]; if(!p.hasta) continue;
+    const [d, m] = p.hasta.split("/").map(Number); let y = h.getUTCFullYear(); if(m < h.getUTCMonth() + 1 - 6) y++;
+    if(hoy > Date.UTC(y, m - 1, d)) PRODUCTOS.splice(i, 1);
+    else p.badge = (p.badge ? p.badge + " · " : "") + "hasta el " + p.hasta; } })();
 for(const p of PRODUCTOS){ p.escalas = (p.escalas||[]).slice().sort((a,b)=>a[0]-b[0]); }
 const POR_ID = Object.fromEntries(PRODUCTOS.map(p=>[p.id,p]));
 
@@ -940,7 +951,7 @@ function coincide(p, consulta){
 }
 
 // Destacados
-const DEST = PRODUCTOS.filter(p=>p.destacado).sort((a,b)=>(b.primero?1:0)-(a.primero?1:0) || (a.sinStock?1:0)-(b.sinStock?1:0) || Object.keys(CATEGORIAS).indexOf(a.cat)-Object.keys(CATEGORIAS).indexOf(b.cat));
+const DEST = PRODUCTOS.filter(p=>p.destacado && !p.sinStock).sort((a,b)=>(b.primero?1:0)-(a.primero?1:0) || (a.sinStock?1:0)-(b.sinStock?1:0) || Object.keys(CATEGORIAS).indexOf(a.cat)-Object.keys(CATEGORIAS).indexOf(b.cat));
 if(!DEST.length) $("dest").hidden = true;
 function renderDest(){
   $("strip").innerHTML = DEST.map(p=>{
@@ -1148,14 +1159,23 @@ const COMPLEMENTOS = {
   "Vinos": ["soda-sifon", "coca-25"],
   "Energizantes": ["skyy", "smirnoff"]
 };
-function sugerencias(){
+const precioEnvase = p => p.x ? precioCaja(p) * p.x : p.precio;
+function sugerencias(falta){
   const en = new Set(Object.keys(cart).map(kId));
   const cats = [...new Set([...en].map(id => POR_ID[id] && POR_ID[id].cat))];
   const ids = [];
   cats.forEach(c => (COMPLEMENTOS[c] || []).forEach(id => ids.push(id)));
   PRODUCTOS.filter(p => p.top).forEach(p => ids.push(p.id));
   PRODUCTOS.filter(p => p.destacado || p.nuevo).forEach(p => ids.push(p.id));
-  return [...new Set(ids)].map(id => POR_ID[id]).filter(p => p && !en.has(p.id) && !p.sinStock && !p.lleva).slice(0, 8);
+  const base = [...new Set(ids)].map(id => POR_ID[id]).filter(p => p && !en.has(p.id) && !p.sinStock && !p.lleva);
+  if(falta > 0){
+    // primero lo más barato que alcanza para el envío gratis, de lo que más se mueve
+    const CATS_LLEGA = ["Gaseosas y jugos", "Cervezas", "Energizantes", "Fernet y amargos", "Vinos", "Vodka y otros"];
+    const llegan = PRODUCTOS.filter(p => !p.lleva && !p.sinStock && !en.has(p.id) && CATS_LLEGA.includes(p.cat) && precioEnvase(p) >= falta)
+      .sort((a,b) => precioEnvase(a) - precioEnvase(b)).slice(0, 4);
+    return [...new Set([...llegan, ...base])].slice(0, 8).map(p => ({p, llega: precioEnvase(p) >= falta}));
+  }
+  return base.slice(0, 8).map(p => ({p, llega: false}));
 }
 const pasoDe = p => p.soloEnvase ? p.x : 1;
 function lineaPedido(i){
@@ -1193,13 +1213,13 @@ function pintarPedido(){
   $("shipS").classList.toggle("ok", gratis);
   $("shipSTxt").innerHTML = gratis ? "🎉 <b>¡Tenés envío gratis!</b>" : `🚚 Te faltan <b>${fmt(ENVIO_GRATIS_DESDE - t)}</b> para el envío gratis`;
   $("shipSFill").style.width = Math.min(100, t / ENVIO_GRATIS_DESDE * 100) + "%";
-  const sg = sugerencias();
+  const sg = sugerencias(gratis || !it.length ? 0 : ENVIO_GRATIS_DESDE - t);
   $("sug").hidden = !sg.length;
-  $("sug").innerHTML = `<h4>¿Te olvidaste algo?<small>${!gratis && it.length ? `Sumá ${fmt(ENVIO_GRATIS_DESDE - t)} y el envío te sale gratis` : "Lo que más se suele sumar al pedido"}</small></h4>
-    <div class="sug-wrap"><button type="button" class="sug-nav prev" data-snav="-1" aria-label="Ver anteriores">‹</button><button type="button" class="sug-nav next" data-snav="1" aria-label="Ver más">›</button><div class="sug-strip">${sg.map(p => { const f = fotoDe(p);
+  $("sug").innerHTML = `<h4>¿Te olvidaste algo?<small>${!gratis && it.length ? `Te faltan ${fmt(ENVIO_GRATIS_DESDE - t)}: sumá uno de estos y el envío te sale gratis` : "Lo que más se suele sumar al pedido"}</small></h4>
+    <div class="sug-wrap"><button type="button" class="sug-nav prev" data-snav="-1" aria-label="Ver anteriores">‹</button><button type="button" class="sug-nav next" data-snav="1" aria-label="Ver más">›</button><div class="sug-strip">${sg.map(({p, llega}) => { const f = fotoDe(p);
       const precio = p.x ? `${fmt(precioCaja(p) * p.x)} <small>${env1(p)} x${p.x} · ${fmt(precioCaja(p))} c/u</small>` : `${fmt(p.precio)} <small>c/u</small>`;
       return `<div class="sg"><div class="sg-pic">${f ? `<img src="${esc(f)}" alt="" loading="lazy" data-e="${CAT(p.cat).e}" onerror="this.replaceWith(document.createTextNode(this.dataset.e))">` : CAT(p.cat).e}</div>
-        <b>${esc((p.n + " " + p.d).trim())}</b><span class="sp">${precio}</span>
+        ${llega ? `<span class="llega">✓ Con esto llegás</span>` : ""}<b>${esc((p.n + " " + p.d).trim())}</b><span class="sp">${precio}</span>
         ${p.sabores ? `<button type="button" class="ver" data-sver="${esc(p.id)}">Elegir sabor</button>` : `<button type="button" data-sadd="${esc(p.id)}">${p.x ? envBtn(p) : "+ Agregar"}</button>`}</div>`; }).join("")}</div></div>`;
   requestAnimationFrame(navSug);
 }
