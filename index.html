@@ -1001,7 +1001,7 @@ function card(p){
         <div><span class="ctag">Combo</span>${p.top?TOPB:""}${p.badge?`<span class="topb liq">${esc(p.badge)}</span>`:""}<div class="n">${esc(p.n)}</div><div class="d">Trae: ${esc(p.d)}</div></div>
         <div class="plabel">Precio combo</div>
         <div class="price">${fmt(p.precio)}${p.antes?` <s class="antes">${fmt(p.antes)}</s>`:""}</div>
-        ${p.antes?`<div class="ahorro"><i aria-hidden="true">💰</i><div><b>${p.pct>=1?`Ahorrás ${p.pct}%`:`Te ahorrás ${fmt(p.antes-p.precio)}`}</b><span>${fmt(p.antes-p.precio)} menos que comprando por unidad</span></div></div>`:""}
+        ${p.antes?`<div class="ahorro"><i aria-hidden="true">💰</i><div><b>${p.pct>=1?`Ahorrás ${p.pct}%`:`Te ahorrás ${fmt(p.antes-p.precio)}`}</b>${p.pct>=10?`<span>${fmt(p.antes-p.precio)} menos que comprando por unidad</span>`:""}</div></div>`:""}
         <div class="ctrl">${controles(p, p.id, n)}</div>
         ${n>1 ? `<div class="sub2">${n} combos = <b>${fmt(n*p.precio)}</b></div>` : ""}
         ${btnCompartir(p)}
