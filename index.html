@@ -3,7 +3,7 @@
 .mezcla{font-size:.86rem;color:var(--ok);font-weight:500;line-height:1.3}
 /* Combos: que se note el ahorro */
 .item.combo .pic{position:relative;overflow:visible}
-.sticker{position:absolute;top:-8px;left:-8px;z-index:2;background:#d4343f;color:#fff;font-size:.72rem;font-weight:700;line-height:1;padding:6px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(212,52,63,.35);transform:rotate(-8deg);letter-spacing:.02em;white-space:nowrap}
+.sticker{position:absolute;top:-8px;left:-8px;z-index:2;background:#d4343f;color:#fff;font-size:.95rem;font-weight:700;line-height:1;padding:6px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(212,52,63,.35);transform:rotate(-8deg);letter-spacing:.02em;white-space:nowrap}
 .plabel{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:-4px}
 .ahorro{position:relative;overflow:hidden;align-self:flex-start;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#16774a,#1f9a5f);color:#fff;border-radius:12px;padding:7px 12px 7px 10px;box-shadow:0 2px 8px rgba(22,119,74,.25)}
 .ahorro b{font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums}
@@ -782,8 +782,10 @@ for(const p of PRODUCTOS){
   const comps = p.lleva.map(([id,q,s]) => ({p:POR_ID[id], q, s})).filter(c=>c.p);
   p.env = null; p.x = null; p.escalas = [];
   p.d = comps.map(c => (c.p.x && c.q % c.p.x === 0 ? `${c.q/c.p.x} ${envN(c.p,c.q/c.p.x)} de ` : `${c.q} `) + `${c.p.n.includes("/") && c.s ? c.s : c.p.n + (c.s?" "+c.s:"")} ${c.p.d}`.trim()).join(" + ");
-  const sep = comps.reduce((s,c)=>s + c.q*precioU(c.p,c.q), 0);
+  // "Antes" = lo que sale comprando cada cosa al precio por unidad de la página (precio real, no inventado)
+  const sep = comps.reduce((s,c)=>s + c.q*c.p.precio, 0);
   p.antes = sep > p.precio ? Math.round(sep) : 0;
+  p.pct = p.antes ? Math.floor((1 - p.precio/p.antes)*100) : 0;   // redondeado para abajo: nunca se exagera
   p.icons = [...new Set(comps.map(c=>CAT(c.p.cat).e))].join("");
 }
 
@@ -937,7 +939,7 @@ function renderDest(){
       ${(()=>{ const f = fotoDe(p); return f ? `<div class="fimg"><img src="${esc(f)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>` : ""; })()}
       <span class="tag">${esc(p.cat)}${p.top?" · ⭐ El más pedido":""}${p.nuevo?" · 🆕 Nuevo":""}</span>
       <span class="fn">${esc(p.n)}</span>${p.d?`<span class="fd">${esc(p.d)}</span>`:""}
-      ${p.lleva?`<span class="fp">${fmt(p.precio)}</span>${p.antes?`<span class="fd">Por separado <s>${fmt(p.antes)}</s></span><span class="ahorro"><i aria-hidden="true">💰</i><b>Ahorrás ${fmt(p.antes-p.precio)}</b></span>`:""}`
+      ${p.lleva?`<span class="fp">${fmt(p.precio)}</span>${p.antes?`<span class="fd">Por unidad <s>${fmt(p.antes)}</s></span><span class="ahorro"><i aria-hidden="true">💰</i><b>Ahorrás ${p.pct>=1?p.pct+"%":fmt(p.antes-p.precio)}</b></span>`:""}`
         :`<span class="fp">${fmt(precioCaja(p))} <small>c/u${p.x?` · ${env1(p)} de ${p.x}`:""}</small></span>`}
       ${(()=>{ const T = escalones(p), u = T.find(t=>t.desde===1), m = T.filter(t=>t.desde > (p.x||1))[0]; return u && p.x ? `<span class="fd">Por unidad: ${fmt(u.pu)}</span>` : m ? `<span class="fd">${esc(m.txt.replace(/^./,c=>c.toUpperCase()))}: ${fmt(m.pu)} c/u</span>` : ""; })()}
       ${btn}
@@ -994,12 +996,12 @@ function card(p){
   const n = qProd(p.id), nt = p.lleva ? n : qPrecio(p.id), pu = precioU(p,nt);
   if(p.lleva){
     return `<div class="item combo${n?" has":""}" data-id="${esc(p.id)}" style="${catVars(p.cat)}">
-      <div class="pic${p.img?" foto":""}">${p.antes?`<span class="sticker">OFERTA</span>`:""}${p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:`<span aria-hidden="true">${p.icons||"🎁"}</span>`}</div>
+      <div class="pic${p.img?" foto":""}">${p.antes?`<span class="sticker">${p.pct>=1?`−${p.pct}%`:"OFERTA"}</span>`:""}${p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:`<span aria-hidden="true">${p.icons||"🎁"}</span>`}</div>
       <div class="info">
         <div><span class="ctag">Combo</span>${p.top?TOPB:""}${p.badge?`<span class="topb liq">${esc(p.badge)}</span>`:""}<div class="n">${esc(p.n)}</div><div class="d">Trae: ${esc(p.d)}</div></div>
         <div class="plabel">Precio combo</div>
         <div class="price">${fmt(p.precio)}${p.antes?` <s class="antes">${fmt(p.antes)}</s>`:""}</div>
-        ${p.antes?`<div class="ahorro"><i aria-hidden="true">💰</i><div><b>Te ahorrás ${fmt(p.antes-p.precio)}</b><span>frente a comprarlo por separado</span></div></div>`:""}
+        ${p.antes?`<div class="ahorro"><i aria-hidden="true">💰</i><div><b>${p.pct>=1?`Ahorrás ${p.pct}%`:`Te ahorrás ${fmt(p.antes-p.precio)}`}</b><span>${fmt(p.antes-p.precio)} menos que comprando por unidad</span></div></div>`:""}
         <div class="ctrl">${controles(p, p.id, n)}</div>
         ${n>1 ? `<div class="sub2">${n} combos = <b>${fmt(n*p.precio)}</b></div>` : ""}
         ${btnCompartir(p)}
