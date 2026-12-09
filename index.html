@@ -588,7 +588,7 @@ const pp = (precioPack, x) => precioPack / x;
 const FOTOS = {};   // fotos de productos (se cargan solas desde la carpeta de fotos)
 const ENVIO_GRATIS_DESDE = 70000;   // pedidos desde este monto: envío gratis
 const COSTO_ENVIO = 5000;           // pedidos menores: costo del envío
-const PRECIOS_AL = "08/12";         // fecha de la última actualización de precios (se muestra chiquito arriba)
+const PRECIOS_AL = "09/12";         // fecha de la última actualización de precios (se muestra chiquito arriba)
 const SITIO = "https://vgdistribuidora.com.ar/";
 
 /* El orden de las categorías en la página es el orden de esta lista */
@@ -681,7 +681,8 @@ const PRODUCTOS = [
   // Gaseosas y jugos
   {id: "coca-25", cat: "Gaseosas y jugos", n: "Coca-Cola", d: "2,5 L", env: "pack", x: 6, precio: 4802.17, escalas: [[6, 4366.23], [48, 4289.6], [90, 4252.48]], top: true},
   {id: "coca-3l", cat: "Gaseosas y jugos", n: "Coca-Cola", d: "3 L", env: "pack", x: 6, precio: 5500.0, escalas: [[6, 4980.0], [60, 4820.0]], sinStock: true},
-  {id: "linea-225", cat: "Gaseosas y jugos", n: "Sprite / Fanta / Coca-Cola Zero", d: "2,25 L", env: "pack", x: 6, precio: 4700.0, escalas: [[6, 4375.0]], sabores: ["Sprite", "Fanta", "Coca-Cola Zero"], agotados: ["Coca-Cola Zero"]},
+  {id: "linea-225", cat: "Gaseosas y jugos", n: "Sprite / Coca-Cola Zero", d: "2,25 L", env: "pack", x: 6, precio: 4900.0, escalas: [[6, 4450.0]], sabores: ["Sprite", "Coca-Cola Zero"], agotados: ["Coca-Cola Zero"]},
+  {id: "fanta-225", cat: "Gaseosas y jugos", n: "Fanta", d: "2,25 L", env: "pack", x: 6, precio: 4700.0, escalas: [[6, 4375.0]]},
   {id: "linea-15", cat: "Gaseosas y jugos", n: "Coca-Cola / Sprite / Fanta / Zero", d: "1,5 L", env: "pack", x: 6, precio: 3900.0, escalas: [[6, 3590.0], [30, 3460.0]], sabores: ["Coca-Cola", "Sprite", "Fanta", "Coca-Cola Zero"]},
   {id: "linea-500", cat: "Gaseosas y jugos", n: "Coca-Cola / Sprite / Fanta / Zero", d: "500 cc", env: "pack", x: 12, precio: 1661.0, soloEnvase: true, escalas: [[60, 1610.0], [180, 1570.0]], sabores: ["Coca-Cola", "Coca-Cola Zero", "Fanta", "Sprite"]},
   {id: "talca-3l", cat: "Gaseosas y jugos", n: "Talca", d: "3 L", env: "pack", x: 6, precio: 1931.58, soloEnvase: true, escalas: [[90, 1899.61]], sabores: ["Pomelo", "Naranja", "Cola", "Lima"]},
