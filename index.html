@@ -36,6 +36,11 @@ label input.falta{border:2px solid #d4343f;background:#fff5f5}
 .promo .pr-tag{white-space:nowrap;letter-spacing:.06em;font-size:clamp(.66rem,2.9vw,.78rem)}
 /* Sugerencias para llegar al envío gratis */
 .sg .llega{display:inline-block;font-size:.72rem;font-weight:600;color:var(--ok);background:var(--okbg);border-radius:6px;padding:2px 6px;margin-bottom:2px}
+.primerck{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;background:#fff7e6;border:1.5px solid #e8c27a;border-radius:12px;padding:10px 12px;cursor:pointer}
+.primerck input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:#c4953f}
+.primerck span{display:flex;flex-direction:column;gap:2px;color:#0f1b3d}
+.primerck small{font-size:.82rem;color:#5d6878;font-weight:400}
+.primerck[hidden]{display:none!important}
 </style><title>VG Distribuidora · Pedí las bebidas para tu negocio</title>
 <meta name="description" content="Pedí las bebidas para tu negocio. Armá tu pedido en 1 minuto y llega por WhatsApp. Envío gratis desde $70.000, de lunes a sábado.">
 <meta property="og:type" content="website">
@@ -525,6 +530,7 @@ body.mopen .mdraw{transform:none}
           <select id="pago"><option>Efectivo</option><option>Transferencia</option></select>
         </label>
       </div>
+      <label class="primerck" id="primerBox" for="primer"><input type="checkbox" id="primer"><span><b>🎁 Es mi primer pedido a VG</b><small>Tenés un descuento de bienvenida. Te lo confirmamos por WhatsApp.</small></span></label>
       <label for="nota">Nota (opcional)<textarea id="nota" rows="2" placeholder="Ej: tocar timbre, dejar en el local"></textarea></label>
       <p class="err" id="err" hidden></p>
       <a class="helpln" id="helpIn" target="_blank" rel="noopener">💬 ¿Tenés dudas? Escribinos por WhatsApp</a>
@@ -1288,6 +1294,7 @@ function abrirWA(url){
   a.href = url; a.target = "_blank"; a.rel = "noopener";
   document.body.appendChild(a); a.click(); a.remove();
 }
+try{ if(localStorage.getItem("vg-ultimo")) $("primerBox").hidden = true; }catch(e){}
 $("form").addEventListener("submit", e=>{
   e.preventDefault();
   const nom = $("nom").value.trim(), dir = $("dir").value.trim();
@@ -1321,6 +1328,7 @@ $("form").addEventListener("submit", e=>{
   ] : [
     "🛒 *NUEVO PEDIDO · VG Distribuidora*", "",
     `👤 *${nom}*`, `📍 ${dir}`, `🚚 Entrega: ${$("dia").value}`, `💳 Pago: ${$("pago").value}`,
+    ...($("primer").checked ? [`🎁 *PRIMER PEDIDO* (descuento de bienvenida)`] : []),
     ...(nota ? [`📝 Nota: ${nota}`] : []), "",
     SEP,
     ...it.flatMap((i,n)=>[
