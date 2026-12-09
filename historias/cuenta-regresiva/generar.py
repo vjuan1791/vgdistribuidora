@@ -1,4 +1,4 @@
-"""Genera la historia de la cuenta regresiva a Navidad para VG Distribuidora.
+"""Genera la historia de la cuenta regresiva a Navidad y Año Nuevo para VG Distribuidora.
 Uso: python3 generar.py [AAAA-MM-DD]   (sin fecha usa la fecha de hoy en Argentina)
 Deja historia-faltan-N.html y luego render.js saca el PNG."""
 import sys, datetime, os
@@ -9,8 +9,15 @@ except Exception:
     hoy = (datetime.datetime.utcnow() - datetime.timedelta(hours=3)).date()
 if len(sys.argv) > 1:
     hoy = datetime.date.fromisoformat(sys.argv[1])
-n = (datetime.date(hoy.year, 12, 25) - hoy).days
-if n < 0 or n > 30:
+# Hasta el 25/12 cuenta a Navidad; del 26/12 al 1/1 cuenta a Año Nuevo
+if hoy.month == 12 and hoy.day <= 25:
+    fiesta, n = "Navidad", (datetime.date(hoy.year, 12, 25) - hoy).days
+elif (hoy.month == 12 and hoy.day > 25) or (hoy.month == 1 and hoy.day == 1):
+    fiesta = "Año Nuevo"
+    n = (datetime.date(hoy.year + (1 if hoy.month == 12 else 0), 1, 1) - hoy).days
+else:
+    sys.exit(f"Fuera de la cuenta regresiva ({hoy})")
+if n > 30:
     sys.exit(f"Fuera de la cuenta regresiva ({hoy}, faltan {n})")
 
 # Paletas: fondo, color acento (degradé del número), texto, logo
@@ -46,12 +53,30 @@ GANCHOS = [
     ("Pedí ahora y olvidate 🎁", "Te lo llevamos a tu casa"),
     ("¿Tinto, espumante o algo dulce?", "Hay para todos los gustos de la mesa"),
 ]
+GANCHOS_AN = [
+    ("¿Con qué vas a brindar a las 12? 🥂", "Que no te agarre sin espumante"),
+    ("Que el último brindis sea bueno ✨", "Combos de Fiestas hasta el 31/12"),
+    ("Mandáselo al grupo de la previa 📲", "Organizarse también es un brindis"),
+    ("¿Champagne, sidra o fernet a las 12?", "Hay para todos los gustos"),
+    ("Pedí ahora y olvidate 🎁", "Te lo llevamos a tu casa"),
+    ("No dejes la bebida para el 31 😅", "Adelantate y pedí hoy"),
+]
 i = hoy.day
 P = PALETAS[i % len(PALETAS)]
 S = SETS[i % len(SETS)]
-G = GANCHOS[i % len(GANCHOS)]
+G = GANCHOS[i % len(GANCHOS)] if fiesta == "Navidad" else GANCHOS_AN[i % len(GANCHOS_AN)]
 
-if n == 0:
+if fiesta == "Año Nuevo":
+    S = [SETS[1], SETS[3], SETS[0], SETS[6], SETS[2], SETS[3]][i % 6]
+    if n == 0:
+        titulo = '<div class="feliz">¡Feliz<br>Año Nuevo!</div>'
+        G = ("¡Gracias por este año! ✨", "Que el próximo venga con muchos brindis")
+    elif n == 1:
+        titulo = '<div class="falt">HOY SE BRINDA</div><div class="feliz" style="margin-top:20px;font-size:170px">31/12</div>'
+        G = ("¿Ya tenés todo para las 12? 🥂", "Si te falta algo, todavía estás a tiempo")
+    else:
+        titulo = f'<div class="falt">FALTAN</div><div class="num">{n}</div><div class="dias">días para <b>Año Nuevo</b> 🥂</div>'
+elif n == 0:
     arriba, numero, abajo = "", "", ""
     titulo = '<div class="feliz">¡Feliz<br>Navidad!</div>'
     G = ("Gracias por elegirnos este año 🎄", "Brindamos con vos")
@@ -111,6 +136,6 @@ filter:drop-shadow(0 14px 30px rgba(0,0,0,.35))}}
 <div class="foot"><div class="q">{G[0]}</div><div class="s">{G[1]}</div><div class="url">vgdistribuidora.com.ar</div></div>
 </body></html>'''
 aqui = os.path.dirname(os.path.abspath(__file__))
-nombre = f"historia-navidad-{hoy.isoformat()}"
+nombre = f"historia-{'navidad' if fiesta == 'Navidad' else 'anio-nuevo'}-{hoy.isoformat()}"
 open(os.path.join(aqui, nombre + ".html"), "w").write(html)
 print(nombre)
