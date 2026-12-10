@@ -100,7 +100,7 @@ for k, (prod, (lado, tr)) in enumerate(zip(S, pos)):
 bot = [b for k, b in enumerate(bot) if k != 2] + [bot[2]]
 
 chispas = "".join(f'<div class="spark" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px"></div>' for x, y, s in
-                  [(120,300,8),(930,260,10),(860,640,6),(180,780,7),(70,560,5),(1000,900,6),(520,1560,5),(300,170,5),(760,200,7)])
+                  [(120,300,8),(930,260,10),(860,640,6),(180,780,7),(70,560,5),(1000,900,6),(300,170,5),(760,200,7)])
 estrellas = "".join(f'<div class="star" style="left:{x}px;top:{y}px;font-size:{s}px">✦</div>' for x, y, s in
                     [(150,420,34),(880,470,44),(960,760,24),(90,900,26)])
 
