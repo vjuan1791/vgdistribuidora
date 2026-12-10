@@ -1023,7 +1023,7 @@ function controles(p, k, n, label){
       <input type="number" inputmode="numeric" min="0" value="${n}" data-k="${esc(k)}" aria-label="Cantidad${label?" de "+esc(label):""}">
       <button type="button" data-k="${esc(k)}" data-a="1" aria-label="Agregar uno${label?" de "+esc(label):""}">+</button>
     </div>` : `<button type="button" class="addbtn" data-k="${esc(k)}" data-a="1">${p.lleva?"Agregar combo":"Agregar"}</button>`}
-    ${p.x ? `<button type="button" class="boxbtn" data-k="${esc(k)}" data-a="${p.x}">${envBtn(p)}</button>` : ""}`;
+    ${p.x ? `<button type="button" class="boxbtn" data-k="${esc(k)}" data-a="${p.x}" data-env="1">${envBtn(p)}</button>` : ""}`;
 }
 function card(p){
   const n = qProd(p.id), nt = p.lleva ? n : qPrecio(p.id), pu = precioU(p,nt);
@@ -1093,10 +1093,13 @@ function setQty(k, n){
   save();
   return idxEscala(p, qPrecio(p.id)) > antes;   // subió de escala: festejo chico
 }
+// "+ Pack/Caja/Bandeja": completa el envase siguiente (si tenía 1 suelta y toca "+ Bandeja" de 24, quedan 24, no 25)
+const sumarEnvase = (p, n) => p.x ? (Math.floor(n / p.x) + 1) * p.x : n + 1;
 function tocar(k, delta, btn){
   const r = btn.getBoundingClientRect();
   if(kSabor(k)) vista[kId(k)] = kSabor(k);
-  const subio = setQty(k, (cart[k]||0) + delta);
+  const actual = cart[k]||0;
+  const subio = setQty(k, btn.dataset.env ? sumarEnvase(POR_ID[kId(k)], actual) : actual + delta);
   render();
   if(subio) confetti(40, r.left + r.width/2, r.top);
   const t = $("tot"); t.classList.remove("bump"); void t.offsetWidth; t.classList.add("bump");
@@ -1265,7 +1268,7 @@ $("lines").addEventListener("click", e=>{
 $("lines").addEventListener("change", e=>{ if(e.target.matches("input[data-ck]")) cambiarEnPedido(e.target.dataset.ck, e.target.value); });
 $("sug").addEventListener("click", e=>{
   const a = e.target.closest("button[data-sadd]");
-  if(a){ const p = POR_ID[a.dataset.sadd]; cambiarEnPedido(p.id, (cart[p.id]||0) + (p.x || 1)); const r = a.getBoundingClientRect(); confetti(30, r.left + r.width/2, r.top); return; }
+  if(a){ const p = POR_ID[a.dataset.sadd]; cambiarEnPedido(p.id, sumarEnvase(p, cart[p.id]||0)); const r = a.getBoundingClientRect(); confetti(30, r.left + r.width/2, r.top); return; }
   const nv = e.target.closest("button[data-snav]");
   if(nv){ const st = $("sug").querySelector(".sug-strip"); st.scrollBy({left: Number(nv.dataset.snav) * st.clientWidth * .8, behavior: quiet?"auto":"smooth"}); return; }
   const v = e.target.closest("button[data-sver]");
