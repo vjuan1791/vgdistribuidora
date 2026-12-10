@@ -116,6 +116,8 @@ h1 span{color:var(--gold)}
 .ag-tx{min-width:0;flex:1;display:flex;flex-direction:column;font-size:.88rem;color:var(--muted);line-height:1.3}
 .ag-tx b{color:var(--navy);font-size:1rem;font-weight:600}
 .again .btn{padding:11px 18px}
+.again{position:relative}
+.ag-x{position:absolute;top:-10px;right:-8px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);background:var(--card);color:var(--muted);font-size:1rem;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
 .draft{margin:12px 0 0;border:1px dashed var(--gold);color:#8a6524;font-size:.85rem;text-align:center;padding:8px 12px;border-radius:10px;background:#fbf6ec}
 
 /* Destacados */
@@ -461,6 +463,7 @@ body.mopen .mdraw{transform:none}
     <div class="ag-ic" aria-hidden="true">🛒</div>
     <div class="ag-tx"><b>Tenés un pedido sin enviar</b><span id="pendTxt"></span></div>
     <button type="button" class="btn" id="pendBtn">Terminar</button>
+    <button type="button" class="ag-x" id="pendX" aria-label="Cerrar aviso">✕</button>
   </div>
   <button type="button" class="promo" id="promo" hidden><span class="pr-body"><span class="pr-tag">Promo de la semana</span><b id="promoTit"></b><span class="pr-price" id="promoPrecio"></span><span id="promoTxt"></span><span class="pr-go">Ver promo →</span><span class="pr-dots" id="promoDots"></span></span><span class="pr-img" id="promoImgBox"><img id="promoImg" alt=""></span></button>
 
@@ -468,6 +471,7 @@ body.mopen .mdraw{transform:none}
     <div class="ag-ic" aria-hidden="true">🔁</div>
     <div class="ag-tx"><b>¿Repetimos tu último pedido?</b><span id="repTxt"></span></div>
     <button type="button" class="btn" id="repBtn">Repetir</button>
+    <button type="button" class="ag-x" id="repX" aria-label="Cerrar aviso">✕</button>
   </div>
 
   <div class="draft" id="draft">Página en preparación: estamos terminando de cargar los productos.</div>
@@ -1350,6 +1354,8 @@ $("form").addEventListener("submit", e=>{
   try{ localStorage.setItem("vg-ultimo", JSON.stringify({fecha:new Date().toISOString(), cart:{...cart},
     datos:{nom, dir, dia:$("dia").value, pago:$("pago").value, nota:$("nota").value.trim()}})); }catch(e){}
   abrirWA(ultimoLink);
+  // ya se mandó: se vacía el carrito (queda guardado para "Repetir" y para el botón "Abrir WhatsApp de nuevo")
+  cart = {}; save(); render(); mostrarPendiente(); mostrarRepetir();
   medir("pedido-enviado", "Envió un pedido por WhatsApp");
   medir("pedido-enviado/" + (total >= 200000 ? "mas-de-200mil" : total >= ENVIO_GRATIS_DESDE ? "70-a-200mil" : "menos-de-70mil"), "Pedido por monto");
   $("formView").hidden = true; $("thanks").hidden = false;
@@ -1374,7 +1380,8 @@ function cuando(iso){
 }
 function mostrarRepetir(){
   const u = leerUltimo();
-  if(!u || Object.keys(cart).length){ $("repeat").hidden = true; return; }
+  let cerrado = false; try{ cerrado = sessionStorage.getItem("vg-rep-cerrado") === "1"; }catch(e){}
+  if(!u || Object.keys(cart).length || cerrado){ $("repeat").hidden = true; return; }
   const porId = {}; for(const k in u.cart){ const p = POR_ID[kId(k)], g = p && p.grupo ? 'g:'+p.grupo : kId(k); porId[g] = (porId[g]||0) + u.cart[k]; }
   const tot = Object.keys(u.cart).reduce((s,k)=>s + Math.round(u.cart[k]*precioU(POR_ID[kId(k)], porId[POR_ID[kId(k)].grupo ? 'g:'+POR_ID[kId(k)].grupo : kId(k)])), 0);
   const ids = [...new Set(Object.keys(u.cart).map(kId))];
@@ -1434,6 +1441,11 @@ $("aDatos").addEventListener("click", ()=>{ if(marcarFaltan()) $("form").request
 if("IntersectionObserver" in window){
   new IntersectionObserver(es => es.forEach(e => { $("aDatos").hidden = e.isIntersecting; }), {root: document.querySelector(".panel"), threshold: .3}).observe(document.querySelector(".actions"));
 }
+(function(){ try{
+  const u = JSON.parse(localStorage.getItem("vg-ultimo")||"null");
+  const ord = c => JSON.stringify(Object.keys(c||{}).sort().map(k=>[k,c[k]]));
+  if(u && u.cart && Object.keys(cart).length && ord(u.cart) === ord(cart)){ cart = {}; save(); render(); mostrarRepetir(); }
+}catch(e){} })();
 // Aviso de pedido sin enviar (cuando vuelven a la página con productos cargados)
 function mostrarPendiente(){
   const {it,t} = totales();
@@ -1441,6 +1453,8 @@ function mostrarPendiente(){
   $("pendTxt").textContent = `${it.length} ${it.length===1?"producto":"productos"} · ${fmt(t)}`;
   $("pend").hidden = false;
 }
+$("pendX").addEventListener("click", ()=>{ $("pend").hidden = true; });
+$("repX").addEventListener("click", ()=>{ $("repeat").hidden = true; try{ sessionStorage.setItem("vg-rep-cerrado","1"); }catch(e){} });
 $("pendBtn").addEventListener("click", ()=>{ $("pend").hidden = true; medir("pedido-pendiente", "Volvió a terminar un pedido sin enviar"); $("go").click(); });
 mostrarPendiente();
 // Flechitas para correr Destacados y Categorías con el mouse (en la compu)
