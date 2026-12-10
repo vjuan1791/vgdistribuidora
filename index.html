@@ -588,7 +588,7 @@ const pp = (precioPack, x) => precioPack / x;
 const FOTOS = {};   // fotos de productos (se cargan solas desde la carpeta de fotos)
 const ENVIO_GRATIS_DESDE = 70000;   // pedidos desde este monto: envío gratis
 const COSTO_ENVIO = 5000;           // pedidos menores: costo del envío
-const PRECIOS_AL = "09/12";         // fecha de la última actualización de precios (se muestra chiquito arriba)
+const PRECIOS_AL = "10/12";         // fecha de la última actualización de precios (se muestra chiquito arriba)
 const SITIO = "https://vgdistribuidora.com.ar/";
 
 /* El orden de las categorías en la página es el orden de esta lista */
@@ -704,12 +704,14 @@ const PRODUCTOS = [
 
   // Cervezas
   {id: "stella-1l", cat: "Cervezas", n: "Stella Artois", d: "1 L", env: "cajón", x: 12, precio: 4664.17, soloEnvase: true, escalas: [[36, 4570.0]], destacado: true},
+  {id: "stella-710", cat: "Cervezas", n: "Stella Artois", d: "710 cc", env: "caja", x: 6, precio: 4290.0, soloEnvase: true, escalas: [[18, 4190.0], [30, 4090.0]], badge: "🔥 Promo de la semana", destacado: true},
   {id: "corona-710", cat: "Cervezas", n: "Corona", d: "710 cc", env: "caja", x: 12, precio: 4900.0, escalas: [[12, 4480.0], [60, 4420.0]], badge: "🔥 Promo"},
   {id: "stella-330", cat: "Cervezas", n: "Stella Artois", d: "330 cc", env: "caja", x: 24, precio: 3000.0, escalas: [[24, 2690.0], [72, 2520.0]]},
   {id: "corona-330", cat: "Cervezas", n: "Corona", d: "330 cc", env: "caja", x: 24, precio: 3000.0, escalas: [[24, 2690.0], [72, 2520.0]]},
   {id: "heineken-laton", cat: "Cervezas", n: "Heineken latón", d: "", env: "bandeja", x: 24, precio: 3960.0, escalas: [[48, 3624.0]]},
   {id: "patagonia-730", cat: "Cervezas", n: "Patagonia", d: "730 cc", env: "pack", x: 6, precio: 4700.0, escalas: [[6, 4290.0], [24, 4160.0]], sabores: ["24.7", "Vera IPA", "Amber Lager"], agotados: ["Vera IPA", "Amber Lager"]},
   {id: "quilmes-1l", cat: "Cervezas", n: "Quilmes", d: "1 L", env: "cajón", x: 12, precio: 3191.67, soloEnvase: true, escalas: [[60, 2990.0]]},
+  {id: "quilmes-1890", cat: "Cervezas", n: "Quilmes 1890 latón", d: "710 cc", env: "bandeja", x: 16, precio: 2190.0, soloEnvase: true, escalas: [[80, 2098.0], [240, 1998.0]], badge: "🔥 Promo de la semana", destacado: true},
   {id: "quilmes-710", cat: "Cervezas", n: "Quilmes latón", d: "710 cc", env: "bandeja", x: 16, precio: 2820.0, escalas: [[16, 2593.0], [64, 2460.0]], badge: "🔥 Promo de la semana", destacado: true},
   {id: "quilmes-lata", cat: "Cervezas", n: "Quilmes lata", d: "473 cc", env: "bandeja", x: 24, precio: 1900.0, escalas: [[24, 1735.0], [72, 1670.0]], top: true, badge: "🔥 Promo de la semana", destacado: true},
   {id: "schneider-laton", cat: "Cervezas", n: "Schneider latón", d: "", env: "bandeja", x: 24, precio: 2600.0, escalas: [[24, 2290.0], [96, 2180.0]], top: true, destacado: true, badge: "🔥 Promo de la semana"},
@@ -1453,7 +1455,7 @@ const _render = render; render = function(){ _render(); actualizarFlechas(); };
 
 // Promo de la semana (se cambia acá: poné los id de los productos en "ids"; si "activa" es false o pasó la fecha "hasta", no se muestra)
 // El precio sale solo del precio de caja/bandeja/pack del producto, así nunca queda distinto.
-const PROMO = {activa: true, ids: ["quilmes-710", "quilmes-lata", "schneider-laton", "skyy"], hasta: ""};
+const PROMO = {activa: true, ids: ["quilmes-1890", "stella-710", "quilmes-710", "quilmes-lata", "schneider-laton", "skyy"], hasta: ""};
 (function(){
   const hoy = new Date(Date.now() - 3*3600e3).toISOString().slice(0,10);
   const lista = (PROMO.ids||[]).map(id=>POR_ID[id]).filter(p=>p && !p.sinStock);
