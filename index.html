@@ -592,7 +592,7 @@ const pp = (precioPack, x) => precioPack / x;
 const FOTOS = {};   // fotos de productos (se cargan solas desde la carpeta de fotos)
 const ENVIO_GRATIS_DESDE = 70000;   // pedidos desde este monto: envío gratis
 const COSTO_ENVIO = 5000;           // pedidos menores: costo del envío
-const PRECIOS_AL = "10/12";         // fecha de la última actualización de precios (se muestra chiquito arriba)
+const PRECIOS_AL = "11/12";         // fecha de la última actualización de precios (se muestra chiquito arriba)
 const SITIO = "https://vgdistribuidora.com.ar/";
 
 /* El orden de las categorías en la página es el orden de esta lista */
@@ -623,7 +623,7 @@ const PRODUCTOS = [
   {id: "combo-vittone", cat: "Combos", n: "Vittone + Coca 1,5", d: "", precio: 97900.0, lleva: [["fernet-vittone", 12], ["linea-15", 12, "Coca-Cola"]], img: "fotos/combo-vittone.jpg"},
   {id: "combo-campari", cat: "Combos", n: "Campari + Cepita", d: "", precio: 87800.0, lleva: [["campari", 6], ["cepita-15", 8, "Naranja"]], img: "fotos/combo-campari.jpg"},
   {id: "combo-skyy-redbull", cat: "Combos", n: "Skyy + Red Bull", d: "", precio: 157900.0, lleva: [["skyy", 12, "Común"], ["redbull-250", 24]], img: "fotos/combo-skyy-redbull.jpg"},
-  {id: "combo-heineken-corona", cat: "Combos", n: "Heineken + Corona", d: "", precio: 144900.0, lleva: [["heineken-laton", 24], ["corona-710", 12]], img: "fotos/combo-heineken-corona.jpg"},
+  {id: "combo-heineken-corona", cat: "Combos", n: "Heineken + Corona", d: "", precio: 144900.0, lleva: [["heineken-laton", 24], ["corona-710", 12]], img: "fotos/combo-heineken-corona.jpg", sinStock: true},
   {id: "combo-monster", cat: "Combos", n: "Monster 4 sabores", d: "", precio: 65900.0, lleva: [["monster", 6, "Blanco"], ["monster", 6, "Negro"], ["monster", 6, "Rosado"], ["monster", 6, "Mango Loco"]], img: "fotos/combo-monster.jpg"},
   {id: "combo-hormiga-balbo", cat: "Combos", n: "Hormiga Negra + Viña Balbo", d: "", precio: 89900.0, lleva: [["hormiga-negra", 18], ["vina-balbo", 18]], img: "fotos/combo-hormiga-balbo.jpg"},
   {id: "combo-santa-julia", cat: "Combos", n: "Santa Julia Chenin Dulce + Malbec", d: "", precio: 67800.0, lleva: [["santa-julia-chenin-dulce", 6], ["santa-julia", 6, "Malbec"]], destacado: true, img: "fotos/combo-santa-julia.jpg"},
@@ -683,7 +683,7 @@ const PRODUCTOS = [
   {id: "havana-club", cat: "Whisky y licores", n: "Havana Club 3 años", d: "", precio: 16553.0},
 
   // Gaseosas y jugos
-  {id: "coca-25", cat: "Gaseosas y jugos", n: "Coca-Cola", d: "2,5 L", env: "pack", x: 6, precio: 4802.17, escalas: [[6, 4366.23], [48, 4289.6], [90, 4252.48]], top: true},
+  {id: "coca-25", cat: "Gaseosas y jugos", n: "Coca-Cola", d: "2,5 L", env: "pack", x: 6, precio: 4802.17, escalas: [[6, 4366.23], [48, 4329.6], [90, 4292.48]], top: true},
   {id: "coca-3l", cat: "Gaseosas y jugos", n: "Coca-Cola", d: "3 L", env: "pack", x: 6, precio: 5500.0, escalas: [[6, 4980.0], [60, 4820.0]], sinStock: true},
   {id: "linea-225", cat: "Gaseosas y jugos", n: "Sprite / Coca-Cola Zero", d: "2,25 L", env: "pack", x: 6, precio: 4900.0, escalas: [[6, 4450.0]], sabores: ["Sprite", "Coca-Cola Zero"]},
   {id: "fanta-225", cat: "Gaseosas y jugos", n: "Fanta", d: "2,25 L", env: "pack", x: 6, precio: 4700.0, escalas: [[6, 4375.0]]},
@@ -712,7 +712,7 @@ const PRODUCTOS = [
   {id: "corona-710", cat: "Cervezas", n: "Corona", d: "710 cc", env: "caja", x: 12, precio: 4900.0, escalas: [[12, 4480.0], [60, 4420.0]], badge: "🔥 Promo"},
   {id: "stella-330", cat: "Cervezas", n: "Stella Artois", d: "330 cc", env: "caja", x: 24, precio: 3000.0, escalas: [[24, 2690.0], [72, 2520.0]]},
   {id: "corona-330", cat: "Cervezas", n: "Corona", d: "330 cc", env: "caja", x: 24, precio: 3000.0, escalas: [[24, 2690.0], [72, 2520.0]]},
-  {id: "heineken-laton", cat: "Cervezas", n: "Heineken latón", d: "", env: "bandeja", x: 24, precio: 3960.0, escalas: [[48, 3624.0]]},
+  {id: "heineken-laton", cat: "Cervezas", n: "Heineken latón", d: "", env: "bandeja", x: 24, precio: 3960.0, escalas: [[48, 3624.0]], sinStock: true},
   {id: "patagonia-730", cat: "Cervezas", n: "Patagonia", d: "730 cc", env: "pack", x: 6, precio: 4700.0, escalas: [[6, 4290.0], [24, 4160.0]], sabores: ["24.7", "Vera IPA", "Amber Lager"], agotados: ["Vera IPA", "Amber Lager"]},
   {id: "quilmes-1l", cat: "Cervezas", n: "Quilmes", d: "1 L", env: "cajón", x: 12, precio: 3191.67, soloEnvase: true, escalas: [[60, 2990.0]]},
   {id: "quilmes-1890", cat: "Cervezas", n: "Quilmes 1890 latón", d: "710 cc", env: "bandeja", x: 16, precio: 2190.0, soloEnvase: true, escalas: [[80, 2098.0], [240, 1998.0]], badge: "🔥 Promo de la semana", destacado: true},
