@@ -715,6 +715,7 @@ const PRODUCTOS = [
   {id: "heineken-laton", cat: "Cervezas", n: "Heineken latón", d: "", env: "bandeja", x: 24, precio: 3960.0, escalas: [[48, 3624.0]], sinStock: true},
   {id: "patagonia-730", cat: "Cervezas", n: "Patagonia", d: "730 cc", env: "pack", x: 6, precio: 4700.0, escalas: [[6, 4290.0], [24, 4160.0]], sabores: ["24.7", "Vera IPA", "Amber Lager"], agotados: ["Vera IPA", "Amber Lager"]},
   {id: "quilmes-1l", cat: "Cervezas", n: "Quilmes", d: "1 L", env: "cajón", x: 12, precio: 3191.67, soloEnvase: true, escalas: [[60, 2990.0]]},
+  {id: "stella-laton", cat: "Cervezas", n: "Stella Artois latón", d: "710 cc", env: "bandeja", x: 16, precio: 3740.0, soloEnvase: true, escalas: [[80, 3640.0], [240, 3550.0]], badge: "🔥 Promo de la semana", destacado: true, nuevo: true},
   {id: "quilmes-1890", cat: "Cervezas", n: "Quilmes 1890 latón", d: "710 cc", env: "bandeja", x: 16, precio: 2190.0, soloEnvase: true, escalas: [[80, 2098.0], [240, 1998.0]], badge: "🔥 Promo de la semana", destacado: true},
   {id: "quilmes-710", cat: "Cervezas", n: "Quilmes latón", d: "710 cc", env: "bandeja", x: 16, precio: 2820.0, escalas: [[16, 2593.0], [64, 2460.0]], badge: "🔥 Promo de la semana", destacado: true},
   {id: "quilmes-lata", cat: "Cervezas", n: "Quilmes lata", d: "473 cc", env: "bandeja", x: 24, precio: 1900.0, escalas: [[24, 1735.0], [72, 1670.0]], top: true, badge: "🔥 Promo de la semana", destacado: true},
@@ -1472,7 +1473,7 @@ const _render = render; render = function(){ _render(); actualizarFlechas(); };
 
 // Promo de la semana (se cambia acá: poné los id de los productos en "ids"; si "activa" es false o pasó la fecha "hasta", no se muestra)
 // El precio sale solo del precio de caja/bandeja/pack del producto, así nunca queda distinto.
-const PROMO = {activa: true, ids: ["quilmes-1890", "stella-710", "quilmes-710", "quilmes-lata", "schneider-laton", "skyy"], hasta: ""};
+const PROMO = {activa: true, ids: ["stella-laton", "quilmes-1890", "stella-710", "quilmes-710", "quilmes-lata", "schneider-laton", "skyy"], hasta: ""};
 (function(){
   const hoy = new Date(Date.now() - 3*3600e3).toISOString().slice(0,10);
   const lista = (PROMO.ids||[]).map(id=>POR_ID[id]).filter(p=>p && !p.sinStock);
