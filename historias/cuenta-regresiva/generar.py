@@ -51,7 +51,7 @@ GANCHOS = [
     ("¿Dejás todo para el 24?", "Esta vez adelantate 😉"),
     ("La mesa ya la tenés. ¿Y la bebida?", "Combos de Fiestas hasta el 31/12"),
     ("Pedí ahora y olvidate 🎁", "Te lo llevamos a tu casa"),
-    ("¿Tinto, espumante o algo dulce?", "Hay para todos los gustos de la mesa"),
+    ("¿Qué se toma en tu mesa? 🍷", "Hay para todos los gustos"),
 ]
 GANCHOS_AN = [
     ("¿Con qué vas a brindar a las 12? 🥂", "Que no te agarre sin espumante"),
