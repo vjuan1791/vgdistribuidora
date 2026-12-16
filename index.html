@@ -59,6 +59,9 @@ label input.falta{border:2px solid #d4343f;background:#fff5f5}
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VG">
 <script data-goatcounter="https://vgdistribuidora.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QEP6XJ0P0V"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QEP6XJ0P0V');</script>
 </head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1299,7 +1302,7 @@ const linkAyuda = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola VG!
 ["helpFab","helpIn","helpFoot"].forEach(id => { const a = $(id); if(a) a.href = linkAyuda; });
 // Estadísticas (GoatCounter): visitas solas + eventos
 function medir(path, titulo){ try{ if(window.goatcounter && goatcounter.count) goatcounter.count({path, title: titulo || path, event: true}); }catch(e){} }
-document.addEventListener("click", e=>{ if(e.target.closest("#helpFab,#helpIn,#helpFoot")) medir("ayuda-whatsapp", "Tocó ¿Dudas? (WhatsApp)"); });
+document.addEventListener("click", e=>{ if(e.target.closest("#helpFab,#helpIn,#helpFoot")) medir("ayuda-whatsapp", "Tocó ¿Dudas? (WhatsApp)"); try{ gtag("event","contact"); }catch(err){} });
 let ultimoLink = "";
 function abrirWA(url){
   const a = document.createElement("a");
@@ -1359,6 +1362,7 @@ $("form").addEventListener("submit", e=>{
   // ya se mandó: se vacía el carrito (queda guardado para "Repetir" y para el botón "Abrir WhatsApp de nuevo")
   cart = {}; save(); render(); mostrarPendiente(); mostrarRepetir();
   medir("pedido-enviado", "Envió un pedido por WhatsApp");
+  try{ gtag("event","generate_lead",{value: total, currency: "ARS"}); }catch(e){}
   medir("pedido-enviado/" + (total >= 200000 ? "mas-de-200mil" : total >= ENVIO_GRATIS_DESDE ? "70-a-200mil" : "menos-de-70mil"), "Pedido por monto");
   $("formView").hidden = true; $("thanks").hidden = false;
   if(document.visibilityState === "visible" && document.hasFocus()) setTimeout(()=>{ if(document.visibilityState === "visible" && document.hasFocus()) bigParty(); }, 400);
