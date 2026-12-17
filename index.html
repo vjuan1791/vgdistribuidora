@@ -1331,7 +1331,7 @@ $("form").addEventListener("submit", e=>{
     `🛒 *Pedido de ${nom}*`,
     `🚚 ${entrega} · 💳 ${$("pago").value}`,
     ...(nota ? [`📝 ${nota}`] : []), "",
-    ...it.map(i => `• ${cantCorta(i)} ${i.p.lleva ? "Combo " + i.p.n : nombreLinea(i)} = ${fmt(i.tot)}`), "",
+    ...it.map(i => `• ${cantCorta(i)} ${i.p.lleva ? "Combo " + i.p.n : nombreLinea(i)} (${fmt(i.pu)} ${i.p.lleva ? "c/combo" : "x u."}) = ${fmt(i.tot)}`), "",
     `*TOTAL: ${fmt(total)}*${envio ? ` (incluye envío ${fmt(envio)})` : ""}`
   ] : [
     "🛒 *NUEVO PEDIDO · VG Distribuidora*", "",
