@@ -63,7 +63,7 @@ GANCHOS_AN = [
 ]
 i = hoy.day
 P = PALETAS[i % len(PALETAS)]
-S = SETS[i % len(SETS)]
+S = SETS[(i + i // 7) % len(SETS)]  # corre una posición por semana para no repetir
 G = GANCHOS[i % len(GANCHOS)] if fiesta == "Navidad" else GANCHOS_AN[i % len(GANCHOS_AN)]
 
 if fiesta == "Año Nuevo":
