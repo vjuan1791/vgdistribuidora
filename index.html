@@ -1132,8 +1132,8 @@ $("list").addEventListener("change", e=>{
 
 // Pedido
 function items(){
-  return Object.keys(cart).filter(claveValida).map(k=>{ const p = POR_ID[kId(k)], pu = precioU(p, qPrecio(p.id));
-    return {p, k, sabor:kSabor(k), q:cart[k], pu, tot:Math.round(cart[k]*pu)}; })
+  return Object.keys(cart).filter(claveValida).map(k=>{ const p = POR_ID[kId(k)], pu = Math.round(precioU(p, qPrecio(p.id)));   // precio c/u redondeado al peso: así la cuenta que ve el cliente (c/u × cantidad) da exacta
+    return {p, k, sabor:kSabor(k), q:cart[k], pu, tot:cart[k]*pu}; })
     .sort((a,b)=>PRODUCTOS.indexOf(a.p)-PRODUCTOS.indexOf(b.p));
 }
 function nombreLinea(it){ const p = it.p;
@@ -1143,7 +1143,7 @@ function nombreLinea(it){ const p = it.p;
 }
 function totales(){
   const it = items();
-  const t = it.reduce((s,i)=>s+i.tot,0), lista = it.reduce((s,i)=>s+Math.round(i.q*(i.p.antes||i.p.precio)),0);
+  const t = it.reduce((s,i)=>s+i.tot,0), lista = it.reduce((s,i)=>s+i.q*Math.round(i.p.antes||i.p.precio),0);
   const envio = it.length && t < ENVIO_GRATIS_DESDE ? COSTO_ENVIO : 0;
   return {it, t, envio, total: t + envio, ahorro: lista - t, u: it.reduce((s,i)=>s+i.q,0)};
 }
@@ -1401,10 +1401,12 @@ $("repBtn").addEventListener("click", ()=>{
 // Entregas: pedidos hasta las 23:59 (hora de Mendoza) llegan al día siguiente; los domingos no hay reparto
 const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 function ahoraMendoza(){ return new Date(Date.now() - 3*3600e3); }  // usar getUTC* = hora de Mendoza
+// Días sin reparto (feriados). Formato "AAAA-MM-DD". Los pedidos de la víspera pasan al próximo día hábil.
+const SIN_REPARTO = ["2026-12-25", "2027-01-01"];
 function entregas(n){
   const hoy = ahoraMendoza(), out = [];
   const d = new Date(Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate()));
-  while(out.length < n){ d.setUTCDate(d.getUTCDate()+1); if(d.getUTCDay() !== 0) out.push(new Date(d)); }
+  while(out.length < n){ d.setUTCDate(d.getUTCDate()+1); if(d.getUTCDay() !== 0 && !SIN_REPARTO.includes(d.toISOString().slice(0,10))) out.push(new Date(d)); }
   return out;
 }
 const diaTxt = d => `${DIAS[d.getUTCDay()]} ${d.getUTCDate()}/${d.getUTCMonth()+1}`;
