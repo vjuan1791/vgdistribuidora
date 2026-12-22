@@ -648,6 +648,7 @@ const PRODUCTOS = [
 
   // Vodka y otros
   {id: "smirnoff", cat: "Vodka y otros", n: "Smirnoff", d: "", env: "caja", x: 6, precio: 9290.0, escalas: [[6, 8580.0], [18, 8250.0]], sabores: ["Raspberry", "Manzana verde", "Tropical", "Sandía"]},
+  {id: "smirnoff-crush", cat: "Vodka y otros", n: "Smirnoff nuevos sabores", d: "700 cc", env: "caja", x: 6, precio: 10120.0, escalas: [[6, 9350.0], [18, 8990.0]], sabores: ["Mango y maracuyá", "Raspberry Crush"], destacado: true, nuevo: true},
   {id: "skyy", cat: "Vodka y otros", n: "Skyy", d: "", grupo: "skyy", env: "caja", x: 12, precio: 9290.0, escalas: [[12, 8790.0], [36, 8570.0]], badge: "🔥 Promo de la semana", sabores: ["Común", "Raspberry", "Apricot", "Ananá"], top: true},
   {id: "skyy-cosmic", cat: "Vodka y otros", n: "Skyy Cosmic", d: "", grupo: "skyy", env: "caja", x: 12, precio: 9290.0, escalas: [[12, 8790.0], [36, 8570.0]]},
   {id: "skyy-jungle", cat: "Vodka y otros", n: "Skyy Jungle", d: "", grupo: "skyy", env: "caja", x: 12, precio: 9740.0, escalas: [[12, 8990.0], [36, 8750.0]]},
@@ -685,8 +686,8 @@ const PRODUCTOS = [
   {id: "coca-3l", cat: "Gaseosas y jugos", n: "Coca-Cola", d: "3 L", env: "pack", x: 6, precio: 5500.0, escalas: [[6, 4980.0], [60, 4820.0]], sinStock: true},
   {id: "linea-225", cat: "Gaseosas y jugos", n: "Sprite / Coca-Cola Zero", d: "2,25 L", env: "pack", x: 6, precio: 4900.0, escalas: [[6, 4520.0]], sabores: ["Sprite", "Coca-Cola Zero"], agotados: ["Sprite"]},
   {id: "fanta-225", cat: "Gaseosas y jugos", n: "Fanta", d: "2,25 L", env: "pack", x: 6, precio: 4700.0, escalas: [[6, 4375.0]]},
-  {id: "linea-15", cat: "Gaseosas y jugos", n: "Coca-Cola / Sprite / Fanta / Zero", d: "1,5 L", env: "pack", x: 6, precio: 3900.0, escalas: [[6, 3520.0], [30, 3340.0]], sabores: ["Coca-Cola", "Sprite", "Fanta", "Coca-Cola Zero"]},
-  {id: "linea-500", cat: "Gaseosas y jugos", n: "Coca-Cola / Sprite / Fanta / Zero", d: "500 cc", env: "pack", x: 12, precio: 1620.0, soloEnvase: true, escalas: [[60, 1610.0], [180, 1570.0]], sabores: ["Coca-Cola", "Coca-Cola Zero", "Fanta", "Sprite"]},
+  {id: "linea-15", cat: "Gaseosas y jugos", n: "Coca-Cola / Sprite / Fanta / Zero", d: "1,5 L", env: "pack", x: 6, precio: 3900.0, escalas: [[6, 3520.0], [30, 3340.0]], sabores: ["Coca-Cola", "Sprite", "Fanta", "Coca-Cola Zero"], badge: "🔥 Promo: Coca-Cola"},
+  {id: "linea-500", cat: "Gaseosas y jugos", n: "Coca-Cola / Sprite / Fanta / Zero", d: "500 cc", env: "pack", x: 12, precio: 1620.0, soloEnvase: true, escalas: [[60, 1610.0], [180, 1570.0]], sabores: ["Coca-Cola", "Coca-Cola Zero", "Fanta", "Sprite"], badge: "🔥 Promo: Sprite"},
   {id: "talca-3l", cat: "Gaseosas y jugos", n: "Talca", d: "3 L", env: "pack", x: 6, precio: 1931.58, soloEnvase: true, escalas: [[90, 1903.33]], sabores: ["Pomelo", "Naranja", "Cola", "Lima"]},
   {id: "fresh-15", cat: "Gaseosas y jugos", n: "Fresh", d: "1,5 L", env: "pack", x: 6, precio: 1480.27, soloEnvase: true, sabores: ["Mix frutal", "Pomelo", "Limonada", "Manzana", "Naranja"]},
   {id: "cepita-1l", cat: "Gaseosas y jugos", n: "Cepita", d: "1 L", env: "pack", x: 6, precio: 2475.0, soloEnvase: true, escalas: [[36, 2356.67]], sabores: ["Naranja", "Durazno"]},
@@ -694,6 +695,7 @@ const PRODUCTOS = [
   {id: "ades", cat: "Gaseosas y jugos", n: "Ades", d: "", env: "caja", x: 8, precio: 2140.0, soloEnvase: true, escalas: [[8, 2050.0], [40, 1960.0]], sabores: ["Manzana", "Frutas tropicales"], agotados: ["Frutas tropicales"], destacado: true},
   {id: "soda-botella", cat: "Gaseosas y jugos", n: "Soda en botella", d: "", env: "pack", x: 6, precio: 1323.33, soloEnvase: true},
   {id: "soda-sifon", cat: "Gaseosas y jugos", n: "Soda sifón talca", d: "", env: "pack", x: 6, precio: 1823.33, soloEnvase: true},
+  {id: "powerade-500", cat: "Gaseosas y jugos", n: "Powerade azul", d: "500 cc", env: "pack", x: 6, precio: 1390.0, escalas: [[6, 1270.0], [30, 1230.0]], nuevo: true},
   {id: "agua-nihuil", cat: "Gaseosas y jugos", n: "Agua Nihuil", d: "600 ml", env: "pack", x: 12, precio: 900.0, escalas: [[12, 820.0], [36, 780.0]]},
   {id: "leche-shake-200", cat: "Gaseosas y jugos", n: "Leche Shake", d: "200 ml", env: "pack", x: 18, precio: 790.0},
   {id: "leche-shake-1l", cat: "Gaseosas y jugos", n: "Leche Shake", d: "1 L", env: "caja", x: 8, precio: 2558.0, soloEnvase: true},
@@ -1470,20 +1472,20 @@ const actualizarFlechas = () => flechas.forEach(f=>f());
 addEventListener("resize", actualizarFlechas);
 const _render = render; render = function(){ _render(); actualizarFlechas(); };
 
-// Promo de la semana (se cambia acá: poné los id de los productos en "ids"; si "activa" es false o pasó la fecha "hasta", no se muestra)
+// Promo de la semana (se cambia acá: poné los id de los productos en "ids", o "id|Sabor" para un solo sabor; si "activa" es false o pasó la fecha "hasta", no se muestra)
 // El precio sale solo del precio de caja/bandeja/pack del producto, así nunca queda distinto.
-const PROMO = {activa: true, ids: ["stella-laton", "quilmes-1890", "stella-710", "quilmes-710", "quilmes-lata", "schneider-laton", "skyy"], hasta: ""};
+const PROMO = {activa: true, ids: ["linea-500|Sprite", "linea-15|Coca-Cola", "stella-laton", "quilmes-1890", "stella-710", "quilmes-710", "quilmes-lata", "schneider-laton", "skyy"], hasta: ""};
 (function(){
   const hoy = new Date(Date.now() - 3*3600e3).toISOString().slice(0,10);
-  const lista = (PROMO.ids||[]).map(id=>POR_ID[id]).filter(p=>p && !p.sinStock);
+  const lista = (PROMO.ids||[]).map(k=>{ const [id, sab] = k.split("|"); return {p: POR_ID[id], sab}; }).filter(o=>o.p && !o.p.sinStock && !(o.sab && (o.p.agotados||[]).includes(o.sab)));
   if(!PROMO.activa || (PROMO.hasta && hoy > PROMO.hasta) || !lista.length) return;
   let i = 0, actual = lista[0], timer = null;
   const mostrar = () => {
-    const p = actual = lista[i];
-    $("promoTit").textContent = p.n + (p.d ? " " + p.d : "");
+    const {p, sab} = actual = lista[i];
+    $("promoTit").textContent = (sab || p.n) + (p.d ? " " + p.d : "");
     $("promoPrecio").textContent = fmt(precioCaja(p)) + " c/u";
     $("promoTxt").textContent = p.x ? `Llevando ${envEl(p)} de ${p.x}` : "";
-    const box = $("promoImgBox"), fp = fotoDe(p);
+    const box = $("promoImgBox"), fp = sab ? fotoSabor(p, sab) : fotoDe(p);
     if(fp){ box.hidden = false; $("promoImg").onerror = () => box.hidden = true; $("promoImg").src = fp; } else box.hidden = true;
     $("promoDots").innerHTML = lista.length > 1 ? lista.map((_,k)=>`<i${k===i?' class="on"':''}></i>`).join("") : "";
   };
@@ -1491,8 +1493,9 @@ const PROMO = {activa: true, ids: ["stella-laton", "quilmes-1890", "stella-710",
   if(lista.length > 1 && !quiet) timer = setInterval(()=>{ i = (i+1) % lista.length; mostrar(); }, 3500);
   $("promo").addEventListener("click", ()=>{
     medir("promo-semana", "Tocó la promo de la semana");
+    if(actual.sab) vista[actual.p.id] = actual.sab;
     cat = "Todo"; q = ""; $("q").value = ""; document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed", x.dataset.c==="Todo")); render();
-    const el = document.querySelector(`.item[data-id="${actual.id}"]`);
+    const el = document.querySelector(`.item[data-id="${actual.p.id}"]`);
     if(el){ el.scrollIntoView({behavior: quiet?"auto":"smooth", block:"center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
     if(timer){ clearInterval(timer); timer = setInterval(()=>{ i = (i+1) % lista.length; mostrar(); }, 3500); }
   });
