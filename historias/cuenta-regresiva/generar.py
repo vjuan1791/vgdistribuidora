@@ -34,11 +34,11 @@ PALETAS = [
 SETS = [
     ["amarula", "baileys", "chandon", "santa-julia-chenin-dulce", "cosecha-tardia"],
     ["jack-1l", "sidra-rama-caida", "chandon", "baileys", "sheridans"],
-    ["red-label", "dv-catena", "black-label", "santa-julia-malbec", "jager"],
+    ["jack-1l", "dv-catena", "chandon", "santa-julia-malbec", "jager"],
     ["aperol", "sidra-rama-caida", "chandon", "santa-julia-chenin-dulce", "amarula"],
     ["jager", "fernet-750", "skyy-comun", "coca-25", "aperol"],
     ["cosecha-tardia", "santa-julia-malbec", "chandon", "dv-catena", "sheridans"],
-    ["baileys", "black-label", "sidra-rama-caida", "red-label", "amarula"],
+    ["baileys", "jack-1l", "sidra-rama-caida", "santa-julia-chenin-dulce", "amarula"],
 ]
 ALTOS = {"chandon":640, "sidra-rama-caida":600, "black-label":600, "skyy-comun":620, "baileys":520, "amarula":430, "sheridans":380,
          "jack-1l":420, "red-label":520, "jager":440, "aperol":480, "dv-catena":540, "santa-julia-malbec":540, "santa-julia-chenin-dulce":540,
@@ -72,7 +72,7 @@ if fiesta == "Año Nuevo":
         titulo = '<div class="feliz">¡Feliz<br>Año Nuevo!</div>'
         G = ("¡Gracias por este año! ✨", "Que el próximo venga con muchos brindis")
     elif n == 1:
-        titulo = '<div class="falt">HOY SE BRINDA</div><div class="feliz" style="margin-top:20px;font-size:170px">31/12</div>'
+        titulo = '<div class="falt">HOY SE BRINDA</div><div class="feliz" style="margin-top:20px;font-size:170px">31/12</div><div class="dias">Último día del año ✨</div>'
         G = ("¿Ya tenés todo para las 12? 🥂", "Si te falta algo, todavía estás a tiempo")
     else:
         titulo = f'<div class="falt">FALTAN</div><div class="num">{n}</div><div class="dias">días para <b>Año Nuevo</b> 🥂</div>'
@@ -82,7 +82,7 @@ elif n == 0:
     G = ("Gracias por elegirnos este año 🎄", "Brindamos con vos")
     S = SETS[0]
 elif n == 1:
-    titulo = '<div class="falt">MAÑANA ES</div><div class="feliz" style="margin-top:20px">Navidad</div>'
+    titulo = '<div class="falt">MAÑANA ES</div><div class="feliz" style="margin-top:20px">Navidad</div><div class="dias">Hoy es <b>Nochebuena</b> 🎄</div>'
     G = ("¿Todo listo para brindar? 🥂", "Si te falta algo, todavía estás a tiempo")
 else:
     titulo = f'<div class="falt">FALTAN</div><div class="num">{n}</div><div class="dias">días para <b>Navidad</b> 🎄</div>'
@@ -132,7 +132,7 @@ filter:drop-shadow(0 14px 30px rgba(0,0,0,.35))}}
 {chispas}{estrellas}
 <img class="logo" src="{P["logo"]}">
 <div class="top">{titulo}</div>
-<div class="stage"><div class="floor"></div>{"".join(bot)}</div>
+<div class="stage" style="top:{"830px" if "num" in titulo else "740px"}"><div class="floor"></div>{"".join(bot)}</div>
 <div class="foot"><div class="q">{G[0]}</div><div class="s">{G[1]}</div><div class="url">vgdistribuidora.com.ar</div></div>
 </body></html>'''
 aqui = os.path.dirname(os.path.abspath(__file__))
