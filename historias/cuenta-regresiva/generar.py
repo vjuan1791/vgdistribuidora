@@ -57,7 +57,7 @@ GANCHOS_AN = [
     ("¿Con qué vas a brindar a las 12? 🥂", "Que no te agarre sin espumante"),
     ("Que el último brindis sea bueno ✨", "Combos de Fiestas hasta el 31/12"),
     ("Mandáselo al grupo de la previa 📲", "Organizarse también es un brindis"),
-    ("¿Champagne, sidra o fernet a las 12?", "Hay para todos los gustos"),
+    ("¿Con qué brindás vos a las 12? 🥂", "Hay para todos los gustos"),
     ("Pedí ahora y olvidate 🎁", "Te lo llevamos a tu casa"),
     ("No dejes la bebida para el 31 😅", "Adelantate y pedí hoy"),
 ]
@@ -67,7 +67,8 @@ S = SETS[(i + i // 7) % len(SETS)]  # corre una posición por semana para no rep
 G = GANCHOS[i % len(GANCHOS)] if fiesta == "Navidad" else GANCHOS_AN[i % len(GANCHOS_AN)]
 
 if fiesta == "Año Nuevo":
-    S = [SETS[1], SETS[3], SETS[0], SETS[6], SETS[2], SETS[3]][i % 6]
+    # un grupo distinto por día (y distinto del de Navidad el 26)
+    S = {26: SETS[4], 27: SETS[5], 28: SETS[2], 29: SETS[6], 30: SETS[0], 31: SETS[3], 1: SETS[1]}[hoy.day]
     if n == 0:
         titulo = '<div class="feliz">¡Feliz<br>Año Nuevo!</div>'
         G = ("¡Gracias por este año! ✨", "Que el próximo venga con muchos brindis")
