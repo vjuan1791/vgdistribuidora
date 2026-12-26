@@ -582,6 +582,9 @@ body.mopen .mdraw{transform:none}
      sabores:  lista de variantes al mismo precio (el cliente elige en la misma tarjeta)
      destacado: aparece arriba (los 🔥)   top: "⭐ El más pedido"   nuevo: "🆕 Nuevo"
      img: dirección de la foto (vacío = ícono de la categoría)
+     sinStock: true  = NO se muestra en la página (para que vuelva: borrar sinStock; no se pierde nada)
+     sinStock: "cartel" = se muestra en gris con el cartel "Sin stock"
+     agotados: sabores que faltan (no se muestran; si faltan todos, se oculta el producto)
 */
 const WHATSAPP = "5492617534185";
 const BORRADOR = false;
@@ -828,6 +831,17 @@ for(const p of PRODUCTOS){
   p.icons = [...new Set(comps.map(c=>CAT(c.p.cat).e))].join("");
 }
 
+// Sin stock: no se muestra en la página (los datos quedan en POR_ID; vuelve al sacar sinStock / agotados)
+for(let i = PRODUCTOS.length - 1; i >= 0; i--){ const p = PRODUCTOS[i];
+  if(p.sabores && p.agotados && p.sinStock !== "cartel"){
+    const quedan = p.sabores.filter(s => !p.agotados.includes(s));
+    if(!quedan.length) p.sinStock = true;
+    else { p.sabores = quedan;
+      if(p.n.includes(" / ")) p.nVer = p.n.split(" / ").filter(x => !p.agotados.includes(x)).join(" / "); }
+  }
+  if(p.sinStock === true) PRODUCTOS.splice(i, 1);
+}
+
 // Navidad: del 1/12 al 6/1 (hora de Mendoza) la portada lleva nieve suave y "Felices fiestas"
 const NAVIDAD = (()=>{ const d = new Date(Date.now() - 3*3600e3), m = d.getUTCMonth()+1, dia = d.getUTCDate(); return m === 12 || (m === 1 && dia <= 6); })();
 if(NAVIDAD){ document.body.classList.add("navidad"); $("xmas").hidden = false; }
@@ -1067,7 +1081,7 @@ function card(p){
   return `<div class="item${n?" has":""}${p.sinStock?" off":""}" data-id="${esc(p.id)}">
     <div class="pic${foto?" foto":""}">${foto ? `<img src="${esc(foto)}" alt="${esc((p.sabores&&vista[p.id]?vista[p.id]+" ":"")+(p.n+" "+p.d).trim())}" loading="lazy" data-e="${CAT(p.cat).e}" onerror="sinFoto(this)">` : `<span aria-hidden="true">${CAT(p.cat).e}</span>`}</div>
     <div class="info">
-      <div>${p.top?TOPB:""}${p.nuevo?NUEVOB:""}${p.sinStock?`<span class="topb agotb">Sin stock</span>`:""}${p.badge?`<span class="topb liq">${esc(p.badge)}</span>`:""}<div class="n">${esc(p.n)}</div>${desc?`<div class="d">${esc(desc)}</div>`:""}</div>
+      <div>${p.top?TOPB:""}${p.nuevo?NUEVOB:""}${p.sinStock?`<span class="topb agotb">Sin stock</span>`:""}${p.badge?`<span class="topb liq">${esc(p.badge)}</span>`:""}<div class="n">${esc(p.nVer||p.n)}</div>${desc?`<div class="d">${esc(desc)}</div>`:""}</div>
       <div class="price">${fmt(pc)} <small>c/u</small></div>
       ${p.x ? `<div class="pcaja">${env1(p).replace(/^./,c=>c.toUpperCase())} de ${p.x}: <b>${fmt(pc*p.x)}</b></div>` : ""}
       ${tiers}
