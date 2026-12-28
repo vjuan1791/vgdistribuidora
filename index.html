@@ -25,6 +25,8 @@ body.navidad .dest h2{margin-top:14px}
 body.navidad .dest h2::before{content:"🎄 "}
 @media (prefers-reduced-motion:no-preference){ body.navidad .dest::before{animation:luces 2.4s ease-in-out infinite} @keyframes luces{0%,100%{opacity:1}50%{opacity:.55}} }
 
+.cdet{font-size:.78rem;line-height:1.35;color:var(--muted)}
+.cdet b{color:var(--ink);font-weight:600;white-space:nowrap}
 /* Pedido: botón fijo abajo, campos que faltan y aviso de pedido sin enviar */
 .fijo{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom,0px));margin:0 -18px calc(-22px - env(safe-area-inset-bottom,0px));border-radius:0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));font-size:1.05rem;box-shadow:0 -4px 14px rgba(15,27,61,.12);z-index:3}
 label input.falta{border:2px solid #d4343f;background:#fff5f5}
@@ -619,7 +621,7 @@ const PRODUCTOS = [
   {id: "combo-previa", hasta: "31/12", cat: "Combos", n: "Previa de Fin de Año", d: "", precio: 77891.43, lleva: [["dr-lemon", 12], ["speed-chico", 24]], badge: "🎄 Fiestas", img: "fotos/combo-previa.jpg"},
   {id: "combo-porrones", hasta: "31/12", cat: "Combos", n: "Porrones de Fiestas", d: "", precio: 125900.0, lleva: [["stella-330", 24], ["corona-330", 24]], badge: "🎄 Fiestas", img: "fotos/combo-cervecero-fiestas.jpg"},
   {id: "combo-sobremesa", hasta: "31/12", cat: "Combos", n: "Sobremesa navideña", d: "", precio: 99900.0, lleva: [["amarula", 1], ["sheridans", 1], ["baileys", 1]], badge: "🎄 Fiestas", img: "fotos/combo-sobremesa.jpg"},
-  {id: "combo-fernet", cat: "Combos", n: "Fernet + Coca", d: "", precio: 241900.0, lleva: [["fernet-750", 12], ["coca-25", 12]], destacado: true, img: "fotos/combo-fernet.jpg"},
+  {id: "combo-fernet", cat: "Combos", n: "Fernet + Coca", d: "", precio: 243900.0, lleva: [["fernet-750", 12], ["coca-25", 12]], cuadra: "fernet-750", destacado: true, img: "fotos/combo-fernet.jpg"},
   {id: "combo-vittone", cat: "Combos", n: "Vittone + Coca 1,5", d: "", precio: 97900.0, lleva: [["fernet-vittone", 12], ["linea-15", 12, "Coca-Cola"]], img: "fotos/combo-vittone.jpg"},
   {id: "combo-campari", cat: "Combos", n: "Campari + Cepita", d: "", precio: 87800.0, lleva: [["campari", 6], ["cepita-15", 8, "Naranja"]], img: "fotos/combo-campari.jpg", sinStock: true},
   {id: "combo-skyy-redbull", cat: "Combos", n: "Skyy + Red Bull", d: "", precio: 157900.0, lleva: [["skyy", 12, "Común"], ["redbull-250", 24]], img: "fotos/combo-skyy-redbull.jpg"},
@@ -830,6 +832,14 @@ for(const p of PRODUCTOS){
   p.antes = sep > p.precio ? Math.round(sep) : 0;
   p.pct = p.antes ? Math.floor((1 - p.precio/p.antes)*100) : 0;   // redondeado para abajo: nunca se exagera
   p.icons = [...new Set(comps.map(c=>CAT(c.p.cat).e))].join("");
+  // cuadra: "id" = muestra a cuánto queda cada cosa dentro del combo (lo demás a precio de caja/pack y ese producto absorbe el descuento). Se calcula solo.
+  const eje = p.cuadra && comps.find(c => c.p.id === p.cuadra);
+  if(eje){
+    const uni = c => Math.round(precioU(c.p, c.q));
+    const pe = (p.precio - comps.filter(c=>c!==eje).reduce((t,c)=>t + c.q*uni(c), 0)) / eje.q;
+    const sup = eje.p.escalas.filter(e => e[0] > eje.q && pe < e[1]).pop();
+    if(pe > 0 && pe < uni(eje)) p.detalle = `Llevando el combo: ${comps.map(c => `${c.p.n} a <b>${fmt(Math.round(c===eje ? pe : uni(c)))}</b> c/u`).join(" y ")}.` + (sup ? ` ¡El ${eje.p.n.split(" ")[0]} te sale menos que llevando ${etiqueta(eje.p, sup[0]).replace(" o más","")}!` : "");
+  }
 }
 
 // Sin stock: no se muestra en la página (los datos quedan en POR_ID; vuelve al sacar sinStock / agotados)
@@ -1056,6 +1066,7 @@ function card(p){
         <div class="plabel">Precio combo</div>
         <div class="price">${fmt(p.precio)}${p.antes?` <s class="antes">${fmt(p.antes)}</s>`:""}</div>
         ${p.antes?`<div class="ahorro"><i aria-hidden="true">💰</i><div><b>${p.pct>=1?`Ahorrás ${p.pct}%`:`Te ahorrás ${fmt(p.antes-p.precio)}`}</b>${p.pct>=10?`<span>${fmt(p.antes-p.precio)} menos que comprando por unidad</span>`:""}</div></div>`:""}
+        ${p.detalle?`<div class="cdet">${p.detalle}</div>`:""}
         <div class="ctrl">${controles(p, p.id, n)}</div>
         ${n>1 ? `<div class="sub2">${n} combos = <b>${fmt(n*p.precio)}</b></div>` : ""}
         ${btnCompartir(p)}
