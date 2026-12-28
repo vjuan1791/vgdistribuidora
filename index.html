@@ -417,6 +417,14 @@ body.mopen .mdraw{transform:none}
 .mlist i{width:34px;height:34px;flex:none;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--navy)}
 .mlist i svg{width:18px;height:18px}
 .mlist .mpro{color:#8a6a1f}.mlist .mpro i{background:#fbf0d6;color:#8a6a1f}
+.nos{margin-top:34px;scroll-margin-top:96px}
+.nos h2{margin:0 0 6px;font-size:1.25rem;font-weight:600;color:var(--navy);padding-bottom:6px;border-bottom:2px solid var(--gold)}
+.nos p{margin:10px 0 14px;color:var(--ink);line-height:1.5}
+.nos .ng{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nos figure{margin:0}
+.nos figure:first-child{grid-column:1/-1}
+.nos img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:var(--soft)}
+.nos figcaption{margin:6px 2px 0;font-size:.88rem;line-height:1.35;color:var(--muted)}
 .qn{margin:16px 0 4px}
 .qn h2{margin:0 0 2px;font-size:1.1rem;color:var(--navy)}
 .qn .qsub{margin:0 0 10px;font-size:.88rem;color:#6b7280}
@@ -445,6 +453,7 @@ body.mopen .mdraw{transform:none}
     <button type="button" data-m="secc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i>Elegir una sección</button>
     <button type="button" data-m="promo" class="mpro" id="mPromo" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg></i>Promo de la semana</button>
     <button type="button" data-m="rep" id="mRep" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg></i>Repetir mi último pedido</button>
+    <button type="button" data-m="nos"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2 .8 3 2.7 3 5.5"/></svg></i>Quiénes somos</button>
     <a data-m="wa" id="mWa" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></i>Escribinos por WhatsApp</a>
   </div>
 </nav>
@@ -505,6 +514,16 @@ body.mopen .mdraw{transform:none}
     <div class="inst-how" id="instHow" hidden></div>
     <button type="button" class="btn" id="instGo">Agregar a mi celular</button>
   </div>
+
+  <section class="nos" id="nosotros">
+    <h2>Quiénes somos</h2>
+    <p>Somos una distribuidora de bebidas de Godoy Cruz, Mendoza. Tomamos tu pedido, cargamos las camionetas y te lo llevamos de lunes a sábado por el Gran Mendoza.</p>
+    <div class="ng">
+      <figure><img src="fotos/nosotros-remera.jpg" width="1080" height="1350" loading="lazy" alt="Uno de nosotros con la remera de VG Distribuidora y una botella gigante de vino"><figcaption>Con la remera puesta, listos para salir a repartir.</figcaption></figure>
+      <figure><img src="fotos/nosotros-fernet.jpg" width="720" height="900" loading="lazy" alt="Camioneta cargada con cajas de Fernet Branca"><figcaption>El fernet, recién cargado.</figcaption></figure>
+      <figure><img src="fotos/nosotros-coca.jpg" width="720" height="900" loading="lazy" alt="Camioneta cargada con packs de Coca-Cola"><figcaption>Las Cocas, en camino.</figcaption></figure>
+    </div>
+  </section>
 
   <footer>
     <div class="gold"></div>
@@ -1675,6 +1694,7 @@ render();
     const m = b.dataset.m; cerrar();
     if(m==="todo") elegir("Todo", true);
     else if(m==="secc") $("qn").scrollIntoView({behavior: quiet?"auto":"smooth", block:"start"});
+    else if(m==="nos") $("nosotros").scrollIntoView({behavior: quiet?"auto":"smooth", block:"start"});
     else if(m==="promo") $("promo").click();
     else if(m==="rep") $("repBtn").click();
   });
