@@ -27,6 +27,15 @@ body.navidad .dest h2::before{content:"🎄 "}
 
 .cdet{font-size:.78rem;line-height:1.35;color:var(--muted)}
 .cdet b{color:var(--ink);font-weight:600;white-space:nowrap}
+.eleg{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.eleg .flv-h b{color:#b45309;white-space:nowrap}
+.eleg .qty button{width:34px}
+.eleg .flv-row{padding:4px 4px 4px 10px;flex-wrap:nowrap}
+.eleg-n{display:flex;flex-direction:column;align-items:flex-start;min-width:0;font-size:.92rem;font-weight:500;line-height:1.2}
+.eleg-c{display:flex;align-items:center;gap:6px;flex:none}
+.eleg-t{border:0;background:none;color:var(--navy);font:inherit;font-size:.78rem;text-decoration:underline;padding:4px 10px 4px 0;cursor:pointer;white-space:nowrap}
+.eleg-v{min-width:22px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.eleg button:disabled{opacity:.3;cursor:default}
 /* Pedido: botón fijo abajo, campos que faltan y aviso de pedido sin enviar */
 .fijo{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom,0px));margin:0 -18px calc(-22px - env(safe-area-inset-bottom,0px));border-radius:0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));font-size:1.05rem;box-shadow:0 -4px 14px rgba(15,27,61,.12);z-index:3}
 label input.falta{border:2px solid #d4343f;background:#fff5f5}
@@ -624,6 +633,8 @@ const PRODUCTOS = [
   {id: "combo-fernet", cat: "Combos", n: "Fernet + Coca", d: "", precio: 243900.0, lleva: [["fernet-750", 12], ["coca-25", 12]], cuadra: "fernet-750", destacado: true, img: "fotos/combo-fernet.jpg"},
   {id: "combo-vittone", cat: "Combos", n: "Vittone + Coca 1,5", d: "", precio: 97900.0, lleva: [["fernet-vittone", 12], ["linea-15", 12, "Coca-Cola"]], img: "fotos/combo-vittone.jpg"},
   {id: "combo-campari", cat: "Combos", n: "Campari + Cepita", d: "", precio: 87800.0, lleva: [["campari", 6], ["cepita-15", 8, "Naranja"]], img: "fotos/combo-campari.jpg", sinStock: true},
+  {id: "combo-skyy-monster-6", cat: "Combos", n: "Skyy + Monster (6 botellas)", d: "", precio: 70900.0, lleva: [["skyy", 6], ["monster", 6, "Negro"]], elige: "skyy", nuevo: true, img: "fotos/combo-skyy-monster-6.jpg"},
+  {id: "combo-skyy-monster-12", cat: "Combos", n: "Skyy + Monster (12 botellas)", d: "", precio: 170900.0, lleva: [["skyy", 12], ["monster", 24, "Negro"]], elige: "skyy", nuevo: true, img: "fotos/combo-skyy-monster-12.jpg"},
   {id: "combo-skyy-redbull", cat: "Combos", n: "Skyy + Red Bull", d: "", precio: 157900.0, lleva: [["skyy", 12, "Común"], ["redbull-250", 24]], img: "fotos/combo-skyy-redbull.jpg"},
   {id: "combo-heineken-corona", cat: "Combos", n: "Heineken 473 + Corona", d: "", precio: 107900.0, lleva: [["heineken-lata", 24], ["corona-710", 12]], img: "fotos/combo-heineken473-corona.jpg"},
   {id: "combo-monster", cat: "Combos", n: "Monster 4 sabores", d: "", precio: 65900.0, lleva: [["monster", 6, "Blanco"], ["monster", 6, "Negro"], ["monster", 6, "Rosado"], ["monster", 6, "Mango Loco"]], img: "fotos/combo-monster.jpg"},
@@ -826,7 +837,8 @@ for(const p of PRODUCTOS){
   if(!p.lleva) continue;
   const comps = p.lleva.map(([id,q,s]) => ({p:POR_ID[id], q, s})).filter(c=>c.p);
   p.env = null; p.x = null; p.escalas = [];
-  p.d = comps.map(c => (c.p.x && c.q % c.p.x === 0 ? `${c.q/c.p.x} ${envN(c.p,c.q/c.p.x)} de ` : `${c.q} `) + `${c.p.n.includes("/") && c.s ? c.s : c.p.n + (c.s?" "+c.s:"")} ${c.p.d}`.trim()).join(" + ");
+  p.d = comps.map(c => (c.p.x && c.q % c.p.x === 0 ? `${c.q/c.p.x} ${envN(c.p,c.q/c.p.x)} de ` : `${c.q} `) + `${c.p.n.includes("/") && c.s ? c.s : c.p.n + (c.s?" "+c.s:"")} ${c.p.d}`.trim() + (p.elige===c.p.id ? " (sabores a elección)" : "")).join(" + ");
+  if(p.elige) p.nElige = (comps.find(c=>c.p.id===p.elige)||{q:0}).q;
   // "Antes" = lo que sale comprando cada cosa al precio por unidad de la página (precio real, no inventado)
   const sep = comps.reduce((s,c)=>s + c.q*c.p.precio, 0);
   p.antes = sep > p.precio ? Math.round(sep) : 0;
@@ -937,6 +949,33 @@ const qProd = id => Object.keys(cart).filter(k=>kId(k)===id).reduce((s,k)=>s+car
 // también los productos hermanos (ej. Skyy + Skyy Cosmic + Skyy Jungle se suman para llegar a la caja)
 const hermanos = p => p && p.grupo ? PRODUCTOS.filter(o=>o.grupo===p.grupo && o!==p) : [];
 const qPrecio = id => { const p = POR_ID[id]; return qProd(id) + hermanos(p).reduce((s,o)=>s+qProd(o.id),0); };
+
+// Combos con sabores a elección ("elige": id del producto): cuántas botellas de cada sabor quiere el cliente
+let elec = {};
+try{ elec = JSON.parse(localStorage.getItem("vg-sabores")||"{}") || {}; }catch(e){ elec = {}; }
+const guardarElec = () => { try{ localStorage.setItem("vg-sabores", JSON.stringify(elec)); }catch(e){} };
+const opcionesElige = p => { const b = POR_ID[p.elige]; return [b, ...hermanos(b)].filter(o=>o && !o.sinStock).flatMap(o=>o.sabores ? o.sabores.filter(x=>!(o.agotados||[]).includes(x)) : [o.n.replace(b.n + " ", "")]); };
+function eleccion(p){
+  const total = p.nElige * qProd(p.id), ops = opcionesElige(p), m = {}; let suma = 0;
+  for(const o of ops){ const v = Math.min(Math.max(0, Math.floor(Number((elec[p.id]||{})[o])||0)), total - suma); if(v){ m[o] = v; suma += v; } }
+  return {total, ops, m, falta: total - suma};
+}
+function textoElec(p){
+  const {m, falta} = eleccion(p), t = Object.entries(m).map(([o,v])=>`${v} ${o}`).join(", ");
+  return t ? t + (falta ? ` (${falta} a confirmar)` : "") : "a confirmar";
+}
+function elegirHTML(p){
+  if(!p.elige || !qProd(p.id)) return "";
+  const {ops, m, falta} = eleccion(p), n = POR_ID[p.elige].n;
+  return `<div class="eleg"><div class="flv-h">${falta ? `Elegí los sabores de ${esc(n)}: <b>${falta===1?"falta 1":"faltan "+falta}</b>` : `✅ Sabores de ${esc(n)} elegidos`}</div><div class="flv">${ops.map(o=>{ const v = m[o]||0, at = `data-el="${esc(p.id)}" data-op="${esc(o)}"`;
+    return `<div class="flv-row${v?" on":""}"><div class="eleg-n"><span>${esc(o)}</span>${falta>1 ? `<button type="button" class="eleg-t" ${at} data-n="${falta}" aria-label="Las ${falta} que faltan de ${esc(o)}">Las ${falta}</button>` : ""}</div><div class="eleg-c"><div class="qty sm"><button type="button" ${at} data-n="-1"${v?"":" disabled"} aria-label="Quitar una de ${esc(o)}">−</button><span class="eleg-v">${v}</span><button type="button" ${at} data-n="1"${falta?"":" disabled"} aria-label="Agregar una de ${esc(o)}">+</button></div></div></div>`; }).join("")}</div></div>`;
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("button[data-el]"); if(!b) return;
+  const p = POR_ID[b.dataset.el], {m, falta} = eleccion(p), o = b.dataset.op;
+  m[o] = Math.max(0, (m[o]||0) + Math.min(Number(b.dataset.n), falta));
+  elec[p.id] = m; guardarElec(); render(); if(!$("sheet").hidden) pintarPedido();
+});
 
 const usadas = new Set(PRODUCTOS.flatMap(p=>[p.cat, ...(p.tambien||[])]));
 const cats = ["Todo", ...Object.keys(CATEGORIAS).filter(c=>usadas.has(c)), ...[...usadas].filter(c=>!CATEGORIAS[c])];
@@ -1062,12 +1101,13 @@ function card(p){
     return `<div class="item combo${n?" has":""}" data-id="${esc(p.id)}" style="${catVars(p.cat)}">
       <div class="pic${p.img?" foto":""}">${p.antes?`<span class="sticker">${p.pct>=1?`−${p.pct}%`:"OFERTA"}</span>`:""}${p.img?`<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">`:`<span aria-hidden="true">${p.icons||"🎁"}</span>`}</div>
       <div class="info">
-        <div><span class="ctag">Combo</span>${p.top?TOPB:""}${p.badge?`<span class="topb liq">${esc(p.badge)}</span>`:""}<div class="n">${esc(p.n)}</div><div class="d">Trae: ${esc(p.d)}</div></div>
+        <div><span class="ctag">Combo</span>${p.top?TOPB:""}${p.nuevo?NUEVOB:""}${p.badge?`<span class="topb liq">${esc(p.badge)}</span>`:""}<div class="n">${esc(p.n)}</div><div class="d">Trae: ${esc(p.d)}</div></div>
         <div class="plabel">Precio combo</div>
         <div class="price">${fmt(p.precio)}${p.antes?` <s class="antes">${fmt(p.antes)}</s>`:""}</div>
         ${p.antes?`<div class="ahorro"><i aria-hidden="true">💰</i><div><b>${p.pct>=1?`Ahorrás ${p.pct}%`:`Te ahorrás ${fmt(p.antes-p.precio)}`}</b>${p.pct>=10?`<span>${fmt(p.antes-p.precio)} menos que comprando por unidad</span>`:""}</div></div>`:""}
         ${p.detalle?`<div class="cdet">${p.detalle}</div>`:""}
         <div class="ctrl">${controles(p, p.id, n)}</div>
+        ${elegirHTML(p)}
         ${n>1 ? `<div class="sub2">${n} combos = <b>${fmt(n*p.precio)}</b></div>` : ""}
         ${btnCompartir(p)}
       </div></div>`;
@@ -1237,6 +1277,7 @@ function lineaPedido(i){
         <button type="button" data-ck="${esc(i.k)}" data-ca="${paso}" aria-label="Agregar ${paso > 1 ? env1(p) : "uno"}">+</button>
       </div><span class="cl-t">${fmt(i.tot)}</span></div>
       ${tip ? `<span class="cl-tip">${tip}</span>` : ""}
+      ${elegirHTML(p)}
     </div>
     <button type="button" class="cl-x" data-cdel="${esc(i.k)}" aria-label="Sacar ${esc(nombreLinea(i))} del pedido">🗑</button>
   </div>`;
@@ -1360,7 +1401,7 @@ $("form").addEventListener("submit", e=>{
     `🛒 *Pedido de ${nom}*`,
     `🚚 ${entrega} · 💳 ${$("pago").value}`,
     ...(nota ? [`📝 ${nota}`] : []), "",
-    ...it.map(i => `• ${cantCorta(i)} ${i.p.lleva ? "Combo " + i.p.n : nombreLinea(i)} (${fmt(i.pu)} ${i.p.lleva ? "c/combo" : "x u."}) = ${fmt(i.tot)}`), "",
+    ...it.map(i => `• ${cantCorta(i)} ${i.p.lleva ? i.p.n : nombreLinea(i)} (${fmt(i.pu)} ${i.p.lleva ? "c/combo" : "x u."}) = ${fmt(i.tot)}${i.p.elige ? `\n   Sabores ${POR_ID[i.p.elige].n}: ${textoElec(i.p)}` : ""}`), "",
     `*TOTAL: ${fmt(total)}*${envio ? ` (incluye envío ${fmt(envio)})` : ""}`
   ] : [
     "🛒 *NUEVO PEDIDO · VG Distribuidora*", "",
@@ -1370,6 +1411,7 @@ $("form").addEventListener("submit", e=>{
     ...it.flatMap((i,n)=>[
       `*${n+1}. ${i.p.lleva ? "Combo " + i.p.n : nombreLinea(i)}*`,
       ...(i.p.lleva ? [`   Trae: ${i.p.d}`] : []),
+      ...(i.p.elige ? [`   Sabores ${POR_ID[i.p.elige].n}: ${textoElec(i.p)}`] : []),
       `   ${cant(i)} × ${fmt(i.pu)}${i.p.lleva?"":" c/u"} = *${fmt(i.tot)}*`
     ]),
     SEP,
@@ -1377,11 +1419,11 @@ $("form").addEventListener("submit", e=>{
     `Productos: ${fmt(t)}`, `Envío: ${envio ? fmt(envio) : "GRATIS"}`, `*TOTAL: ${fmt(total)}*`
   ]).join("\n").replace(/ /g," ");
   ultimoLink = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-  try{ localStorage.setItem("vg-ultimo", JSON.stringify({fecha:new Date().toISOString(), cart:{...cart},
+  try{ localStorage.setItem("vg-ultimo", JSON.stringify({fecha:new Date().toISOString(), cart:{...cart}, sabores:JSON.parse(JSON.stringify(elec)),
     datos:{nom, dir, dia:$("dia").value, pago:$("pago").value, nota:$("nota").value.trim()}})); }catch(e){}
   abrirWA(ultimoLink);
   // ya se mandó: se vacía el carrito (queda guardado para "Repetir" y para el botón "Abrir WhatsApp de nuevo")
-  cart = {}; save(); render(); mostrarPendiente(); mostrarRepetir();
+  cart = {}; save(); elec = {}; guardarElec(); render(); mostrarPendiente(); mostrarRepetir();
   medir("pedido-enviado", "Envió un pedido por WhatsApp");
   try{ gtag("event","generate_lead",{value: total, currency: "ARS"}); }catch(e){}
   medir("pedido-enviado/" + (total >= 200000 ? "mas-de-200mil" : total >= ENVIO_GRATIS_DESDE ? "70-a-200mil" : "menos-de-70mil"), "Pedido por monto");
@@ -1418,7 +1460,7 @@ function mostrarRepetir(){
 }
 $("repBtn").addEventListener("click", ()=>{
   const u = leerUltimo(); if(!u) return;
-  cart = {...u.cart}; save();
+  cart = {...u.cart}; save(); elec = u.sabores || {}; guardarElec();
   const d = u.datos||{};
   if(d.nom) $("nom").value = d.nom; if(d.dir) $("dir").value = d.dir;
   if(d.pago) $("pago").value = d.pago; $("nota").value = d.nota||"";
