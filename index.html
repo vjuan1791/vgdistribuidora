@@ -36,6 +36,18 @@ label input.falta{border:2px solid #d4343f;background:#fff5f5}
 .promo .pr-tag{white-space:nowrap;letter-spacing:.06em;font-size:clamp(.66rem,2.9vw,.78rem)}
 /* Sugerencias para llegar al envío gratis */
 .sg .llega{display:inline-block;font-size:.72rem;font-weight:600;color:var(--ok);background:var(--okbg);border-radius:6px;padding:2px 6px;margin-bottom:2px}
+/* Quiénes somos */
+.qs{margin:30px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;scroll-margin-top:70px}
+.qs h2{margin:0 0 6px;font-size:1.25rem;color:var(--navy)}
+.qs p{margin:0 0 10px;line-height:1.5;color:var(--ink)}
+.qs .firma{margin:0 0 14px;font-weight:600;color:var(--navy)}
+.qs-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qs-f figure{margin:0;position:relative;border-radius:13px;overflow:hidden;aspect-ratio:1;background:var(--soft)}
+.qs-f figure:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.qs-f img{width:100%;height:100%;object-fit:cover;display:block}
+.qs-f .falta-foto{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;height:100%;box-sizing:border-box;border:2px dashed #b9c0cf;border-radius:13px;color:#5b6475;font-size:.9rem}
+.qs-d{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:.95rem}
+@media (min-width:640px){.qs-f{grid-template-columns:2fr 1fr 1fr}.qs-f figure:first-child{grid-column:auto;aspect-ratio:auto}}
 </style><title>VG Distribuidora · Pedí las bebidas para tu negocio</title>
 <meta name="description" content="Pedí las bebidas para tu negocio. Armá tu pedido en 1 minuto y llega por WhatsApp. Envío gratis desde $70.000, de lunes a sábado.">
 <meta property="og:type" content="website">
@@ -434,6 +446,7 @@ body.mopen .mdraw{transform:none}
     <button type="button" data-m="secc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i>Elegir una sección</button>
     <button type="button" data-m="promo" class="mpro" id="mPromo" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg></i>Promo de la semana</button>
     <button type="button" data-m="rep" id="mRep" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg></i>Repetir mi último pedido</button>
+    <button type="button" data-m="quienes"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3.5a4 4 0 0 1 0 7M22 21v-2a5 5 0 0 0-4-4.9"/></svg></i>Quiénes somos</button>
     <a data-m="wa" id="mWa" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></i>Escribinos por WhatsApp</a>
   </div>
 </nav>
@@ -494,6 +507,22 @@ body.mopen .mdraw{transform:none}
     <div class="inst-how" id="instHow" hidden></div>
     <button type="button" class="btn" id="instGo">Agregar a mi celular</button>
   </div>
+
+  <section class="qs" id="quienes">
+    <h2>Quiénes somos</h2>
+    <p>Somos VG Distribuidora, de Godoy Cruz. Repartimos bebidas en Gran Mendoza a kioscos, almacenes, bares y casas.</p>
+    <p>Del otro lado del WhatsApp hay personas. Preparamos tu pedido en el depósito y te lo llevamos nosotros, en nuestras camionetas.</p>
+    <p class="firma">Juan y el equipo de VG</p>
+    <div class="qs-f">
+      <figure><div class="falta-foto">FOTO 1<br>El equipo con la camioneta</div></figure>
+      <figure><div class="falta-foto">FOTO 2<br>El depósito</div></figure>
+      <figure><div class="falta-foto">FOTO 3<br>Entregando un pedido</div></figure>
+    </div>
+    <ul class="qs-d">
+      <li>📍 Álvarez Condarco 226, Godoy Cruz</li>
+      <li>🚚 Reparto de lunes a sábado</li>
+    </ul>
+  </section>
 
   <footer>
     <div class="gold"></div>
@@ -1613,6 +1642,7 @@ render();
     const m = b.dataset.m; cerrar();
     if(m==="todo") elegir("Todo", true);
     else if(m==="secc") $("qn").scrollIntoView({behavior: quiet?"auto":"smooth", block:"start"});
+    else if(m==="quienes") $("quienes").scrollIntoView({behavior: quiet?"auto":"smooth", block:"start"});
     else if(m==="promo") $("promo").click();
     else if(m==="rep") $("repBtn").click();
   });
