@@ -437,6 +437,9 @@ body.mopen .mdraw{transform:none}
 .fz-l small{color:var(--muted);font-size:.82rem;line-height:1.3;display:block}
 .fz-l .pz{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fz-l select{grid-column:2/-1;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:1rem;color:var(--ink);width:100%}
+.fz-d{grid-column:2/-1}
+.fz-q{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fz-l.cero img,.fz-l.cero .fz-d,.fz-l.cero .pz{opacity:.45}
 .fz-cm{border:0;background:none;padding:6px 0;color:var(--navy);font:inherit;text-decoration:underline;cursor:pointer}
 .fz-tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--gold);padding-top:12px;font-size:1.2rem;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
 .fz-nt{margin:0;font-size:.85rem;line-height:1.4;color:var(--muted)}
@@ -625,7 +628,7 @@ body.mopen .mdraw{transform:none}
       <button type="button" class="btn" id="fzAdd">Agregar todo a mi pedido</button>
       <a class="btn alt" id="fzWa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
     </div>
-    <p class="fz-nt">Es un cálculo aproximado, con un poco de más para que no falte. En tu pedido podés cambiar las cantidades. No vendemos hielo.</p>
+    <p class="fz-nt">Es un cálculo aproximado, con un poco de más para que no falte. Cambiá las cantidades como quieras. No vendemos hielo.</p>
     <p class="fz-nt"><b>Beber con moderación. Prohibida su venta a menores de 18 años.</b></p>
   </div>
 </div>
@@ -1694,7 +1697,7 @@ const FIESTA_BASE = {   // [clave, ml] en orden de preferencia
   jugo:   [["cepita-15|Naranja",1500],["cepita-1l|Naranja",1000]],
   agua:   [["agua-nihuil",600]]
 };
-const fz = {ad:20, no:5, h:4, tipos:new Set(["cerveza","fernet"]), marca:{}};
+const fz = {ad:20, no:5, h:4, tipos:new Set(["cerveza","fernet"]), marca:{}, n:{}};   // n: cantidades que cambió el cliente a mano
 const fzHay = k => claveValida(k), fzOps = t => FIESTA[t].ops.filter(o=>fzHay(o[0]));
 function fzRedondeo(p, n){   // completa el pack si falta poco (sale más barato por unidad)
   n = Math.ceil(n - 1e-9); if(!p.x || !n) return n;
@@ -1714,8 +1717,8 @@ function fzCalcular(){
   ml.coca += mesa * .35; ml.sprite += mesa * .25; ml.agua += mesa * .4;
   for(const b in ml){ if(!ml[b]) continue; const o = FIESTA_BASE[b].find(o=>fzHay(o[0])); if(!o) continue;
     R.push({k:o[0], n:fzRedondeo(POR_ID[kId(o[0])], ml[b] / o[1]), txt:motivo[b] || "Sin alcohol, para la mesa"}); }
-  for(const r of R){ r.p = POR_ID[kId(r.k)]; r.sub = Math.round(precioU(r.p, r.n)) * r.n; }
-  return R.filter(r=>r.n);
+  for(const r of R){ r.p = POR_ID[kId(r.k)]; if(r.k in fz.n) r.n = fz.n[r.k]; r.sub = Math.round(precioU(r.p, r.n)) * r.n; }
+  return R.filter(r=>r.n || r.k in fz.n);   // lo que el cliente puso en 0 queda a la vista, por si se arrepiente
 }
 const fzNom = r => (r.p.sabores && r.p.n.includes(" / ") ? kSabor(r.k) : r.p.n + (kSabor(r.k) && kSabor(r.k)!=="Común" ? " " + kSabor(r.k) : "")) + (r.p.d ? " " + r.p.d : "");
 const fzCant = r => { const e = envTxt(r.p, r.n); return `${r.n} u.` + (e ? ` (${e})` : ""); };
@@ -1725,13 +1728,21 @@ function pintarFiesta(){
   pintarFiestaR();
 }
 function pintarFiestaR(){
-  const R = fzCalcular(), tot = R.reduce((s,r)=>s+r.sub, 0);
-  $("fzR").innerHTML = R.length ? R.map(r=>{ const f = kSabor(r.k) ? fotoSabor(r.p, kSabor(r.k)) : fotoDe(r.p), ops = r.tipo ? fzOps(r.tipo) : [];
-    return `<div class="fz-l">${f ? `<img src="${esc(f)}" alt="" onerror="this.style.visibility='hidden'">` : "<span></span>"}<div><b>${esc(fzNom(r))}</b><small>${r.n} ${r.n===1 ? "unidad" : "unidades"}${ops.length > 1 ? ` · <button type="button" class="fz-cm" data-cm="${r.tipo}">Cambiar marca</button>` : ""}</small></div><span class="pz">${fmt(r.sub)}</span>${ops.length > 1 && fz.abre===r.tipo ? `<select data-marca="${r.tipo}" aria-label="Cambiar marca de ${esc(r.txt)}">${ops.map(o=>`<option value="${esc(o[0])}"${o[0]===r.k?" selected":""}>${esc(fzNom({k:o[0], p:POR_ID[kId(o[0])]}))}</option>`).join("")}</select>` : ""}</div>`; }).join("")
-    + `<div class="fz-tot"><span>Total aproximado</span><span>${fmt(tot)}</span></div>` + (tot >= ENVIO_GRATIS_DESDE ? `<p class="fz-nt" style="color:var(--ok);font-weight:600;margin-top:6px">Con envío gratis</p>` : "")
+  const R = fzCalcular();
+  $("fzR").innerHTML = R.length ? R.map(r=>{ const f = kSabor(r.k) ? fotoSabor(r.p, kSabor(r.k)) : fotoDe(r.p), ops = r.tipo ? fzOps(r.tipo) : [], nom = esc(fzNom(r)), k = esc(r.k);
+    return `<div class="fz-l${r.n ? "" : " cero"}">${f ? `<img src="${esc(f)}" alt="" onerror="this.style.visibility='hidden'">` : "<span></span>"}<div class="fz-d"><b>${nom}</b><small><span data-pu="${k}">${fzPu(r)}</span>${ops.length > 1 ? ` · <button type="button" class="fz-cm" data-cm="${r.tipo}">Cambiar marca</button>` : ""}</small></div>${ops.length > 1 && fz.abre===r.tipo ? `<select data-marca="${r.tipo}" aria-label="Cambiar marca de ${esc(r.txt)}">${ops.map(o=>`<option value="${esc(o[0])}"${o[0]===r.k?" selected":""}>${esc(fzNom({k:o[0], p:POR_ID[kId(o[0])]}))}</option>`).join("")}</select>` : ""}<div class="fz-q"><div class="qty sm"><button type="button" data-fk="${k}" data-d="-1"${r.n ? "" : " disabled"} aria-label="Menos ${nom}">−</button><input type="number" inputmode="numeric" min="0" max="9999" value="${r.n}" data-fk="${k}" aria-label="Cantidad de ${nom}"><button type="button" data-fk="${k}" data-d="1" aria-label="Más ${nom}">+</button></div><span class="pz" data-sub="${k}">${fmt(r.sub)}</span></div></div>`; }).join("")
+    + `<div class="fz-tot"><span>Total aproximado</span><span id="fzTot"></span></div><p class="fz-nt" id="fzEnv" style="color:var(--ok);font-weight:600;margin-top:6px">Con envío gratis</p>`
     : `<p class="fz-nt">Poné cuántas personas son para ver qué comprar.</p>`;
-  $("fzAdd").disabled = !R.length;
-  $("fzWa").href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(`Hola VG! Estoy organizando una fiesta.\n👥 ${fz.ad} adultos que toman y ${fz.no} que no toman alcohol\n🕐 ${fz.h} horas\n\nLa calculadora me recomendó:\n${R.map(r=>`• ${fzCant(r)} ${fzNom(r)}`).join("\n")}\n\nTotal aproximado: ${fmt(tot)}\n¿Me ayudan a armarlo?`);
+  fzMontos(R);
+}
+// Precio por unidad según la cantidad: al llegar a la bandeja, pack o caja, todas las unidades pasan a ese precio
+const fzPu = r => `${fmt(precioU(r.p, r.n || 1))} c/u` + (r.p.soloEnvase ? ` · por ${env1(r.p)} de ${r.p.x}` : r.p.x && r.n >= r.p.x && precioU(r.p, r.n) < r.p.precio ? ` · precio por ${env1(r.p)}` : "");
+function fzMontos(R){   // actualiza los precios sin tocar lo que se está escribiendo
+  const tot = R.reduce((s,r)=>s+r.sub, 0), L = R.filter(r=>r.n);
+  for(const r of R){ const u = document.querySelector(`#fzR [data-pu="${r.k}"]`), s = document.querySelector(`#fzR [data-sub="${r.k}"]`); if(u) u.textContent = fzPu(r); if(s) s.textContent = fmt(r.sub); }
+  if($("fzTot")){ $("fzTot").textContent = fmt(tot); $("fzEnv").hidden = tot < ENVIO_GRATIS_DESDE; }
+  $("fzAdd").disabled = !L.length;
+  $("fzWa").href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(`Hola VG! Estoy organizando una fiesta.\n👥 ${fz.ad} adultos que toman y ${fz.no} que no toman alcohol\n🕐 ${fz.h} horas\n\nQuiero llevar:\n${L.map(r=>`• ${fzCant(r)} ${fzNom(r)}`).join("\n")}\n\nTotal aproximado: ${fmt(tot)}\n¿Me ayudan a armarlo?`);
 }
 function abrirFiesta(){
   if(!$("fiesta").hidden) return;
@@ -1742,21 +1753,27 @@ function abrirFiesta(){
 const cerrarFiesta = () => { if($("fiesta").hidden) return; $("fiesta").hidden = true; if(history.state && history.state.vgFiesta) history.back(); };
 (function(){
   const F = $("fiesta"), num = {ad:$("fzAd"), no:$("fzNo")};
-  const poner = (c, v, escribir) => { fz[c] = Math.max(0, Math.min(500, Math.floor(Number(v)||0))); if(escribir) num[c].value = fz[c]; pintarFiestaR(); };
+  const limpiar = v => Math.max(0, Math.min(9999, Math.floor(Number(v)||0)));
+  const cambiar = (k, n) => { const p = POR_ID[kId(k)]; n = limpiar(n); fz.n[k] = p.soloEnvase && n ? Math.ceil(n / p.x) * p.x : n; pintarFiestaR(); };
+  // Si cambia la cantidad de gente o las horas, se vuelve a calcular todo; si suma o saca una bebida, se respeta lo que editó
+  const poner = (c, v, escribir) => { const antes = fz[c]; fz[c] = Math.max(0, Math.min(500, Math.floor(Number(v)||0))); if(escribir) num[c].value = fz[c]; if(fz[c]===antes) return; fz.n = {}; pintarFiestaR(); };
   F.addEventListener("click", e=>{
     if(e.target===F){ cerrarFiesta(); return; }
     const n = e.target.closest("[data-fn]"); if(n){ poner(n.dataset.fn, fz[n.dataset.fn] + Number(n.dataset.d), true); return; }
+    const u = e.target.closest("button[data-fk]"); if(u){ const k = u.dataset.fk, p = POR_ID[kId(k)], r = fzCalcular().find(r=>r.k===k); if(r) cambiar(k, r.n + Number(u.dataset.d) * (p.soloEnvase ? p.x : 1)); return; }
     const m = e.target.closest("[data-cm]"); if(m){ fz.abre = fz.abre===m.dataset.cm ? "" : m.dataset.cm; pintarFiestaR(); return; }
-    const h = e.target.closest("[data-h]"); if(h){ fz.h = Number(h.dataset.h); pintarFiesta(); return; }
+    const h = e.target.closest("[data-h]"); if(h){ if(fz.h!==Number(h.dataset.h)){ fz.h = Number(h.dataset.h); fz.n = {}; pintarFiesta(); } return; }
     const t = e.target.closest("[data-t]"); if(t){ const k = t.dataset.t; fz.tipos.has(k) ? fz.tipos.delete(k) : fz.tipos.add(k); pintarFiesta(); }
   });
   for(const c in num){ num[c].addEventListener("input", e=>poner(c, e.target.value)); num[c].addEventListener("change", e=>poner(c, e.target.value, true)); num[c].addEventListener("focus", e=>e.target.select()); }
-  F.addEventListener("change", e=>{ const s = e.target.closest("select[data-marca]"); if(s){ fz.marca[s.dataset.marca] = s.value; fz.abre = ""; pintarFiestaR(); } });
+  F.addEventListener("input", e=>{ const i = e.target.closest("input[data-fk]"); if(!i) return; fz.n[i.dataset.fk] = limpiar(i.value); fzMontos(fzCalcular()); });
+  F.addEventListener("focusin", e=>{ if(e.target.matches("input[data-fk]")) e.target.select(); });
+  F.addEventListener("change", e=>{ const i = e.target.closest("input[data-fk]"); if(i){ cambiar(i.dataset.fk, i.value); return; } const s = e.target.closest("select[data-marca]"); if(s){ fz.marca[s.dataset.marca] = s.value; fz.abre = ""; pintarFiestaR(); } });
   $("fcard").addEventListener("click", abrirFiesta);
   $("fzX").addEventListener("click", cerrarFiesta);
   $("fzWa").addEventListener("click", ()=>medir("fiesta/consulto", "Consultó una fiesta por WhatsApp"));
   $("fzAdd").addEventListener("click", ()=>{
-    const R = fzCalcular(); if(!R.length) return;
+    const R = fzCalcular().filter(r=>r.n); if(!R.length) return;
     for(const r of R) setQty(r.k, (cart[r.k]||0) + r.n);
     if(!$("nota").value.trim()) $("nota").value = `Para una fiesta de ${fz.ad + fz.no} personas`;
     medir("fiesta/agrego", "Agregó la fiesta a su pedido");
