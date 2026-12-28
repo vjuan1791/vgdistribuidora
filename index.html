@@ -832,13 +832,13 @@ for(const p of PRODUCTOS){
   p.antes = sep > p.precio ? Math.round(sep) : 0;
   p.pct = p.antes ? Math.floor((1 - p.precio/p.antes)*100) : 0;   // redondeado para abajo: nunca se exagera
   p.icons = [...new Set(comps.map(c=>CAT(c.p.cat).e))].join("");
-  // cuadra: "id" = muestra a cuánto queda cada cosa dentro del combo (lo demás a precio de caja/pack y ese producto absorbe el descuento). Se calcula solo.
+  // cuadra: "id" = avisa que ese producto sale menos en el combo que llevando varias cajas (sin mostrar precios individuales). Se calcula solo y desaparece si deja de ser cierto.
   const eje = p.cuadra && comps.find(c => c.p.id === p.cuadra);
   if(eje){
     const uni = c => Math.round(precioU(c.p, c.q));
     const pe = (p.precio - comps.filter(c=>c!==eje).reduce((t,c)=>t + c.q*uni(c), 0)) / eje.q;
     const sup = eje.p.escalas.filter(e => e[0] > eje.q && pe < e[1]).pop();
-    if(pe > 0 && pe < uni(eje)) p.detalle = `Llevando el combo: ${comps.map(c => `${c.p.n} a <b>${fmt(Math.round(c===eje ? pe : uni(c)))}</b> c/u`).join(" y ")}.` + (sup ? ` ¡El ${eje.p.n.split(" ")[0]} te sale menos que llevando ${etiqueta(eje.p, sup[0]).replace(" o más","")}!` : "");
+    if(pe > 0 && sup) p.detalle = `Llevando el combo, el ${eje.p.n.split(" ")[0]} te sale menos que llevando ${etiqueta(eje.p, sup[0]).replace(" o más","")}.`;
   }
 }
 
