@@ -768,7 +768,7 @@ const envBtn = p => "+ " + env1(p).replace(/^./, c=>c.toUpperCase());
 // Combos con fecha límite ("hasta": "dd/mm"): muestran la fecha y desaparecen solos al día siguiente
 (function(){ const h = new Date(Date.now() - 3*3600e3), hoy = Date.UTC(h.getUTCFullYear(), h.getUTCMonth(), h.getUTCDate());
   for(let i = PRODUCTOS.length - 1; i >= 0; i--){ const p = PRODUCTOS[i]; if(!p.hasta) continue;
-    const [d, m] = p.hasta.split("/").map(Number); let y = h.getUTCFullYear(); if(m < h.getUTCMonth() + 1 - 6) y++;
+    const [d, m] = p.hasta.split("/").map(Number); let y = h.getUTCFullYear(); if(m < h.getUTCMonth() + 1 - 6) y++; else if(m > h.getUTCMonth() + 1 + 6) y--;   // en enero, "31/12" es del año pasado
     if(hoy > Date.UTC(y, m - 1, d)) PRODUCTOS.splice(i, 1);
     else p.badge = (p.badge ? p.badge + " · " : "") + "hasta el " + p.hasta; } })();
 for(const p of PRODUCTOS){ p.escalas = (p.escalas||[]).slice().sort((a,b)=>a[0]-b[0]); }
@@ -1314,7 +1314,7 @@ const linkAyuda = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola VG!
 ["helpFab","helpIn","helpFoot"].forEach(id => { const a = $(id); if(a) a.href = linkAyuda; });
 // Estadísticas (GoatCounter): visitas solas + eventos
 function medir(path, titulo){ try{ if(window.goatcounter && goatcounter.count) goatcounter.count({path, title: titulo || path, event: true}); }catch(e){} }
-document.addEventListener("click", e=>{ if(e.target.closest("#helpFab,#helpIn,#helpFoot")) medir("ayuda-whatsapp", "Tocó ¿Dudas? (WhatsApp)"); try{ gtag("event","contact"); }catch(err){} });
+document.addEventListener("click", e=>{ if(!e.target.closest("#helpFab,#helpIn,#helpFoot,#mWa")) return; medir("ayuda-whatsapp", "Tocó ¿Dudas? (WhatsApp)"); try{ gtag("event","contact"); }catch(err){} });
 let ultimoLink = "";
 function abrirWA(url){
   const a = document.createElement("a");
@@ -1399,7 +1399,7 @@ function mostrarRepetir(){
   let cerrado = false; try{ cerrado = sessionStorage.getItem("vg-rep-cerrado") === "1"; }catch(e){}
   if(!u || Object.keys(cart).length || cerrado){ $("repeat").hidden = true; return; }
   const porId = {}; for(const k in u.cart){ const p = POR_ID[kId(k)], g = p && p.grupo ? 'g:'+p.grupo : kId(k); porId[g] = (porId[g]||0) + u.cart[k]; }
-  const tot = Object.keys(u.cart).reduce((s,k)=>s + Math.round(u.cart[k]*precioU(POR_ID[kId(k)], porId[POR_ID[kId(k)].grupo ? 'g:'+POR_ID[kId(k)].grupo : kId(k)])), 0);
+  const tot = Object.keys(u.cart).reduce((s,k)=>s + u.cart[k]*Math.round(precioU(POR_ID[kId(k)], porId[POR_ID[kId(k)].grupo ? 'g:'+POR_ID[kId(k)].grupo : kId(k)])), 0);
   const ids = [...new Set(Object.keys(u.cart).map(kId))];
   const nombres = ids.slice(0,2).map(id=>POR_ID[id].lleva?"Combo "+POR_ID[id].n:POR_ID[id].n).join(", ") + (ids.length>2?` y ${ids.length-2} más`:"");
   $("repTxt").textContent = `Pedido ${cuando(u.fecha)}: ${nombres} · ${fmt(tot)} con precios de hoy`;
