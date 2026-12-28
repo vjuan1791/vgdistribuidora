@@ -989,7 +989,10 @@ $("cats").addEventListener("click", e=>{
   render();
 });
 let qTimer = 0;
-$("q").addEventListener("input", e=>{ q = e.target.value.trim(); render();
+$("q").addEventListener("input", e=>{ q = e.target.value.trim();
+  // El buscador busca siempre en toda la página: si había una sección marcada, se desmarca
+  if(q && cat!=="Todo"){ cat = "Todo"; document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed", x.dataset.c==="Todo")); }
+  render();
   clearTimeout(qTimer); qTimer = setTimeout(()=>{ if(q.length >= 3 && !document.querySelector("#list .item")) medir("busco-sin-resultado/" + norm(q).replace(/ /g,"-"), "Buscó y no encontró: " + q); }, 2500); });
 
 // Buscador que entiende como habla la gente (sin tildes, sinónimos y errores de tipeo)
@@ -1636,9 +1639,12 @@ render();
   $("qgrid").innerHTML = cats.filter(c=>c!=="Todo").map(c=>`<button type="button" class="cat qt" aria-pressed="false" data-c="${esc(c)}" style="${catVars(c)}"><i>${ico(c)}</i>${esc(corto(c))}</button>`).join("");
   $("qgrid").addEventListener("click", e=>{
     const b = e.target.closest(".qt"); if(!b) return;
+    if(b.dataset.c===cat){ elegir("Todo", false); return; }   // tocar de nuevo la sección marcada la desmarca
     medir("seccion/" + norm(b.dataset.c).replace(/ /g,"-"), "Tocó sección " + b.dataset.c);
     elegir(b.dataset.c, true);
   });
+  // Tocar un espacio vacío alrededor de las secciones también desmarca
+  $("qn").addEventListener("click", e=>{ if(cat!=="Todo" && !e.target.closest(".qt")) elegir("Todo", false); });
   $("filtX").addEventListener("click", ()=>elegir("Todo", false));
   const _render = render;
   render = function(){
@@ -1646,9 +1652,12 @@ render();
     const f = $("filt"); if(f){ f.hidden = (cat==="Todo"); $("filtN").textContent = cat; }
     // Con una sección elegida, los destacados pasan al final (después de los productos)
     const d = $("dest"), t = document.querySelector(".tools"), l = $("list");
-    if(d && t && l){
+    // (mientras se escribe en el buscador no se mueven, para que la pantalla no salte)
+    if(d && t && l && !q){
+      const enBusc = document.activeElement===$("q"), y0 = l.getBoundingClientRect().top;
       if(cat==="Todo"){ if(d.nextElementSibling !== t) t.before(d); }
       else if(l.nextElementSibling !== d) l.after(d);
+      if(enBusc){ const dy = l.getBoundingClientRect().top - y0; if(Math.abs(dy) > 1) window.scrollBy(0, dy); }
     }
   };
   render();
