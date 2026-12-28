@@ -417,6 +417,32 @@ body.mopen .mdraw{transform:none}
 .mlist i{width:34px;height:34px;flex:none;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--navy)}
 .mlist i svg{width:18px;height:18px}
 .mlist .mpro{color:#8a6a1f}.mlist .mpro i{background:#fbf0d6;color:#8a6a1f}
+/* Calculadora para fiestas */
+.fcard{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border:1.5px solid var(--gold);border-radius:18px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.fcard i{flex:none;width:42px;height:42px;border-radius:12px;background:#f8f0df;color:#8a6420;display:flex;align-items:center;justify-content:center}
+.fcard svg{width:22px;height:22px}
+.fcard b{display:block;font-weight:600;color:var(--navy);line-height:1.25}
+.fcard span span{display:block;font-size:.88rem;color:var(--muted);line-height:1.3}
+.fcard em{margin-left:auto;font-style:normal;font-size:1.3rem;color:var(--navy)}
+.fz h4{margin:0 0 8px;font-size:1rem;font-weight:600;color:var(--navy)}
+.fz-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0}
+.fz-row small{display:block;color:var(--muted);font-size:.82rem}
+.fz-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fz-ch.t{grid-template-columns:1fr 1fr}
+.fz-ch button{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:.95rem;line-height:1.15;padding:8px 6px;cursor:pointer}
+.fz-ch button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff;font-weight:600}
+.fz-l{display:grid;grid-template-columns:48px 1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.fz-l img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:10px}
+.fz-l b{font-weight:600;color:var(--navy);line-height:1.2;display:block}
+.fz-l small{color:var(--muted);font-size:.82rem;line-height:1.3;display:block}
+.fz-l .pz{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fz-l select{grid-column:2/-1;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:1rem;color:var(--ink);width:100%}
+.fz-cm{border:0;background:none;padding:6px 0;color:var(--navy);font:inherit;text-decoration:underline;cursor:pointer}
+.fz-tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--gold);padding-top:12px;font-size:1.2rem;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.fz-nt{margin:0;font-size:.85rem;line-height:1.4;color:var(--muted)}
+.fz-go{display:flex;flex-direction:column;gap:10px}
+.fz-go .btn{width:100%;text-align:center;text-decoration:none}
+.fz-go .alt{background:var(--card);color:var(--wa);border:1.5px solid var(--wa)}
 .nos{margin-top:34px;scroll-margin-top:96px}
 .nos h2{margin:0 0 6px;font-size:1.25rem;font-weight:600;color:var(--navy);padding-bottom:6px;border-bottom:2px solid var(--gold)}
 .nos p{margin:10px 0 14px;color:var(--ink);line-height:1.5}
@@ -453,6 +479,7 @@ body.mopen .mdraw{transform:none}
     <button type="button" data-m="secc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i>Elegir una sección</button>
     <button type="button" data-m="promo" class="mpro" id="mPromo" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg></i>Promo de la semana</button>
     <button type="button" data-m="rep" id="mRep" hidden><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg></i>Repetir mi último pedido</button>
+    <button type="button" data-m="fiesta"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l5-13 8 8zM14 5c0-1.5 1-2.5 2.5-2.5M18 10c1.5-1 3-1 4 0M17 6l2-2M20.5 14.5h.01"/></svg></i>Calculadora para fiestas</button>
     <button type="button" data-m="nos"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2 .8 3 2.7 3 5.5"/></svg></i>Quiénes somos</button>
     <a data-m="wa" id="mWa" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></i>Escribinos por WhatsApp</a>
   </div>
@@ -495,6 +522,7 @@ body.mopen .mdraw{transform:none}
   <div class="draft" id="draft">Página en preparación: estamos terminando de cargar los productos.</div>
 
   <section class="qn" id="qn"><h2>¿Qué vas a pedir hoy?</h2><p class="qsub">Tocá una sección para ver los productos</p><div class="qgrid" id="qgrid"></div></section>
+  <button type="button" class="fcard" id="fcard"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l5-13 8 8zM14 5c0-1.5 1-2.5 2.5-2.5M18 10c1.5-1 3-1 4 0M17 6l2-2M20.5 14.5h.01"/></svg></i><span><b>¿Hacés una fiesta?</b><span>Calculá cuánta bebida comprar</span></span><em aria-hidden="true">›</em></button>
 
   <div class="dest" id="dest">
     <h2>Destacados</h2>
@@ -581,6 +609,25 @@ body.mopen .mdraw{transform:none}
       </div>
     </div>
   </form>
+</div>
+
+<div class="sheet" id="fiesta" role="dialog" aria-modal="true" aria-labelledby="fzT" hidden>
+  <div class="panel fz">
+    <div class="ph"><h3 id="fzT">Calculadora para fiestas</h3><button type="button" class="cerrar" id="fzX" aria-label="Cerrar la calculadora">×</button></div>
+    <div><h4>1. ¿Cuántos son?</h4>
+      <div class="fz-row"><span>Toman alcohol<small>Solo adultos</small></span><div class="qty"><button type="button" data-fn="ad" data-d="-1" aria-label="Un adulto menos">−</button><input id="fzAd" type="number" inputmode="numeric" min="0" max="500" value="20" aria-label="Adultos que toman alcohol"><button type="button" data-fn="ad" data-d="1" aria-label="Un adulto más">+</button></div></div>
+      <div class="fz-row"><span>No toman alcohol<small>Chicos incluidos</small></span><div class="qty"><button type="button" data-fn="no" data-d="-1" aria-label="Una persona menos">−</button><input id="fzNo" type="number" inputmode="numeric" min="0" max="500" value="5" aria-label="Personas que no toman alcohol"><button type="button" data-fn="no" data-d="1" aria-label="Una persona más">+</button></div></div>
+    </div>
+    <div><h4>2. ¿Cuánto dura?</h4><div class="fz-ch" id="fzH"></div></div>
+    <div><h4>3. ¿Qué van a tomar?</h4><div class="fz-ch t" id="fzT2"></div></div>
+    <div><h4>Te recomendamos llevar</h4><div id="fzR"></div></div>
+    <div class="fz-go">
+      <button type="button" class="btn" id="fzAdd">Agregar todo a mi pedido</button>
+      <a class="btn alt" id="fzWa" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+    <p class="fz-nt">Es un cálculo aproximado, con un poco de más para que no falte. En tu pedido podés cambiar las cantidades. No vendemos hielo.</p>
+    <p class="fz-nt"><b>Beber con moderación. Prohibida su venta a menores de 18 años.</b></p>
+  </div>
 </div>
 
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wt" hidden>
@@ -1630,6 +1677,100 @@ render();
     if(el){ el.scrollIntoView({block:"center"}); el.classList.add("flash"); } }, 300);
 })();
 
+/* ===== Calculadora para fiestas (link directo: vgdistribuidora.com.ar/fiesta) =====
+   ops: marcas para elegir "id" o "id|Sabor" (la primera con stock va marcada); rinde: vasos por botella o lata;
+   con: lo que se mezcla y cuántos ml por vaso */
+const FIESTA = {
+  cerveza: {n:"Cerveza", ops:[["quilmes-lata",1],["schneider-lata",1],["heineken-lata",1],["quilmes-710",1.5],["stella-laton",1.5],["corona-710",1.5]]},
+  fernet:  {n:"Fernet", ops:[["fernet-750",12],["fernet-vittone",12]], con:["coca",240]},
+  vino:    {n:"Vino", ops:[["santa-julia|Malbec",5],["cara-de-perro",5],["hormiga-negra",5],["santa-julia-chenin-dulce",5],["dv-catena",5],["el-enemigo",5]]},
+  vodka:   {n:"Vodka", ops:[["skyy|Común",14],["smirnoff|Raspberry",14],["sernova",14]], con:["jugo",200]},
+  campari: {n:"Campari o Aperol", ops:[["campari",14],["aperol",14]], con:["jugo",200]},
+  brindis: {n:"Espumante", ops:[["chandon",6]], brindis:true}
+};
+const FIESTA_BASE = {   // [clave, ml] en orden de preferencia
+  coca:   [["coca-25",2500],["linea-15|Coca-Cola",1500]],
+  sprite: [["linea-225|Sprite",2250],["linea-15|Sprite",1500]],
+  jugo:   [["cepita-15|Naranja",1500],["cepita-1l|Naranja",1000]],
+  agua:   [["agua-nihuil",600]]
+};
+const fz = {ad:20, no:5, h:4, tipos:new Set(["cerveza","fernet"]), marca:{}};
+const fzHay = k => claveValida(k), fzOps = t => FIESTA[t].ops.filter(o=>fzHay(o[0]));
+function fzRedondeo(p, n){   // completa el pack si falta poco (sale más barato por unidad)
+  n = Math.ceil(n - 1e-9); if(!p.x || !n) return n;
+  const r = n % p.x; return r && (p.soloEnvase || r >= p.x * .75) ? n - r + p.x : n;
+}
+function fzCalcular(){
+  const R = [], ml = {coca:0, sprite:0, jugo:0, agua:0}, motivo = {};
+  const vasos = fz.ad * (1.5 * Math.min(fz.h, 4) + Math.max(0, fz.h - 4)),   // vaso y medio por hora las primeras 4; después, uno
+     comunes = [...fz.tipos].filter(t=>!FIESTA[t].brindis && fzOps(t).length);
+  for(const t of Object.keys(FIESTA)){ if(!fz.tipos.has(t) || !fz.ad) continue;
+    const F = FIESTA[t], ops = fzOps(t); if(!ops.length) continue;
+    const [k, rinde] = ops.find(o=>o[0]===fz.marca[t]) || ops[0], v = F.brindis ? fz.ad : vasos / comunes.length;
+    R.push({k, tipo:t, n:fzRedondeo(POR_ID[kId(k)], v / rinde), txt:F.n});
+    if(F.con){ ml[F.con[0]] += v * F.con[1]; motivo[F.con[0]] = F.con[0]==="coca" ? "Para el fernet y la mesa" : "Para mezclar"; }
+  }
+  const mesa = fz.h * (fz.no * 300 + fz.ad * 120);
+  ml.coca += mesa * .35; ml.sprite += mesa * .25; ml.agua += mesa * .4;
+  for(const b in ml){ if(!ml[b]) continue; const o = FIESTA_BASE[b].find(o=>fzHay(o[0])); if(!o) continue;
+    R.push({k:o[0], n:fzRedondeo(POR_ID[kId(o[0])], ml[b] / o[1]), txt:motivo[b] || "Sin alcohol, para la mesa"}); }
+  for(const r of R){ r.p = POR_ID[kId(r.k)]; r.sub = Math.round(precioU(r.p, r.n)) * r.n; }
+  return R.filter(r=>r.n);
+}
+const fzNom = r => (r.p.sabores && r.p.n.includes(" / ") ? kSabor(r.k) : r.p.n + (kSabor(r.k) && kSabor(r.k)!=="Común" ? " " + kSabor(r.k) : "")) + (r.p.d ? " " + r.p.d : "");
+const fzCant = r => { const e = envTxt(r.p, r.n); return `${r.n} u.` + (e ? ` (${e})` : ""); };
+function pintarFiesta(){
+  $("fzH").innerHTML = [3,4,5,6].map(h=>`<button type="button" data-h="${h}" aria-pressed="${h===fz.h}">${h} horas</button>`).join("");
+  $("fzT2").innerHTML = Object.keys(FIESTA).filter(t=>fzOps(t).length).map(t=>`<button type="button" data-t="${t}" aria-pressed="${fz.tipos.has(t)}">${esc(FIESTA[t].n)}</button>`).join("");
+  pintarFiestaR();
+}
+function pintarFiestaR(){
+  const R = fzCalcular(), tot = R.reduce((s,r)=>s+r.sub, 0);
+  $("fzR").innerHTML = R.length ? R.map(r=>{ const f = kSabor(r.k) ? fotoSabor(r.p, kSabor(r.k)) : fotoDe(r.p), ops = r.tipo ? fzOps(r.tipo) : [];
+    return `<div class="fz-l">${f ? `<img src="${esc(f)}" alt="" onerror="this.style.visibility='hidden'">` : "<span></span>"}<div><b>${esc(fzNom(r))}</b><small>${r.n} ${r.n===1 ? "unidad" : "unidades"}${ops.length > 1 ? ` · <button type="button" class="fz-cm" data-cm="${r.tipo}">Cambiar marca</button>` : ""}</small></div><span class="pz">${fmt(r.sub)}</span>${ops.length > 1 && fz.abre===r.tipo ? `<select data-marca="${r.tipo}" aria-label="Cambiar marca de ${esc(r.txt)}">${ops.map(o=>`<option value="${esc(o[0])}"${o[0]===r.k?" selected":""}>${esc(fzNom({k:o[0], p:POR_ID[kId(o[0])]}))}</option>`).join("")}</select>` : ""}</div>`; }).join("")
+    + `<div class="fz-tot"><span>Total aproximado</span><span>${fmt(tot)}</span></div>` + (tot >= ENVIO_GRATIS_DESDE ? `<p class="fz-nt" style="color:var(--ok);font-weight:600;margin-top:6px">Con envío gratis</p>` : "")
+    : `<p class="fz-nt">Poné cuántas personas son para ver qué comprar.</p>`;
+  $("fzAdd").disabled = !R.length;
+  $("fzWa").href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(`Hola VG! Estoy organizando una fiesta.\n👥 ${fz.ad} adultos que toman y ${fz.no} que no toman alcohol\n🕐 ${fz.h} horas\n\nLa calculadora me recomendó:\n${R.map(r=>`• ${fzCant(r)} ${fzNom(r)}`).join("\n")}\n\nTotal aproximado: ${fmt(tot)}\n¿Me ayudan a armarlo?`);
+}
+function abrirFiesta(){
+  if(!$("fiesta").hidden) return;
+  try{ history.pushState({vgFiesta:1}, "", location.pathname + location.search); }catch(e){}
+  pintarFiesta(); $("fiesta").hidden = false; $("fiesta").querySelector(".panel").scrollTop = 0;
+  medir("fiesta/abrio", "Abrió la calculadora de fiestas");
+}
+const cerrarFiesta = () => { if($("fiesta").hidden) return; $("fiesta").hidden = true; if(history.state && history.state.vgFiesta) history.back(); };
+(function(){
+  const F = $("fiesta"), num = {ad:$("fzAd"), no:$("fzNo")};
+  const poner = (c, v, escribir) => { fz[c] = Math.max(0, Math.min(500, Math.floor(Number(v)||0))); if(escribir) num[c].value = fz[c]; pintarFiestaR(); };
+  F.addEventListener("click", e=>{
+    if(e.target===F){ cerrarFiesta(); return; }
+    const n = e.target.closest("[data-fn]"); if(n){ poner(n.dataset.fn, fz[n.dataset.fn] + Number(n.dataset.d), true); return; }
+    const m = e.target.closest("[data-cm]"); if(m){ fz.abre = fz.abre===m.dataset.cm ? "" : m.dataset.cm; pintarFiestaR(); return; }
+    const h = e.target.closest("[data-h]"); if(h){ fz.h = Number(h.dataset.h); pintarFiesta(); return; }
+    const t = e.target.closest("[data-t]"); if(t){ const k = t.dataset.t; fz.tipos.has(k) ? fz.tipos.delete(k) : fz.tipos.add(k); pintarFiesta(); }
+  });
+  for(const c in num){ num[c].addEventListener("input", e=>poner(c, e.target.value)); num[c].addEventListener("change", e=>poner(c, e.target.value, true)); num[c].addEventListener("focus", e=>e.target.select()); }
+  F.addEventListener("change", e=>{ const s = e.target.closest("select[data-marca]"); if(s){ fz.marca[s.dataset.marca] = s.value; fz.abre = ""; pintarFiestaR(); } });
+  $("fcard").addEventListener("click", abrirFiesta);
+  $("fzX").addEventListener("click", cerrarFiesta);
+  $("fzWa").addEventListener("click", ()=>medir("fiesta/consulto", "Consultó una fiesta por WhatsApp"));
+  $("fzAdd").addEventListener("click", ()=>{
+    const R = fzCalcular(); if(!R.length) return;
+    for(const r of R) setQty(r.k, (cart[r.k]||0) + r.n);
+    if(!$("nota").value.trim()) $("nota").value = `Para una fiesta de ${fz.ad + fz.no} personas`;
+    medir("fiesta/agrego", "Agregó la fiesta a su pedido");
+    F.hidden = true; try{ history.replaceState({vgPedido:1}, ""); }catch(e){}   // el "atrás" cierra el pedido
+    render(); openSheet();
+  });
+  addEventListener("popstate", ()=>{ F.hidden = true; });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") cerrarFiesta(); });
+  const porLink = () => { if(location.hash!=="#fiesta") return;
+    try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}   // sin el #, el "atrás" no la vuelve a abrir
+    abrirFiesta(); };
+  addEventListener("hashchange", porLink); porLink();
+})();
+
 /* ===== Menú de 3 líneas + "¿Qué vas a pedir hoy?" ===== */
 (function(){
   const IC = {
@@ -1694,6 +1835,7 @@ render();
     const m = b.dataset.m; cerrar();
     if(m==="todo") elegir("Todo", true);
     else if(m==="secc") $("qn").scrollIntoView({behavior: quiet?"auto":"smooth", block:"start"});
+    else if(m==="fiesta") abrirFiesta();
     else if(m==="nos") $("nosotros").scrollIntoView({behavior: quiet?"auto":"smooth", block:"start"});
     else if(m==="promo") $("promo").click();
     else if(m==="rep") $("repBtn").click();
