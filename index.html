@@ -437,10 +437,14 @@ body.mopen .mdraw{transform:none}
 .fz-l small{color:var(--muted);font-size:.82rem;line-height:1.3;display:block}
 .fz-l .pz{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fz-l select{grid-column:2/-1;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:1rem;color:var(--ink);width:100%}
-.fz-d{grid-column:2/-1}
+.fz-d{grid-column:2}
+.fz-x{align-self:start;width:36px;height:36px;margin:-4px -8px 0 0;border:0;border-radius:50%;background:none;color:var(--muted);font:inherit;font-size:1.4rem;line-height:1;cursor:pointer}
+.fz-x:hover{background:var(--soft)}
+.fz-back{border:0;background:none;padding:10px 0;color:var(--navy);font:inherit;font-size:.92rem;text-decoration:underline;cursor:pointer}
 .fz-q{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .fz-l.cero img,.fz-l.cero .fz-d,.fz-l.cero .pz{opacity:.45}
-.fz-cm{border:0;background:none;padding:6px 0;color:var(--navy);font:inherit;text-decoration:underline;cursor:pointer}
+.fz-l small>span{margin-right:8px}
+.fz-cm{white-space:nowrap;border:0;background:none;padding:6px 0;color:var(--navy);font:inherit;text-decoration:underline;cursor:pointer}
 .fz-tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--gold);padding-top:12px;font-size:1.2rem;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
 .fz-nt{margin:0;font-size:.85rem;line-height:1.4;color:var(--muted)}
 .fz-go{display:flex;flex-direction:column;gap:10px}
@@ -1697,7 +1701,7 @@ const FIESTA_BASE = {   // [clave, ml] en orden de preferencia
   jugo:   [["cepita-15|Naranja",1500],["cepita-1l|Naranja",1000]],
   agua:   [["agua-nihuil",600]]
 };
-const fz = {ad:20, no:5, h:4, tipos:new Set(["cerveza","fernet"]), marca:{}, n:{}};   // n: cantidades que cambió el cliente a mano
+const fz = {ad:20, no:5, h:4, tipos:new Set(["cerveza","fernet"]), marca:{}, n:{}, fuera:new Set()};   // n: cantidades que cambió el cliente a mano; fuera: lo que sacó con la cruz
 const fzHay = k => claveValida(k), fzOps = t => FIESTA[t].ops.filter(o=>fzHay(o[0]));
 function fzRedondeo(p, n){   // completa el pack si falta poco (sale más barato por unidad)
   n = Math.ceil(n - 1e-9); if(!p.x || !n) return n;
@@ -1716,23 +1720,24 @@ function fzCalcular(){
   const mesa = fz.h * (fz.no * 300 + fz.ad * 120);
   ml.coca += mesa * .35; ml.sprite += mesa * .25; ml.agua += mesa * .4;
   for(const b in ml){ if(!ml[b]) continue; const o = FIESTA_BASE[b].find(o=>fzHay(o[0])); if(!o) continue;
-    R.push({k:o[0], n:fzRedondeo(POR_ID[kId(o[0])], ml[b] / o[1]), txt:motivo[b] || "Sin alcohol, para la mesa"}); }
+    R.push({k:o[0], base:b, n:fzRedondeo(POR_ID[kId(o[0])], ml[b] / o[1]), txt:motivo[b] || "Sin alcohol, para la mesa"}); }
   for(const r of R){ r.p = POR_ID[kId(r.k)]; if(r.k in fz.n) r.n = fz.n[r.k]; r.sub = Math.round(precioU(r.p, r.n)) * r.n; }
-  return R.filter(r=>r.n || r.k in fz.n);   // lo que el cliente puso en 0 queda a la vista, por si se arrepiente
+  return R.filter(r=>!fz.fuera.has(r.tipo || r.base) && (r.n || r.k in fz.n));   // lo que el cliente puso en 0 queda a la vista, por si se arrepiente
 }
 const fzNom = r => (r.p.sabores && r.p.n.includes(" / ") ? kSabor(r.k) : r.p.n + (kSabor(r.k) && kSabor(r.k)!=="Común" ? " " + kSabor(r.k) : "")) + (r.p.d ? " " + r.p.d : "");
 const fzCant = r => { const e = envTxt(r.p, r.n); return `${r.n} u.` + (e ? ` (${e})` : ""); };
 function pintarFiesta(){
   $("fzH").innerHTML = [3,4,5,6].map(h=>`<button type="button" data-h="${h}" aria-pressed="${h===fz.h}">${h} horas</button>`).join("");
-  $("fzT2").innerHTML = Object.keys(FIESTA).filter(t=>fzOps(t).length).map(t=>`<button type="button" data-t="${t}" aria-pressed="${fz.tipos.has(t)}">${esc(FIESTA[t].n)}</button>`).join("");
+  $("fzT2").innerHTML = Object.keys(FIESTA).filter(t=>fzOps(t).length).map(t=>`<button type="button" data-t="${t}" aria-pressed="${fz.tipos.has(t) && !fz.fuera.has(t)}">${esc(FIESTA[t].n)}</button>`).join("");
   pintarFiestaR();
 }
 function pintarFiestaR(){
   const R = fzCalcular();
   $("fzR").innerHTML = R.length ? R.map(r=>{ const f = kSabor(r.k) ? fotoSabor(r.p, kSabor(r.k)) : fotoDe(r.p), ops = r.tipo ? fzOps(r.tipo) : [], nom = esc(fzNom(r)), k = esc(r.k);
-    return `<div class="fz-l${r.n ? "" : " cero"}">${f ? `<img src="${esc(f)}" alt="" onerror="this.style.visibility='hidden'">` : "<span></span>"}<div class="fz-d"><b>${nom}</b><small><span data-pu="${k}">${fzPu(r)}</span>${ops.length > 1 ? ` · <button type="button" class="fz-cm" data-cm="${r.tipo}">Cambiar marca</button>` : ""}</small></div>${ops.length > 1 && fz.abre===r.tipo ? `<select data-marca="${r.tipo}" aria-label="Cambiar marca de ${esc(r.txt)}">${ops.map(o=>`<option value="${esc(o[0])}"${o[0]===r.k?" selected":""}>${esc(fzNom({k:o[0], p:POR_ID[kId(o[0])]}))}</option>`).join("")}</select>` : ""}<div class="fz-q"><div class="qty sm"><button type="button" data-fk="${k}" data-d="-1"${r.n ? "" : " disabled"} aria-label="Menos ${nom}">−</button><input type="number" inputmode="numeric" min="0" max="9999" value="${r.n}" data-fk="${k}" aria-label="Cantidad de ${nom}"><button type="button" data-fk="${k}" data-d="1" aria-label="Más ${nom}">+</button></div><span class="pz" data-sub="${k}">${fmt(r.sub)}</span></div></div>`; }).join("")
+    return `<div class="fz-l${r.n ? "" : " cero"}">${f ? `<img src="${esc(f)}" alt="" onerror="this.style.visibility='hidden'">` : "<span></span>"}<div class="fz-d"><b>${nom}</b><small><span data-pu="${k}">${fzPu(r)}</span>${ops.length > 1 ? ` <button type="button" class="fz-cm" data-cm="${r.tipo}">Cambiar marca</button>` : ""}</small></div><button type="button" class="fz-x" data-fx="${r.tipo || r.base}" aria-label="Sacar ${nom}">×</button>${ops.length > 1 && fz.abre===r.tipo ? `<select data-marca="${r.tipo}" aria-label="Cambiar marca de ${esc(r.txt)}">${ops.map(o=>`<option value="${esc(o[0])}"${o[0]===r.k?" selected":""}>${esc(fzNom({k:o[0], p:POR_ID[kId(o[0])]}))}</option>`).join("")}</select>` : ""}<div class="fz-q"><div class="qty sm"><button type="button" data-fk="${k}" data-d="-1"${r.n ? "" : " disabled"} aria-label="Menos ${nom}">−</button><input type="number" inputmode="numeric" min="0" max="9999" value="${r.n}" data-fk="${k}" aria-label="Cantidad de ${nom}"><button type="button" data-fk="${k}" data-d="1" aria-label="Más ${nom}">+</button></div><span class="pz" data-sub="${k}">${fmt(r.sub)}</span></div></div>`; }).join("")
     + `<div class="fz-tot"><span>Total aproximado</span><span id="fzTot"></span></div><p class="fz-nt" id="fzEnv" style="color:var(--ok);font-weight:600;margin-top:6px">Con envío gratis</p>`
-    : `<p class="fz-nt">Poné cuántas personas son para ver qué comprar.</p>`;
+    : `<p class="fz-nt">${fz.fuera.size ? "Sacaste todos los productos." : "Poné cuántas personas son para ver qué comprar."}</p>`;
+  if(fz.fuera.size) $("fzR").insertAdjacentHTML("beforeend", `<button type="button" class="fz-back" id="fzBack">Volver a poner lo que saqué</button>`);
   fzMontos(R);
 }
 // Precio por unidad según la cantidad: al llegar a la bandeja, pack o caja, todas las unidades pasan a ese precio
@@ -1761,9 +1766,11 @@ const cerrarFiesta = () => { if($("fiesta").hidden) return; $("fiesta").hidden =
     if(e.target===F){ cerrarFiesta(); return; }
     const n = e.target.closest("[data-fn]"); if(n){ poner(n.dataset.fn, fz[n.dataset.fn] + Number(n.dataset.d), true); return; }
     const u = e.target.closest("button[data-fk]"); if(u){ const k = u.dataset.fk, p = POR_ID[kId(k)], r = fzCalcular().find(r=>r.k===k); if(r) cambiar(k, r.n + Number(u.dataset.d) * (p.soloEnvase ? p.x : 1)); return; }
+    const x = e.target.closest("[data-fx]"); if(x){ fz.fuera.add(x.dataset.fx); pintarFiesta(); return; }
+    if(e.target.closest("#fzBack")){ fz.fuera.clear(); pintarFiesta(); return; }
     const m = e.target.closest("[data-cm]"); if(m){ fz.abre = fz.abre===m.dataset.cm ? "" : m.dataset.cm; pintarFiestaR(); return; }
     const h = e.target.closest("[data-h]"); if(h){ if(fz.h!==Number(h.dataset.h)){ fz.h = Number(h.dataset.h); fz.n = {}; pintarFiesta(); } return; }
-    const t = e.target.closest("[data-t]"); if(t){ const k = t.dataset.t; fz.tipos.has(k) ? fz.tipos.delete(k) : fz.tipos.add(k); pintarFiesta(); }
+    const t = e.target.closest("[data-t]"); if(t){ const k = t.dataset.t; fz.fuera.delete(k) ? fz.tipos.add(k) : fz.tipos.has(k) ? fz.tipos.delete(k) : fz.tipos.add(k); pintarFiesta(); }
   });
   for(const c in num){ num[c].addEventListener("input", e=>poner(c, e.target.value)); num[c].addEventListener("change", e=>poner(c, e.target.value, true)); num[c].addEventListener("focus", e=>e.target.select()); }
   F.addEventListener("input", e=>{ const i = e.target.closest("input[data-fk]"); if(!i) return; fz.n[i.dataset.fk] = limpiar(i.value); fzMontos(fzCalcular()); });
