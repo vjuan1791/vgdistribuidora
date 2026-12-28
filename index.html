@@ -529,7 +529,7 @@ body.mopen .mdraw{transform:none}
   <div class="draft" id="draft">Página en preparación: estamos terminando de cargar los productos.</div>
 
   <section class="qn" id="qn"><h2>¿Qué vas a pedir hoy?</h2><p class="qsub">Tocá una sección para ver los productos</p><div class="qgrid" id="qgrid"></div></section>
-  <button type="button" class="fcard" id="fcard"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l5-13 8 8zM14 5c0-1.5 1-2.5 2.5-2.5M18 10c1.5-1 3-1 4 0M17 6l2-2M20.5 14.5h.01"/></svg></i><span><b>¿Hacés una fiesta o un evento?</b><span>Calculá cuánta bebida comprar</span></span><em aria-hidden="true">›</em></button>
+  <button type="button" class="fcard" id="fcard"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l5-13 8 8zM14 5c0-1.5 1-2.5 2.5-2.5M18 10c1.5-1 3-1 4 0M17 6l2-2M20.5 14.5h.01"/></svg></i><span><b>¿Fiesta, cumpleaños, juntada o evento?</b><span>Calculá cuánta bebida comprar</span></span><em aria-hidden="true">›</em></button>
 
   <div class="dest" id="dest">
     <h2>Destacados</h2>
@@ -621,6 +621,7 @@ body.mopen .mdraw{transform:none}
 <div class="sheet" id="fiesta" role="dialog" aria-modal="true" aria-labelledby="fzT" hidden>
   <div class="panel fz">
     <div class="ph"><h3 id="fzT">Calculadora de bebidas</h3><button type="button" class="cerrar" id="fzX" aria-label="Cerrar la calculadora">×</button></div>
+    <p class="fz-nt" style="text-align:center;font-size:.95rem">Para fiestas, cumpleaños, juntadas y eventos</p>
     <div><h4>1. ¿Cuántos son?</h4>
       <div class="fz-row"><span>Toman alcohol<small>Solo adultos</small></span><div class="qty"><button type="button" data-fn="ad" data-d="-1" aria-label="Un adulto menos">−</button><input id="fzAd" type="number" inputmode="numeric" min="0" max="500" value="20" aria-label="Adultos que toman alcohol"><button type="button" data-fn="ad" data-d="1" aria-label="Un adulto más">+</button></div></div>
       <div class="fz-row"><span>No toman alcohol<small>Chicos incluidos</small></span><div class="qty"><button type="button" data-fn="no" data-d="-1" aria-label="Una persona menos">−</button><input id="fzNo" type="number" inputmode="numeric" min="0" max="500" value="5" aria-label="Personas que no toman alcohol"><button type="button" data-fn="no" data-d="1" aria-label="Una persona más">+</button></div></div>
