@@ -700,7 +700,7 @@ const CATEGORIAS = {
 const PRODUCTOS = [
   // Combos (el orden de acá es el orden en la página)
   {id: "combo-brindis", hasta: "31/12", cat: "Combos", n: "Brindis de Fiestas", d: "", precio: 125900.0, lleva: [["chandon", 6], ["santa-julia-chenin-dulce", 6]], destacado: true, badge: "🎄 Fiestas", img: "fotos/combo-brindis.jpg"},
-  {id: "combo-navidad-dulce", hasta: "31/12", cat: "Combos", n: "Navidad dulce", d: "", precio: 71900.0, lleva: [["santa-julia-chenin-dulce", 6], ["cosecha-tardia", 6]], badge: "🎄 Últimas 3 · hasta agotar stock", img: "fotos/combo-navidad-dulce.jpg"},
+  {id: "combo-navidad-dulce", hasta: "31/12", cat: "Combos", n: "Brindis dulce", d: "", precio: 71900.0, lleva: [["santa-julia-chenin-dulce", 6], ["cosecha-tardia", 6]], badge: "🎄 Últimas 3 · hasta agotar stock", img: "fotos/combo-navidad-dulce.jpg"},
   {id: "combo-previa", hasta: "31/12", cat: "Combos", n: "Previa de Fin de Año", d: "", precio: 77891.43, lleva: [["dr-lemon", 12], ["speed-chico", 24]], badge: "🎄 Fiestas", img: "fotos/combo-previa.jpg"},
   {id: "combo-porrones", hasta: "31/12", cat: "Combos", n: "Porrones de Fiestas", d: "", precio: 125900.0, lleva: [["stella-330", 24], ["corona-330", 24]], badge: "🎄 Fiestas", img: "fotos/combo-cervecero-fiestas.jpg"},
   {id: "combo-sobremesa", hasta: "31/12", cat: "Combos", n: "Sobremesa navideña", d: "", precio: 99900.0, lleva: [["amarula", 1], ["sheridans", 1], ["baileys", 1]], badge: "🎄 Fiestas", img: "fotos/combo-sobremesa.jpg"},
@@ -875,7 +875,7 @@ function envTxt(p,q){
 }
 
 // Precio principal = el de caja/pack (por unidad). Escalones tocables.
-const precioCaja = p => p.x ? precioU(p, p.x) : p.precio;
+const precioCaja = p => Math.round(p.x ? precioU(p, p.x) : p.precio);   // redondeado igual que en el pedido: caja = c/u × unidades
 function escalones(p){
   if(p.lleva) return [];
   const T = [];
