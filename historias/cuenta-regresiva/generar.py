@@ -32,12 +32,12 @@ PALETAS = [
 ]
 # Productos: [izq-afuera, izq, centro, der, der-afuera]  (todos están en la web)
 SETS = [
-    ["amarula", "baileys", "chandon", "santa-julia-chenin-dulce", "cosecha-tardia"],
-    ["jack-1l", "sidra-rama-caida", "chandon", "baileys", "sheridans"],
-    ["jack-1l", "dv-catena", "chandon", "santa-julia-malbec", "jager"],
-    ["aperol", "sidra-rama-caida", "chandon", "santa-julia-chenin-dulce", "amarula"],
+    ["amarula", "baileys", "sidra-rama-caida", "santa-julia-chenin-dulce", "cosecha-tardia"],
+    ["jack-1l", "sidra-rama-caida", "skyy-comun", "baileys", "sheridans"],
+    ["jack-1l", "dv-catena", "sidra-rama-caida", "santa-julia-malbec", "jager"],
+    ["aperol", "sidra-rama-caida", "skyy-comun", "santa-julia-chenin-dulce", "amarula"],
     ["jager", "fernet-750", "skyy-comun", "coca-25", "aperol"],
-    ["cosecha-tardia", "santa-julia-malbec", "chandon", "dv-catena", "sheridans"],
+    ["cosecha-tardia", "santa-julia-malbec", "sidra-rama-caida", "dv-catena", "sheridans"],
     ["baileys", "jack-1l", "sidra-rama-caida", "santa-julia-chenin-dulce", "amarula"],
 ]
 ALTOS = {"chandon":640, "sidra-rama-caida":600, "black-label":600, "skyy-comun":620, "baileys":520, "amarula":430, "sheridans":380,
