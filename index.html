@@ -704,7 +704,7 @@ const PRODUCTOS = [
   {id: "combo-previa", hasta: "31/12", cat: "Combos", n: "Previa de Fin de Año", d: "", precio: 77891.43, lleva: [["dr-lemon", 12], ["speed-chico", 24]], badge: "🎄 Fiestas", img: "fotos/combo-previa.jpg"},
   {id: "combo-porrones", hasta: "31/12", cat: "Combos", n: "Porrones de Fiestas", d: "", precio: 125900.0, lleva: [["stella-330", 24], ["corona-330", 24]], badge: "🎄 Fiestas", img: "fotos/combo-cervecero-fiestas.jpg"},
   {id: "combo-sobremesa", hasta: "31/12", cat: "Combos", n: "Sobremesa navideña", d: "", precio: 99900.0, lleva: [["amarula", 1], ["sheridans", 1], ["baileys", 1]], badge: "🎄 Fiestas", img: "fotos/combo-sobremesa.jpg"},
-  {id: "combo-fernet", cat: "Combos", n: "Fernet + Coca", d: "", precio: 246900.0, lleva: [["fernet-750", 12], ["coca-25", 12]], cuadra: "fernet-750", destacado: true, img: "fotos/combo-fernet.jpg"},
+  {id: "combo-fernet", cat: "Combos", n: "Fernet + Coca", d: "", precio: 246900.0, lleva: [["fernet-750", 12], ["coca-25", 12]], cuadra: "fernet-750", destacado: true, img: "fotos/combo-fernet.jpg", sinStock: true},
   {id: "combo-vittone", cat: "Combos", n: "Vittone + Coca 1,5", d: "", precio: 97900.0, lleva: [["fernet-vittone", 12], ["linea-15", 12, "Coca-Cola"]], img: "fotos/combo-vittone.jpg"},
   {id: "combo-campari", cat: "Combos", n: "Campari + Cepita", d: "", precio: 87800.0, lleva: [["campari", 6], ["cepita-15", 8, "Naranja"]], img: "fotos/combo-campari.jpg", sinStock: true},
   {id: "combo-skyy-monster-6", cat: "Combos", n: "Skyy + Monster (6 botellas)", d: "", precio: 71900.0, lleva: [["skyy", 6], ["monster", 6, "Negro"]], elige: "skyy", nuevo: true, img: "fotos/combo-skyy-monster-6.jpg"},
@@ -720,7 +720,7 @@ const PRODUCTOS = [
   {id: "jugos-congelados", cat: "Nuevos", n: "Jugos congelados con alcohol", d: "", env: "caja", x: 5, precio: 940.0, soloEnvase: true, escalas: [[75, 860.0], [150, 820.0]], destacado: true, nuevo: true},
 
   // Fernet y amargos
-  {id: "fernet-750", cat: "Fernet y amargos", n: "Fernet Branca", d: "750 ml", env: "caja", x: 12, precio: 17210.0, escalas: [[12, 16170.0], [36, 16040.0], [120, 15920.0]], destacado: true},
+  {id: "fernet-750", cat: "Fernet y amargos", n: "Fernet Branca", d: "750 ml", env: "caja", x: 12, precio: 17210.0, escalas: [[12, 16170.0], [36, 16040.0], [120, 15920.0]], destacado: true, sinStock: true},
   {id: "fernet-450", cat: "Fernet y amargos", n: "Fernet Branca", d: "450 ml", env: "caja", x: 12, precio: 12504.8, escalas: [[12, 12149.55], [36, 11763.85], [120, 11692.8]]},
   {id: "fernet-vittone", cat: "Fernet y amargos", n: "Fernet Vittone", d: "", env: "caja", x: 12, precio: 5400.0, escalas: [[12, 4970.0], [36, 4720.0], [120, 4390.0]]},
   {id: "fernet-only", cat: "Fernet y amargos", n: "Fernet Cola Only", d: "Fernu&Co", env: "pack", x: 6, precio: 1200, soloEnvase: true, escalas: [[60, 1150]], nuevo: true},
@@ -756,7 +756,7 @@ const PRODUCTOS = [
   // Whisky y licores
   {id: "white-horse", cat: "Whisky y licores", n: "White Horse", d: "", env: "caja", x: 12, precio: 18770.0, escalas: [[12, 17960.0]]},
   {id: "red-label-750", cat: "Whisky y licores", n: "Johnnie Walker Red Label", d: "750 ml", env: "caja", x: 12, precio: 29500.0, escalas: [[12, 26900.0]], destacado: true},
-  {id: "red-label", cat: "Whisky y licores", n: "Johnnie Walker Red Label", d: "1 L", env: "caja", x: 12, precio: 32000.0, escalas: [[12, 29870.0]]},
+  {id: "red-label", cat: "Whisky y licores", n: "Johnnie Walker Red Label", d: "1 L", env: "caja", x: 12, precio: 32000.0, escalas: [[12, 29870.0]], sinStock: true},
   {id: "black-label", cat: "Whisky y licores", n: "Johnnie Walker Black Label", d: "1 L", env: "caja", x: 12, precio: 51300.0, escalas: [[12, 49135.71]], sinStock: true},
   {id: "double-black", cat: "Whisky y licores", n: "Johnnie Walker Double Black", d: "", env: "caja", x: 12, precio: 74400.0, escalas: [[12, 70090.05]]},
   {id: "blue-label", cat: "Whisky y licores", n: "Johnnie Walker Blue Label", d: "", precio: 374460.0, badge: "Últimas 2 unidades"},
