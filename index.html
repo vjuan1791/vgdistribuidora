@@ -484,11 +484,18 @@ body.mopen .mdraw{transform:none}
 .qt i{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--ct);color:var(--c)}
 .qt i svg{width:17px;height:17px}
 .qt[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset;background:var(--card);color:var(--ink)}
+.qt{position:relative}
+/* Sección marcada: crucecita para sacarla (tocar la tarjeta marcada la desmarca) */
+.qt[aria-pressed="true"]::after{content:"";position:absolute;top:-8px;right:-7px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/15px no-repeat}
 .tools .scr{display:none}
 .tools #q{margin-left:48px;width:calc(100% - 48px)}
 .filt{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.95rem;color:var(--muted)}
 .filt b{color:var(--ink)}
-.filt button{border:0;background:var(--navy);color:#fff;font:inherit;font-size:.9rem;padding:7px 12px;border-radius:999px;cursor:pointer}
+.filt{justify-content:flex-start}
+.filt button{display:inline-flex;align-items:center;gap:9px;border:0;background:var(--navy);color:#fff;font:inherit;font-size:.95rem;font-weight:600;min-height:40px;padding:5px 7px 5px 15px;border-radius:999px;cursor:pointer}
+.filt button b{color:#fff}
+.filt button i{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
+.filt button svg{width:14px;height:14px}
 </style>
 
 
@@ -553,7 +560,7 @@ body.mopen .mdraw{transform:none}
 
   <div class="tools">
     <input id="q" type="search" placeholder="🔍 Buscar: fernet, coca, malbec…" autocomplete="off" aria-label="Buscar producto">
-    <div class="filt" id="filt" hidden><span>Viendo: <b id="filtN"></b></span><button type="button" id="filtX">Ver todo</button></div>
+    <div class="filt" id="filt" hidden><span>Viendo:</span><button type="button" id="filtX"><b id="filtN"></b><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></i></button></div>
     <div class="scr"><button type="button" class="arr l sm" data-for="cats" aria-label="Ver categorías anteriores">‹</button><div class="cats" id="cats"></div><button type="button" class="arr r sm" data-for="cats" aria-label="Ver más categorías">›</button></div>
   </div>
 
@@ -1847,11 +1854,11 @@ const cerrarFiesta = () => { if($("fiesta").hidden) return; $("fiesta").hidden =
   });
   // Tocar un espacio vacío alrededor de las secciones también desmarca
   $("qn").addEventListener("click", e=>{ if(cat!=="Todo" && !e.target.closest(".qt")) elegir("Todo", false); });
-  $("filtX").addEventListener("click", ()=>elegir("Todo", false));
+  $("filtX").addEventListener("click", ()=>elegir("Todo", true));
   const _render = render;
   render = function(){
     _render.apply(this, arguments);
-    const f = $("filt"); if(f){ f.hidden = (cat==="Todo"); $("filtN").textContent = cat; }
+    const f = $("filt"); if(f){ f.hidden = (cat==="Todo"); $("filtN").textContent = corto(cat); $("filtX").setAttribute("aria-label", "Quitar la sección " + corto(cat)); }
     // Con una sección elegida, los destacados pasan al final (después de los productos)
     const d = $("dest"), t = document.querySelector(".tools"), l = $("list");
     // (mientras se escribe en el buscador no se mueven, para que la pantalla no salte)
