@@ -349,7 +349,7 @@ body{background:var(--bg)}
 .hero .when{background:rgba(255,255,255,.07);border:1px solid rgba(226,184,102,.3)}
 .bubbles i{border-color:rgba(226,184,102,.45);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(255,255,255,.03) 60%)}
 .upd{font-size:.72rem;color:#9aa3bb;margin:-2px 0 0}
-/* Detalles navideños (se apagan solos el 7 de enero) */
+/* Detalles navideños (se apagan solos el 1 de enero) */
 .xmas{margin:0;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#e8c27a;display:flex;align-items:center;gap:8px}
 .xmas i{display:inline-block;width:22px;height:1px;background:linear-gradient(90deg,transparent,#e8c27a)}
 .xmas i:last-child{background:linear-gradient(90deg,#e8c27a,transparent)}
@@ -943,8 +943,8 @@ for(let i = PRODUCTOS.length - 1; i >= 0; i--){ const p = PRODUCTOS[i];
   if(p.sinStock === true) PRODUCTOS.splice(i, 1);
 }
 
-// Navidad: del 1/12 al 6/1 (hora de Mendoza) la portada lleva nieve suave y "Felices fiestas"
-const NAVIDAD = (()=>{ const d = new Date(Date.now() - 3*3600e3), m = d.getUTCMonth()+1, dia = d.getUTCDate(); return m === 12 || (m === 1 && dia <= 6); })();
+// Navidad: del 1/12 al 31/12 (hora de Mendoza) la portada lleva nieve suave y "Felices fiestas"
+const NAVIDAD = (()=>{ const d = new Date(Date.now() - 3*3600e3), m = d.getUTCMonth()+1, dia = d.getUTCDate(); return m === 12; })();
 if(NAVIDAD){ document.body.classList.add("navidad"); $("xmas").hidden = false; }
 // Burbujas de la portada (en Navidad, copos de nieve)
 (function(){
