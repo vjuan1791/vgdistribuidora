@@ -1038,7 +1038,9 @@ const claveValida = k => { const p = POR_ID[kId(k)]; return p && !p.sinStock && 
 let cat = "Todo", q = "";
 let cart = {};
 try{ cart = JSON.parse(localStorage.getItem("vg-carrito")||"{}") || {}; }catch(e){ cart = {}; }
-for(const k in cart){ if(!claveValida(k) || !(cart[k]>0)) delete cart[k]; }
+// Lo que se vende solo por pack/caja siempre va en packs enteros (también en pedidos guardados de antes)
+const enPacks = (k, n) => { const p = POR_ID[kId(k)]; n = Math.floor(n); return p && p.soloEnvase && p.x ? Math.ceil(n / p.x) * p.x : n; };
+for(const k in cart){ if(!claveValida(k) || !(cart[k]>0)) delete cart[k]; else cart[k] = enPacks(k, cart[k]); }
 const save = () => { try{ localStorage.setItem("vg-carrito", JSON.stringify(cart)); }catch(e){} };
 const qProd = id => Object.keys(cart).filter(k=>kId(k)===id).reduce((s,k)=>s+cart[k],0);
 // Para el precio cuenta todo lo del mismo producto (todos los sabores) y, si tiene "grupo",
@@ -1539,7 +1541,7 @@ function leerUltimo(){
   try{
     const u = JSON.parse(localStorage.getItem("vg-ultimo")||"null");
     if(!u || !u.cart) return null;
-    const c = {}; for(const k in u.cart){ if(claveValida(k) && u.cart[k]>0) c[k] = Math.floor(u.cart[k]); }
+    const c = {}; for(const k in u.cart){ if(claveValida(k) && u.cart[k]>0) c[k] = enPacks(k, u.cart[k]); }
     return Object.keys(c).length ? {...u, cart:c} : null;
   }catch(e){ return null; }
 }
