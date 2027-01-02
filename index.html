@@ -1843,7 +1843,9 @@ const cerrarFiesta = () => { if($("fiesta").hidden) return; $("fiesta").hidden =
     cat = c; q = ""; $("q").value = "";
     document.querySelectorAll(".cat").forEach(x=>x.setAttribute("aria-pressed", x.dataset.c===cat));
     render();
-    if(ir){ const t = document.querySelector(".tools"); if(t) t.scrollIntoView({behavior: quiet?"auto":"smooth", block:"start"}); }
+    // Pausa corta antes de bajar: así se ve la sección marcada con su crucecita
+    clearTimeout(elegir.t);
+    if(ir) elegir.t = setTimeout(()=>{ const t = document.querySelector(".tools"); if(t) t.scrollIntoView({behavior: quiet?"auto":"smooth", block:"start"}); }, c==="Todo" ? 0 : 450);
   };
   $("qgrid").innerHTML = cats.filter(c=>c!=="Todo").map(c=>`<button type="button" class="cat qt" aria-pressed="false" data-c="${esc(c)}" style="${catVars(c)}"><i>${ico(c)}</i>${esc(corto(c))}</button>`).join("");
   $("qgrid").addEventListener("click", e=>{
