@@ -806,6 +806,7 @@ const PRODUCTOS = [
   {id: "soda-sifon", cat: "Gaseosas y jugos", n: "Soda sifón talca", d: "", env: "pack", x: 6, precio: 1823.33, soloEnvase: true},
   {id: "powerade-500", cat: "Gaseosas y jugos", n: "Powerade azul", d: "500 cc", env: "pack", x: 6, precio: 1565.12, escalas: [[6, 1430.0], [30, 1384.96]], nuevo: true},
   {id: "agua-nihuil", cat: "Gaseosas y jugos", n: "Agua Nihuil", d: "600 ml", env: "pack", x: 12, precio: 900.0, escalas: [[12, 820.0], [36, 780.0]]},
+  {id: "agua-rumipal", cat: "Gaseosas y jugos", n: "Agua Rumipal", d: "500 ml", env: "pack", x: 9, precio: 490.0, soloEnvase: true, porPack: true, escalas: [[45, 460.0]], nuevo: true, badge: "🔥 Promo llevando 5 packs"},
   {id: "leche-shake-200", cat: "Gaseosas y jugos", n: "Leche Shake", d: "200 ml", env: "pack", x: 18, precio: 790.0},
   {id: "leche-shake-1l", cat: "Gaseosas y jugos", n: "Leche Shake", d: "1 L", env: "caja", x: 8, precio: 2558.0, soloEnvase: true, sinStock: true},
 
@@ -1172,6 +1173,8 @@ function sinFoto(img){
   img.parentNode.classList.remove("foto"); img.replaceWith(s);
 }
 const TOPB = `<span class="topb">⭐ El más pedido</span>`, NUEVOB = `<span class="topb nuevo">🆕 Nuevo</span>`;
+// porPack: se muestra el precio del pack entero, nunca por unidad
+const pVer = (p, pu) => fmt(p.porPack ? Math.round(pu * p.x) : pu), pU = p => p.porPack ? `el ${env1(p)}` : "c/u";
 function controles(p, k, n, label){
   if(p.sinStock || (label && (p.agotados||[]).includes(label))) return `<span class="agot">Sin stock</span>`;
   if(p.soloEnvase) return `${n ? `<div class="qty">
@@ -1205,15 +1208,15 @@ function card(p){
   }
   const T = escalones(p);
   const act = nt ? T.reduce((a,t,i)=> nt >= t.desde ? i : a, -1) : -1;
-  const tiers = T.length > 1 ? `<div class="tiers">${T.map((t,i)=>`<button type="button" class="tier${i===act?" on":""}" data-tier="${t.desde}" data-id="${esc(p.id)}"${p.sinStock?" disabled":""} aria-label="Llevar ${esc(t.txt)} a ${fmt(t.pu)} c/u"><b>${fmt(t.pu)}</b>${esc(t.txt)}</button>`).join("")}</div>
+  const tiers = T.length > 1 ? `<div class="tiers">${T.map((t,i)=>`<button type="button" class="tier${i===act?" on":""}" data-tier="${t.desde}" data-id="${esc(p.id)}"${p.sinStock?" disabled":""} aria-label="Llevar ${esc(t.txt)} a ${pVer(p,t.pu)} ${pU(p)}"><b>${pVer(p,t.pu)}</b>${esc(t.txt)}</button>`).join("")}</div>
       <div class="tierhint">Tocá un precio y se carga esa cantidad</div>` : "";
   const pc = precioCaja(p);
   let tip = "";
   const sig = p.escalas.find(s=>s[0] > nt);
   if(nt && sig && (sig[0] - nt) <= Math.max(p.x||0, sig[0]/2)){
     const f = sig[0] - nt;
-    tip = sig[0] === p.x ? `👉 Sumá ${f} más y completás ${envEl(p)}: ${fmt(sig[1])} c/u`
-                         : `👉 Con ${f} más (${etiqueta(p,sig[0])}) pagás ${fmt(sig[1])} c/u`;
+    tip = sig[0] === p.x ? `👉 Sumá ${f} más y completás ${envEl(p)}: ${pVer(p,sig[1])} ${pU(p)}`
+                         : `👉 Con ${f} más (${etiqueta(p,sig[0])}) pagás ${pVer(p,sig[1])} ${pU(p)}`;
   }
   const desc = [p.d, p.x ? `${env1(p)} de ${p.x} u.` : ""].filter(Boolean).join(" · ");
   const ctrl = p.sabores
@@ -1225,8 +1228,8 @@ function card(p){
     <div class="pic${foto?" foto":""}">${foto ? `<img src="${esc(foto)}" alt="${esc((p.sabores&&vista[p.id]?vista[p.id]+" ":"")+(p.n+" "+p.d).trim())}" loading="lazy" data-e="${CAT(p.cat).e}" onerror="sinFoto(this)">` : `<span aria-hidden="true">${CAT(p.cat).e}</span>`}</div>
     <div class="info">
       <div>${p.top?TOPB:""}${p.nuevo?NUEVOB:""}${p.sinStock?`<span class="topb agotb">Sin stock</span>`:""}${p.badge?`<span class="topb liq">${esc(p.badge)}</span>`:""}<div class="n">${esc(p.nVer||p.n)}</div>${desc?`<div class="d">${esc(desc)}</div>`:""}</div>
-      <div class="price">${fmt(pc)} <small>c/u</small></div>
-      ${p.x ? `<div class="pcaja">${env1(p).replace(/^./,c=>c.toUpperCase())} de ${p.x}: <b>${fmt(pc*p.x)}</b></div>` : ""}
+      <div class="price">${pVer(p,pc)} <small>${pU(p)}</small></div>
+      ${p.x && !p.porPack ? `<div class="pcaja">${env1(p).replace(/^./,c=>c.toUpperCase())} de ${p.x}: <b>${fmt(pc*p.x)}</b></div>` : ""}
       ${tiers}
       ${p.sabores?`<div class="flv-h">Elegí ${p.cat==="Vinos"?"cuál":"el sabor"}:</div>`:""}
       ${ctrl}
@@ -1272,7 +1275,7 @@ function btnCompartir(p){ return `<button type="button" class="share" data-share
 function compartir(id){
   const p = POR_ID[id]; if(!p) return;
   const nombre = p.lleva ? "Combo " + p.n : (p.n + " " + p.d).trim();
-  const precio = p.lleva ? fmt(p.precio) : `${fmt(precioCaja(p))} c/u${p.x ? ` llevando ${envEl(p)} de ${p.x}` : ""}`;
+  const precio = p.lleva ? fmt(p.precio) : `${pVer(p,precioCaja(p))} ${pU(p)}${p.x && !p.porPack ? ` llevando ${envEl(p)} de ${p.x}` : ""}`;
   const txt = `Mirá en VG Distribuidora: ${nombre} a ${precio}.`;
   const url = SITIO + "#" + p.id;
   medir("compartir/" + p.id, "Compartió: " + nombre);
@@ -1357,11 +1360,11 @@ function lineaPedido(i){
   const p = i.p, foto = p.lleva ? p.img : (p.sabores && i.sabor ? fotoSabor(p, i.sabor) : fotoDe(p));
   const paso = pasoDe(p), n = p.lleva ? qProd(p.id) : qPrecio(p.id);
   const sig = p.escalas.find(s => s[0] > n);
-  const tip = !p.lleva && sig && (sig[0] - n) <= Math.max(p.x || 0, sig[0] / 2) ? `👉 Con ${sig[0] - n} más pagás ${fmt(sig[1])} c/u` : "";
+  const tip = !p.lleva && sig && (sig[0] - n) <= Math.max(p.x || 0, sig[0] / 2) ? `👉 Con ${sig[0] - n} más pagás ${pVer(p,sig[1])} ${pU(p)}` : "";
   return `<div class="cl">
     <div class="cl-pic">${foto ? `<img src="${esc(foto)}" alt="" loading="lazy" data-e="${CAT(p.cat).e}" onerror="this.replaceWith(document.createTextNode(this.dataset.e))">` : CAT(p.cat).e}</div>
     <div class="cl-i">
-      <span><b>${esc(nombreLinea(i))}</b><small>${p.lleva ? esc(p.d) + " · " : ""}${envTxt(p, i.q) ? envTxt(p, i.q) + " · " : ""}${fmt(i.pu)} ${p.lleva ? "c/combo" : "c/u"}</small></span>
+      <span><b>${esc(nombreLinea(i))}</b><small>${p.lleva ? esc(p.d) + " · " : ""}${envTxt(p, i.q) ? envTxt(p, i.q) + " · " : ""}${pVer(p,i.pu)} ${p.lleva ? "c/combo" : pU(p)}</small></span>
       <div class="cl-row"><div class="qty sm">
         <button type="button" data-ck="${esc(i.k)}" data-ca="-${paso}" aria-label="Quitar ${paso > 1 ? env1(p) : "uno"}">−</button>
         <input type="number" inputmode="numeric" min="0" ${paso > 1 ? `step="${paso}"` : ""} value="${i.q}" data-ck="${esc(i.k)}" aria-label="Cantidad de ${esc(nombreLinea(i))}">
@@ -1393,7 +1396,7 @@ function pintarPedido(){
   $("sug").hidden = !sg.length;
   $("sug").innerHTML = `<h4>¿Te olvidaste algo?<small>${!gratis && it.length ? `Te faltan ${fmt(ENVIO_GRATIS_DESDE - t)}: sumá uno de estos y el envío te sale gratis` : "Lo que más se suele sumar al pedido"}</small></h4>
     <div class="sug-wrap"><button type="button" class="sug-nav prev" data-snav="-1" aria-label="Ver anteriores">‹</button><button type="button" class="sug-nav next" data-snav="1" aria-label="Ver más">›</button><div class="sug-strip">${sg.map(({p, llega}) => { const f = fotoDe(p);
-      const precio = p.x ? `${fmt(precioCaja(p) * p.x)} <small>${env1(p)} x${p.x} · ${fmt(precioCaja(p))} c/u</small>` : `${fmt(p.precio)} <small>c/u</small>`;
+      const precio = p.x ? `${fmt(precioCaja(p) * p.x)} <small>${env1(p)} x${p.x}${p.porPack ? "" : ` · ${fmt(precioCaja(p))} c/u`}</small>` : `${fmt(p.precio)} <small>c/u</small>`;
       return `<div class="sg"><div class="sg-pic">${f ? `<img src="${esc(f)}" alt="" loading="lazy" data-e="${CAT(p.cat).e}" onerror="this.replaceWith(document.createTextNode(this.dataset.e))">` : CAT(p.cat).e}</div>
         ${llega ? `<span class="llega">✓ Con esto llegás</span>` : ""}<b>${esc((p.n + " " + p.d).trim())}</b><span class="sp">${precio}</span>
         ${p.sabores ? `<button type="button" class="ver" data-sver="${esc(p.id)}">Elegir sabor</button>` : `<button type="button" data-sadd="${esc(p.id)}">${p.x ? envBtn(p) : "+ Agregar"}</button>`}</div>`; }).join("")}</div></div>`;
@@ -1503,7 +1506,7 @@ $("form").addEventListener("submit", e=>{
       `*${n+1}. ${i.p.lleva ? "Combo " + i.p.n : nombreLinea(i)}*`,
       ...(i.p.lleva ? [`   Trae: ${i.p.d}`] : []),
       ...(i.p.elige ? [`   Sabores ${POR_ID[i.p.elige].n}: ${textoElec(i.p)}`] : []),
-      `   ${cant(i)} × ${fmt(i.pu)}${i.p.lleva?"":" c/u"} = *${fmt(i.tot)}*`
+      `   ${cant(i)} × ${pVer(i.p,i.pu)}${i.p.lleva?"":" "+pU(i.p)} = *${fmt(i.tot)}*`
     ]),
     SEP,
     ...(totales().ahorro > 0 ? [`Ahorro por cantidad: −${fmt(totales().ahorro)}`] : []),
