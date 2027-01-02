@@ -349,6 +349,16 @@ body{background:var(--bg)}
 .hero .when{background:rgba(255,255,255,.07);border:1px solid rgba(226,184,102,.3)}
 .bubbles i{border-color:rgba(226,184,102,.45);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(255,255,255,.03) 60%)}
 .upd{font-size:.72rem;color:#9aa3bb;margin:-2px 0 0}
+/* Verano mendocino: atardecer en la portada y tono cálido debajo (no se usa en diciembre) */
+body.verano{background:linear-gradient(180deg,#fff 0,#ffe9d6 380px,#fff4ea 760px,#f8f7fb 1250px)}
+body.verano .hero{background:linear-gradient(180deg,#1d2b5c 0%,#5a3a78 38%,#d9606a 70%,#f7a45c 100%)}
+body.verano .hero .wrap{padding-bottom:58px}
+body.verano .hero h1 span{color:#ffd27a}
+body.verano .hero .badge{background:rgba(255,255,255,.16);color:#fff}
+body.verano .hero .when{background:rgba(60,25,60,.55)}
+body.verano .hero .upd{color:#fff}
+.sol{position:absolute;left:50%;bottom:-6px;width:140px;height:140px;margin-left:-70px;border-radius:50%;background:#ffd98a;box-shadow:0 0 50px 14px rgba(255,205,120,.35);opacity:.75}
+.mont{position:absolute;left:0;bottom:0;width:100%;height:120px}
 /* Detalles navideños (se apagan solos el 1 de enero) */
 .xmas{margin:0;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#e8c27a;display:flex;align-items:center;gap:8px}
 .xmas i{display:inline-block;width:22px;height:1px;background:linear-gradient(90deg,transparent,#e8c27a)}
@@ -945,8 +955,8 @@ for(let i = PRODUCTOS.length - 1; i >= 0; i--){ const p = PRODUCTOS[i];
 
 // Navidad: del 1/12 al 31/12 (hora de Mendoza) la portada lleva nieve suave y "Felices fiestas"
 const NAVIDAD = (()=>{ const d = new Date(Date.now() - 3*3600e3), m = d.getUTCMonth()+1, dia = d.getUTCDate(); return m === 12; })();
-if(NAVIDAD){ document.body.classList.add("navidad"); $("xmas").hidden = false; }
-// Burbujas de la portada (en Navidad, copos de nieve)
+if(NAVIDAD){ document.body.classList.add("navidad"); $("xmas").hidden = false; } else document.body.classList.add("verano");
+// Fondo de la portada: atardecer con montañas (en Navidad, copos de nieve)
 (function(){
   const b = $("bubbles"); let h = "";
   if(NAVIDAD){
@@ -957,12 +967,7 @@ if(NAVIDAD){ document.body.classList.add("navidad"); $("xmas").hidden = false; }
     }
     b.innerHTML = h; return;
   }
-  for(let i=0;i<16;i++){
-    const s = 6 + Math.random()*16, l = Math.random()*100, d = 6 + Math.random()*7, delay = -Math.random()*12;
-    h += quiet ? `<i style="width:${s}px;height:${s}px;left:${l}%;top:${10+Math.random()*80}%"></i>`
-               : `<i style="width:${s}px;height:${s}px;left:${l}%;animation-duration:${d}s;animation-delay:${delay}s"></i>`;
-  }
-  b.innerHTML = h;
+  b.innerHTML = '<div class="sol"></div><svg class="mont" viewBox="0 0 420 120" preserveAspectRatio="none"><path d="M0 75L45 42L80 66L130 18L165 52L205 30L250 68L300 24L345 60L385 38L420 62V120H0Z" fill="#6b3566" opacity=".75"/><path d="M0 98L60 72L110 94L170 62L225 92L285 70L340 96L420 74V120H0Z" fill="#33204f"/></svg>';
 })();
 
 // Papelitos de festejo
